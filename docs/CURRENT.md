@@ -6,7 +6,7 @@ As of 2026-10-03. The revised portable baseline is committed as `384e26233a41d99
 
 Brainlab contains independent prototype folders, the POC 001 design brief, shared assets and provenance, repository CLI tooling, and twelve draft implementation plans. POC 001 has no package manifest, dependency lockfile, runnable application, or executable test suite. Dependencies and versions have not been selected.
 
-The root justfile exposes repository tooling inspection and the optional token exporter. Prototype application recipes are planned under P01 and later slices; they are not available yet. The [asset import record](exploitation/asset-import-001.md) retains its original scope and verification provenance; that verification was not rerun during this vault change.
+The root justfile exposes repository tooling inspection, repository root path resolution (`just repo-root` backed by `bin/repo-root` and `scripts/repo-root.sh`), and the optional token exporter. Prototype application recipes are planned under P01 and later slices; they are not available yet. The [asset import record](exploitation/asset-import-001.md) retains its original scope and verification provenance; that verification was not rerun during this vault change.
 
 ## Direction and planned work
 

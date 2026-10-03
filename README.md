@@ -33,7 +33,7 @@ The initial implementation target for POC 001 is TypeScript + Phaser + Vite + Vi
 
 Use Bun by default for JavaScript/TypeScript runtime and dependency management, with a local `bun.lock` per prototype. Prefer Docker for dependency isolation and reproducible tooling where useful. Keep prototype-specific container configuration, scripts, and executables inside that prototype.
 
-Run `just` to list repository commands and `just doctor` to inspect available tooling. The root justfile delegates to implementations in `scripts/` through executable entry points in `bin/`. `just export-tokens` runs the existing optional PNG exporter; see the [asset instructions](assets/README.md). Prototype install, run, test, and build recipes will be added with P01's scaffold.
+Run `just` to list repository commands, `just doctor` to inspect available tooling, and `just repo-root` to print the repository root path. The root justfile delegates to implementations in `scripts/` through executable entry points in `bin/`. `just export-tokens` runs the existing optional PNG exporter; see the [asset instructions](assets/README.md). Prototype install, run, test, and build recipes will be added with P01's scaffold.
 
 The root `.agents/`, `bin/`, and `scripts/` folders are mandatory. [ADR-0005](docs/adr/0005-repository-management-and-tooling.md) defines their roles and just's repository management and tooling aggregation contract.
 

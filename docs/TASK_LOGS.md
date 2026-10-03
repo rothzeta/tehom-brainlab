@@ -328,3 +328,20 @@ ln -s ../../.agents/skills/ruach-simplification .claude/skills/ruach-simplificat
 ```
 
 These commands were not executed. They would create discovery aliases, not separately maintained definitions or native agents. The Coordinator can load its selected canonical workflow directly; a role-specific native workflow discovery surface can be considered when that launch needs it. Do not expose the whole workflow directory to every worker. A future Claude adapter check must verify the native catalog and invocation, rather than count file access as registration. Codex needs no corresponding skill aliases; its worker filter was per invocation only.
+
+## 2026-10-03 Repo root CLI tooling
+
+Scope: implement `just repo-root`, backed by executable `bin/repo-root` and implementation `scripts/repo-root.sh`. Direct invocation by absolute path from an unrelated cwd and in checkouts with spaces prints exactly one absolute path line to stdout and exits zero. Extra arguments fail nonzero with a concise usage diagnostic on stderr and no path on stdout. Added black-box acceptance tests in `scripts/tests/test_repo_root.py` and updated relevant documentation in `README.md` and `docs/CURRENT.md`. Baseline inspected: `ccd0668c25af53d72a55c2148311b122d64ae036`.
+
+| Command | Result |
+| --- | --- |
+| `sh -n bin/repo-root scripts/repo-root.sh` | Exit 0; shell syntax checks passed. |
+| `./bin/repo-root` | Exit 0; prints repository root path `/tmp/brainlab-orch2-agy`. |
+| `./bin/repo-root unexpected` | Exit 1; stderr `usage: repo-root`, stdout empty. |
+| `just repo-root` | Exit 0; prints repository root path `/tmp/brainlab-orch2-agy`. |
+| `just repo-root unexpected` | Exit 1; stderr contains `usage: repo-root`, stdout empty. |
+| `cd /tmp && /tmp/brainlab-orch2-agy/bin/repo-root` | Exit 0; prints `/tmp/brainlab-orch2-agy` when invoked by absolute path from unrelated cwd. |
+| `just --list` | Exit 0; lists `repo-root` alongside `default`, `doctor`, and `export-tokens`. |
+| `just doctor` | Exit 0; passes existing environment inspections. |
+| `python3 -m unittest discover -s scripts/tests -v` | Exit 0; 8 black-box contract tests in `scripts/tests/test_repo_root.py` passed in 0.105s, covering no-args root output, unrelated cwd absolute invocation, subdirectory invocation, extra arguments failure (exit != 0, empty stdout, stderr usage message), direct script invocation, and checkout paths containing spaces. |
+| `git diff --check` | Exit 0; no tracked whitespace errors. |
