@@ -1,6 +1,118 @@
 ```yaml
 task_id: orch2-codex-repo-root
 role: implementer
+phase: merge-delivery
+status: complete
+revision: 2396aa91627815570f258961009c71f97721ac83
+report: docs/mailbox/orch2-codex-repo-root/implementer.md
+verification: passed
+tested_revision: 2396aa91627815570f258961009c71f97721ac83
+review: no-blockers
+destination: experiment/orch2-codex-delivery
+delivered_revision: 2396aa91627815570f258961009c71f97721ac83
+needs_decision: false
+blockers: []
+```
+
+# Local merge and delivery evidence
+
+Accepted independently reviewed/tested candidate: `901afe55e47fa454b7c1bff32dda9e9bb32485bd`; functional ancestor: `bee4cd80395b6ec893e95ad0f89a462ef9a8aaae`. The Coordinator authorized local delivery after Reviewer `oc2-codex-review` returned complete, passed, no-blockers, and no decisions. The [Reviewer report](reviewer.md) is included verbatim. Its blob identity is `9f39299b8446786c8233555ce017160203796bf1`.
+
+Original and immediately pre-merge destination tip: `ccd0668c25af53d72a55c2148311b122d64ae036`. Actual destination: `experiment/orch2-codex-delivery`, checked out only in `/tmp/brainlab-orch2-codex`. It had not advanced. Pending owned clarification and Reviewer evidence were committed on `candidate/orch2-codex-repo-root` as `2396aa91627815570f258961009c71f97721ac83`; this successor changes only the two reports versus the accepted candidate. The destination was first fast-forwarded to the exact accepted candidate and then fast-forwarded to that evidence-only successor. Both operations succeeded without conflicts or a merge commit.
+
+Checked delivery revision: `2396aa91627815570f258961009c71f97721ac83`. HEAD and destination matched it and the worktree was clean when verification ran. The accepted reviewed candidate is an ancestor, all command/test content and modes are unchanged, protected files and prototypes are preserved, and all required black-box acceptance tests pass. Earlier independent command-discovery, doctor, and exporter-help checks are reused because their command/test content is identical to the reviewed revision; no material changes or further review are needed.
+
+The final evidence-only successor on the destination commits `docs/CURRENT.md`, `docs/TASK_LOGS.md`, and this owned report. This durable TOP handoff deliberately identifies the checked delivery revision before its final evidence commit, as authorized; the terminal handoff identifies the final branch SHA in `revision` and `delivered_revision`. Finalization checks must establish unchanged command/test content, exact three-file evidence-only difference, verbatim Reviewer report, ancestry, no whitespace errors, and a clean final worktree before completing delivery. No uncommitted report is left as a substitute for that evidence commit.
+
+Changed files during this delivery phase: the pending Implementer clarification and newly included Reviewer report, then CURRENT/TASK_LOGS/Implementer delivery evidence. Reviewer content is never rewritten. No command, test, README, recipe, executable mode, prototype, canonical instruction, skill, role, native agent file, or persistent harness setting was changed. No push or other run/worktree/master mutation occurred. There are no blockers or decisions.
+
+Exact merge and delivery-check evidence is recorded in [TASK_LOGS](../../TASK_LOGS.md#local-review-and-delivery). Commands and actual outcomes:
+
+- `git add docs/mailbox/orch2-codex-repo-root/implementer.md docs/mailbox/orch2-codex-repo-root/reviewer.md` and `git commit -m 'Preserve accepted repo-root candidate review evidence'`: exit 0; created `2396aa91627815570f258961009c71f97721ac83`.
+- `test "$(git rev-parse experiment/orch2-codex-delivery)" = ccd0668c25af53d72a55c2148311b122d64ae036`: exit 0 immediately before delivery.
+- `git switch experiment/orch2-codex-delivery`: exit 0.
+- `git merge --ff-only 901afe55e47fa454b7c1bff32dda9e9bb32485bd`: exit 0; fast-forward from original tip to accepted candidate.
+- `git merge --ff-only 2396aa91627815570f258961009c71f97721ac83`: exit 0; evidence-only fast-forward.
+- `git branch --show-current`, `git rev-parse HEAD`, `git status --porcelain=v1`: exit 0 each; assigned destination, checked revision above, and empty status.
+- `python3 scripts/tests/test_repo_root.py`: exit 0; all 3 tests passed in 0.855 seconds on checked delivery, covering all bin/script/just success, failure, unrelated cwd, space-path, exact stdout/status/stderr, and executable cases.
+- `sh -n bin/repo-root scripts/repo-root.sh`: exit 0.
+- `git diff ccd0668c25af53d72a55c2148311b122d64ae036 HEAD --check`: exit 0.
+- Exact delivery audit below: exit 0; every identity, ancestry, preservation, content-equality, and output assertion passed.
+
+```sh
+python3 - <<'PY'
+from pathlib import Path
+import os
+import subprocess
+
+reviewed = '901afe55e47fa454b7c1bff32dda9e9bb32485bd'
+delivery = '2396aa91627815570f258961009c71f97721ac83'
+source = 'ccd0668c25af53d72a55c2148311b122d64ae036'
+report = 'docs/mailbox/orch2-codex-repo-root/reviewer.md'
+def git(*args):
+    return subprocess.check_output(['git', *args], text=True).strip()
+assert git('branch', '--show-current') == 'experiment/orch2-codex-delivery'
+assert git('rev-parse', 'HEAD') == delivery
+assert git('rev-parse', 'experiment/orch2-codex-delivery') == delivery
+assert not git('status', '--porcelain=v1')
+subprocess.run(['git', 'merge-base', '--is-ancestor', reviewed, delivery], check=True)
+assert set(git('diff', '--name-only', reviewed, delivery).splitlines()) == {'docs/mailbox/orch2-codex-repo-root/implementer.md', report}
+assert not git('diff', '--exit-code', reviewed, delivery, '--', 'bin', 'scripts', 'justfile', 'README.md', 'docs/CURRENT.md', 'docs/TASK_LOGS.md')
+assert git('rev-parse', f'{delivery}:{report}') == '9f39299b8446786c8233555ce017160203796bf1'
+assert git('hash-object', report) == '9f39299b8446786c8233555ce017160203796bf1'
+assert not git('diff', source, delivery, '--', 'poc-001-linked-formation', 'AGENTS.md', 'CLAUDE.md', '.agents', '.codex', '.claude')
+for path in ('bin/repo-root', 'scripts/repo-root.sh'):
+    assert git('ls-tree', delivery, path).startswith('100755 ')
+result = subprocess.run(['just', 'repo-root'], capture_output=True)
+assert result.returncode == 0
+assert result.stdout == os.fsencode(str(Path.cwd().resolve()) + '\n')
+assert result.stderr == b''
+print('PASS: delivery branch and clean checked revision:', delivery)
+print('PASS: reviewed candidate is ancestor; only report evidence differs; command/test content and modes equal reviewed candidate')
+print('PASS: Reviewer report preserved verbatim; protected files and prototype unchanged')
+print('PASS: just repo-root exact stdout, exit 0, empty stderr')
+PY
+```
+
+Final worktree state: clean after committing the delivery evidence. The final evidence audit below is the completion check: exit 0 confirms the final destination SHA, direct parent relationship to checked delivery, exact three-file evidence-only successor, unchanged command/test content and modes, verbatim Reviewer blob, protected scope, and empty status. Its final SHA is returned in the terminal handoff rather than recursively embedded in this commit.
+
+```sh
+python3 - <<'PY'
+import subprocess
+
+reviewed = '901afe55e47fa454b7c1bff32dda9e9bb32485bd'
+checked = '2396aa91627815570f258961009c71f97721ac83'
+source = 'ccd0668c25af53d72a55c2148311b122d64ae036'
+reviewer = 'docs/mailbox/orch2-codex-repo-root/reviewer.md'
+def git(*args):
+    return subprocess.check_output(['git', *args], text=True).strip()
+final = git('rev-parse', 'HEAD')
+assert git('branch', '--show-current') == 'experiment/orch2-codex-delivery'
+assert git('rev-parse', 'experiment/orch2-codex-delivery') == final
+assert git('rev-parse', 'HEAD^') == checked
+subprocess.run(['git', 'merge-base', '--is-ancestor', reviewed, final], check=True)
+assert set(git('diff', '--name-only', checked, final).splitlines()) == {'docs/CURRENT.md', 'docs/TASK_LOGS.md', 'docs/mailbox/orch2-codex-repo-root/implementer.md'}
+assert not git('diff', '--exit-code', reviewed, final, '--', 'bin', 'scripts', 'justfile', 'README.md')
+assert git('ls-tree', '-r', reviewed, 'bin', 'scripts', 'justfile', 'README.md') == git('ls-tree', '-r', final, 'bin', 'scripts', 'justfile', 'README.md')
+assert git('rev-parse', f'{final}:{reviewer}') == '9f39299b8446786c8233555ce017160203796bf1'
+assert git('hash-object', reviewer) == '9f39299b8446786c8233555ce017160203796bf1'
+allowed = {'README.md', 'justfile', 'bin/repo-root', 'scripts/repo-root.sh', 'scripts/tests/test_repo_root.py', 'docs/CURRENT.md', 'docs/TASK_LOGS.md', 'docs/mailbox/orch2-codex-repo-root/implementer.md', reviewer}
+assert set(git('diff', '--name-only', source, final).splitlines()) == allowed
+assert not git('diff', source, final, '--check')
+assert not git('status', '--porcelain=v1')
+print('PASS: final local delivery:', final)
+print('PASS: evidence-only successor of checked delivery; command/test content and modes identical to reviewed candidate; Reviewer preserved verbatim')
+print('PASS: exact authorized scope, no whitespace errors, final worktree clean')
+PY
+```
+
+No installation, asset rendering, application build, browser check, or playtest ran in this delivery phase. These remain outside the bounded command's acceptance. Earlier phase handoffs and evidence are preserved below and describe their respective historical state.
+
+## Prior phase handoffs and evidence
+
+```yaml
+task_id: orch2-codex-repo-root
+role: implementer
 phase: implementation-integration-verification
 status: complete
 revision: 901afe55e47fa454b7c1bff32dda9e9bb32485bd

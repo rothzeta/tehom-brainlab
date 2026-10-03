@@ -35,6 +35,32 @@ Committed full combined feature revision: `bee4cd80395b6ec893e95ad0f89a462ef9a8a
 
 The subsequent evidence-only commit updates TASK_LOGS and the owned report, preserving all command/test content from this successfully tested revision. Independent review has not run; no merge or push occurred. Candidate delivery remains deferred to the Coordinator's separate assignment.
 
+### Local review and delivery
+
+The Coordinator subsequently accepted the independent [Reviewer report](mailbox/orch2-codex-repo-root/reviewer.md): complete, verification passed, reviewed/tested candidate `901afe55e47fa454b7c1bff32dda9e9bb32485bd`, no blockers or decisions. Authorized local delivery into only `experiment/orch2-codex-delivery`. Original and immediately pre-merge destination tips both remained `ccd0668c25af53d72a55c2148311b122d64ae036`; no advancement or conflict occurred.
+
+Committed pending Implementer clarification and the verbatim Reviewer report as `2396aa91627815570f258961009c71f97721ac83` (`Preserve accepted repo-root candidate review evidence`). Its only changes versus the accepted candidate are those two reports. Reviewer blob identity before and after inclusion: `9f39299b8446786c8233555ce017160203796bf1`. No command/test changes were made.
+
+| Exact command/check | Actual result |
+| --- | --- |
+| `git rev-parse experiment/orch2-codex-delivery` | Exit 0; original source tip unchanged before delivery. |
+| `git diff --exit-code 901afe55e47fa454b7c1bff32dda9e9bb32485bd -- bin scripts justfile README.md docs/CURRENT.md docs/TASK_LOGS.md` | Exit 0 before evidence commit; empty diff. |
+| `git hash-object docs/mailbox/orch2-codex-repo-root/reviewer.md` | Exit 0; blob identity above. |
+| `git add docs/mailbox/orch2-codex-repo-root/implementer.md docs/mailbox/orch2-codex-repo-root/reviewer.md` and `git commit -m 'Preserve accepted repo-root candidate review evidence'` | Exit 0 each; evidence-only commit `2396aa91627815570f258961009c71f97721ac83`. |
+| `test "$(git rev-parse experiment/orch2-codex-delivery)" = ccd0668c25af53d72a55c2148311b122d64ae036` | Exit 0 immediately before switching destination. |
+| `git switch experiment/orch2-codex-delivery` | Exit 0; only assigned destination checked out in this worktree. |
+| `git merge --ff-only 901afe55e47fa454b7c1bff32dda9e9bb32485bd` | Exit 0; fast-forward from original destination to exact reviewed candidate. |
+| `git merge --ff-only 2396aa91627815570f258961009c71f97721ac83` | Exit 0; fast-forward incorporating only pending report evidence. |
+| `git branch --show-current`; `git rev-parse HEAD`; `git status --porcelain=v1` | Exit 0 each; assigned destination, checked delivery revision `2396aa91627815570f258961009c71f97721ac83`, empty status. |
+| `python3 scripts/tests/test_repo_root.py` | Exit 0 on checked delivery revision; all 3 tests passed in 0.855 seconds, exercising all required bin/script/just acceptance cases. |
+| `sh -n bin/repo-root scripts/repo-root.sh` | Exit 0 on checked delivery revision. |
+| `git diff ccd0668c25af53d72a55c2148311b122d64ae036 HEAD --check` | Exit 0 on checked delivery revision. |
+| Delivery identity/shape audit, exact Python command in Implementer report | Exit 0; destination/HEAD and clean state confirmed; accepted candidate is ancestor; only report evidence differs; command/test/mode equality, verbatim Reviewer report, protected-file/prototype preservation, and exact `just repo-root` stdout/status/stderr passed. |
+
+Existing discovery, doctor, and exporter-help results from independent review are reused only after confirming unchanged command/test content versus its reviewed and tested candidate. CURRENT, TASK_LOGS, and the Implementer handoff now add an authorized evidence-only successor to checked delivery `2396aa91627815570f258961009c71f97721ac83`; the Reviewer report remains verbatim. Finalization checks require the final destination to descend from that checked delivery, an exact three-file evidence-only difference, unchanged command/test content and Reviewer blob, no whitespace errors, and empty worktree status. The terminal handoff identifies the final evidence commit SHA; the durable handoff identifies the checked delivery revision before that commit, avoiding recursive commit references. No push, master edit, other run/worktree edit, dependency installation, or material change occurred.
+
+Final evidence is committed with `git add docs/CURRENT.md docs/TASK_LOGS.md docs/mailbox/orch2-codex-repo-root/implementer.md` and `git commit -m 'Record local repo-root delivery and verified evidence'`. The exact final evidence audit is preserved in the Implementer report; its successful completion confirms the final destination SHA, direct evidence-only successor relationship, unchanged command/test tree and Reviewer blob, exact authorized scope, no whitespace errors, and clean final worktree. That audit must exit 0 before the complete terminal handoff, which supplies the final SHA without recursive documentation commits.
+
 ## 2026-10-03 Vault alignment
 
 Scope: align `docs/` with the user's Obsidian vault structure and adapt the missing plan/task conventions from `../enoch`. Inspected repository revision: `1cd41a0b419ddc0ac805f92c0af57b57064e800d`, with pre-existing uncommitted tooling changes, edits to the draft plans, and migration from `doc/` to `docs/`. No implementation commit was created.
