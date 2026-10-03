@@ -328,3 +328,22 @@ ln -s ../../.agents/skills/ruach-simplification .claude/skills/ruach-simplificat
 ```
 
 These commands were not executed. They would create discovery aliases, not separately maintained definitions or native agents. The Coordinator can load its selected canonical workflow directly; a role-specific native workflow discovery surface can be considered when that launch needs it. Do not expose the whole workflow directory to every worker. A future Claude adapter check must verify the native catalog and invocation, rather than count file access as registration. Codex needs no corresponding skill aliases; its worker filter was per invocation only.
+
+## 2026-10-03 Repo-root command
+
+Scope: task `orch-claude-repo-root`, Implementer worker `oc-claude-impl`. Add `just repo-root`, backed by `bin/repo-root` and `scripts/repo-root.sh`. Inspected base: `ccd0668c25af53d72a55c2148311b122d64ae036`; candidate branch `orch-claude-repo-root/candidate`, implementation commit `d10b6cdfd992ba1223ed3a3365fbacd0a1218065`. Follows the [ADR-0005](adr/0005-repository-management-and-tooling.md) `justfile` → `bin/` → `scripts/` convention. Report: [implementer handoff](mailbox/orch-claude-repo-root/implementer.md).
+
+Changed: new executables `bin/repo-root` and `scripts/repo-root.sh`, a thin `repo-root *args` recipe in `justfile`, the stdlib test `scripts/tests/test_repo_root.py`, and command mentions in [README](../README.md) and [CURRENT](CURRENT.md). With no arguments the command prints one line, the physical absolute path of the checkout containing the script (resolved from the script location, not the caller's cwd or Git), and exits 0. Any argument, including an empty one, prints `usage: repo-root (takes no arguments)` to stderr, nothing to stdout, and exits 2.
+
+| Command | Result |
+| --- | --- |
+| `cd / && python3 -m unittest discover -s /tmp/brainlab-orch-claude/scripts/tests -v` | Exit 0; 5 tests passed. Covers this checkout from `/`, an unrelated temp dir, and another checkout; a tooling copy at a path containing spaces invoked by absolute path from three cwds; extra-argument failure (`extra`, `--help`, `a` + `b c`, empty string) with empty stdout, nonzero exit, and a usage line on stderr; `just repo-root` with and without an extra argument; executable bits. |
+| Four mutants of `scripts/repo-root.sh` (print caller cwd; ignore arguments; usage on stdout; unquoted paths), each followed by the test command | Each exit 1; the original was restored and confirmed byte-identical with `cmp`. |
+| `just --list` | Exit 0; lists `default`, `doctor`, `export-tokens`, and `repo-root`. |
+| `just doctor` | Exit 0; reported Bun 1.4.2, Docker 29.7.2, just 1.40.0, Python 3.13.5, and daemon access. |
+| `just export-tokens --help` | Exit 0 (argument handling only; no export run). |
+| `sh -n bin/repo-root scripts/repo-root.sh`; `dash bin/repo-root` | Exit 0; dash printed the checkout root. |
+| `cd /tmp && just --justfile /tmp/brainlab-orch-claude/justfile repo-root extra` | Exit 2; stderr carried the usage line followed by just's own `error: Recipe ... failed` line; stdout empty. |
+| `git diff --check`; `git diff --stat ccd0668 -- poc-001-linked-formation assets shared tools AGENTS.md CLAUDE.md .agents/agents .agents/skills <existing bin/scripts files>` | Exit 0 and empty; prototype, asset, agent resource, and existing tooling files are unchanged. The justfile diff is only the appended recipe. |
+
+Limits: `shellcheck` is not installed and was not run. The fixture copies `bin/`, `scripts/`, and `justfile` rather than the whole checkout; it is not a Git worktree, which the path-based implementation does not require. Paths containing a trailing newline and invocation through a symlink to `bin/repo-root` placed outside the checkout were not tested; the latter would resolve relative to the symlink's location. No repository-wide test recipe was added.
