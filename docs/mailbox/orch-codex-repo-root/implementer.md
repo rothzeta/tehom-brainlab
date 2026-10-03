@@ -1,6 +1,6 @@
 # orch-codex-repo-root — Implementer handoff
 
-Task: `orch-codex-repo-root`. Role: Implementer and integration/merge owner. Status: `complete` for candidate preparation; independent review and explicit merge coordination remain pending.
+Task: `orch-codex-repo-root`. Role: Implementer and integration/merge owner. Status: `complete` for accepted candidate preparation; local delivery is authorized and being recorded below.
 
 ## Outcome
 
@@ -40,6 +40,12 @@ The space-path fixture copies the actual three command files, preserving modes, 
 
 Git metadata resolves to `/opt/dev/tehom-brainlab/.git/worktrees/brainlab-orch-codex`. The initial candidate branch creation failed with a read-only `index.lock` error. Its bounded, explicitly authorized escalation succeeded. The sandbox also mounts `.agents/scratch` read-only; the initial baseline-output redirect failed before running tests. Approved bounded retries kept test fixtures, baseline evidence and the scope checker in that authorized scratch directory. Git staging/commits used the same bounded escalation for shared metadata. No interactive approval or question dialog appeared, and no dialog was answered.
 
-## Blockers and integration state
+## Candidate preparation integration state (historical)
 
 No implementation blockers or failing required checks remain. No merge, destination update, master edit, push, install, other run/worktree, canonical resource change, native agent or persistent harness configuration change occurred. Destination is still its original revision. Independent review and explicit coordination are required before this owner performs a merge.
+
+## Independent review and delivery authorization
+
+Independent Reviewer `oc-codex-reviewer` completed review and testing of exact combined candidate `af6d0b7728522486bf0788f40139779423315a6b`: no material, blocking or optional findings. Its [owned report](reviewer.md) records eight suite tests, 36 independent subprocess cases, existing CLI, syntax/mode/scope/whitespace checks and environment limits. The [Coordinator report](coordinator.md) accepts that revision and assigns local delivery. Those reports are included unchanged; SHA-256 at receipt: Reviewer `2b543118c46ab5f8325daf37193bffe4525bf395610033d5d2a3dc7faf7ffd26`, Coordinator `9b365a5032b2e8972353e48be3218f62f463712f5687d34a97953af9b18d7cc3`.
+
+Before integration, `git rev-parse experiment/orch-codex-delivery` confirmed original `ccd0668c25af53d72a55c2148311b122d64ae036`. `git diff --exit-code af6d0b7728522486bf0788f40139779423315a6b -- bin scripts justfile README.md` passed. A bounded scratch delivery checker snapshots report bytes and all local branch refs, then limits reviewed-to-delivery changes to CURRENT, TASK_LOGS and this task's three reports. The technical review applies to the unchanged feature and tests; no refreshed review is required for these evidence-only successors. Delivery result and actual final checks will be appended after the local fast-forward.
