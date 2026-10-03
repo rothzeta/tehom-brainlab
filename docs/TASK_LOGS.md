@@ -21,6 +21,20 @@ Working-tree checks executed before the candidate commit:
 
 The initial candidate-branch operation failed because linked Git metadata is outside the writable sandbox; its automatic approval-reviewed retry succeeded. An attempted scratch directory creation failed because `.agents` is read-only in this sandbox; no scratch files were needed. These permission observations did not block implementation. No dependency install, PNG rendering, application suite, browser check, or playtest ran. The report retains detailed acceptance coverage, limitations, and later committed-revision evidence.
 
+Committed full combined feature revision: `bee4cd80395b6ec893e95ad0f89a462ef9a8aaae` (`Add checkout-root command with black-box contract checks`). Confirmed that revision in the shared workspace before rerunning combined verification; its parent and unchanged destination both equal the assigned source.
+
+| Command on the clean committed candidate | Actual result |
+| --- | --- |
+| `git rev-parse HEAD`; `git status --porcelain=v1` | Exit 0 each; exact candidate hash above and empty status. |
+| `python3 scripts/tests/test_repo_root.py` | Exit 0; all 3 tests passed in 0.247 seconds, including bin/script/just checks in unrelated cwd and a space-containing checkout. |
+| `sh -n bin/repo-root scripts/repo-root.sh` | Exit 0. |
+| `just repo-root` | Exit 0; `/tmp/brainlab-orch2-codex` followed by one newline. |
+| `git diff ccd0668c25af53d72a55c2148311b122d64ae036 --check` | Exit 0. |
+| Regression comparison, exact Python heredoc in the report | Exit 0 again; command discovery, doctor, and exporter help agree across entry points, all status 0 and stderr empty. Existing implementations and all prototype files match source. |
+| Candidate scope confirmation, exact Python heredoc in the report | Exit 0; tested full revision, source parent, clean owned branch, unchanged destination, exact eight-file scope, and both Git modes `100755` confirmed. |
+
+The subsequent evidence-only commit updates TASK_LOGS and the owned report, preserving all command/test content from this successfully tested revision. Independent review has not run; no merge or push occurred. Candidate delivery remains deferred to the Coordinator's separate assignment.
+
 ## 2026-10-03 Vault alignment
 
 Scope: align `docs/` with the user's Obsidian vault structure and adapt the missing plan/task conventions from `../enoch`. Inspected repository revision: `1cd41a0b419ddc0ac805f92c0af57b57064e800d`, with pre-existing uncommitted tooling changes, edits to the draft plans, and migration from `doc/` to `docs/`. No implementation commit was created.

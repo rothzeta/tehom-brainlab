@@ -1,3 +1,19 @@
+```yaml
+task_id: orch2-codex-repo-root
+role: implementer
+phase: implementation-integration-verification
+status: complete
+revision: bee4cd80395b6ec893e95ad0f89a462ef9a8aaae
+report: docs/mailbox/orch2-codex-repo-root/implementer.md
+verification: passed
+tested_revision: bee4cd80395b6ec893e95ad0f89a462ef9a8aaae
+review: not-run
+destination: experiment/orch2-codex-delivery
+delivered_revision: null
+needs_decision: false
+blockers: []
+```
+
 # orch2-codex-repo-root — Implementer evidence
 
 ## Inspection and candidate ownership
@@ -73,3 +89,46 @@ PY
 ## Limits and delivery boundary
 
 No destination merge or push is authorized in this phase; none performed. Independent review has not run. Wait for the Coordinator's review and explicit merge assignment. No installation, PNG rasterization, application build, browser check, or playtest was run; those do not exercise this bounded root command. Symlinked command entry points and newline-containing checkout names are outside the supplied acceptance conditions.
+
+## Committed combined candidate verification
+
+Full combined feature revision: `bee4cd80395b6ec893e95ad0f89a462ef9a8aaae`, commit `Add checkout-root command with black-box contract checks`. Its parent is the assigned source. This revision contains all eight assigned changed files; no other worker changes or conflicts exist. The destination was confirmed unchanged at `ccd0668c25af53d72a55c2148311b122d64ae036`. It has not been delivered.
+
+Successful verification on that exact committed candidate, with a clean worktree:
+
+| Exact command | Actual result |
+| --- | --- |
+| `git rev-parse HEAD` | Exit 0; `bee4cd80395b6ec893e95ad0f89a462ef9a8aaae`. |
+| `git status --porcelain=v1` | Exit 0; empty output. |
+| `python3 scripts/tests/test_repo_root.py` | Exit 0; all 3 tests passed in 0.247 seconds. |
+| `sh -n bin/repo-root scripts/repo-root.sh` | Exit 0. |
+| `just repo-root` | Exit 0; `/tmp/brainlab-orch2-codex` followed by one newline. |
+| `git diff ccd0668c25af53d72a55c2148311b122d64ae036 --check` | Exit 0. |
+| Exact regression command preserved above | Exit 0 again; discovery, doctor, exporter help passed through all existing entry points; original command files and all prototype files unchanged. |
+| Candidate scope confirmation below | Exit 0; full revision, parent, clean owned branch, unchanged destination, exact 8-file scope, and both Git executable modes confirmed. |
+
+Exact candidate scope confirmation:
+
+```sh
+python3 - <<'PY'
+import subprocess
+
+source = 'ccd0668c25af53d72a55c2148311b122d64ae036'
+revision = 'bee4cd80395b6ec893e95ad0f89a462ef9a8aaae'
+def git(*args):
+    return subprocess.check_output(['git', *args], text=True).strip()
+assert git('rev-parse', 'HEAD') == revision
+assert git('branch', '--show-current') == 'candidate/orch2-codex-repo-root'
+assert git('rev-parse', 'HEAD^') == source
+assert git('rev-parse', 'experiment/orch2-codex-delivery') == source
+assert not git('status', '--porcelain=v1')
+allowed = {'bin/repo-root', 'scripts/repo-root.sh', 'scripts/tests/test_repo_root.py', 'justfile', 'README.md', 'docs/CURRENT.md', 'docs/TASK_LOGS.md', 'docs/mailbox/orch2-codex-repo-root/implementer.md'}
+assert set(git('diff', '--name-only', source, revision).splitlines()) == allowed
+for path in ('bin/repo-root', 'scripts/repo-root.sh'):
+    assert git('ls-files', '-s', path).startswith('100755 '), path
+print('Combined candidate confirmed:', revision)
+print('Clean owned branch; parent and unchanged destination match source; exact 8-file scope; both executable modes are 100755')
+PY
+```
+
+The candidate branch also receives an evidence-only commit updating this report and TASK_LOGS after those successful checks. The structured `revision` and `tested_revision` identify the fully tested feature commit above; the follow-up changes no command, test, executable mode, recipe, README, or CURRENT content. Review the candidate branch tip with that documented evidence-only difference. No blocker or decision is pending in this phase; independent review and the separate delivery assignment remain required.
