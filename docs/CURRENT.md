@@ -6,7 +6,7 @@ As of 2026-10-03. The revised portable baseline is committed as `384e26233a41d99
 
 Brainlab contains independent prototype folders, the POC 001 design brief, shared assets and provenance, repository CLI tooling, and twelve draft implementation plans. POC 001 has no package manifest, dependency lockfile, runnable application, or executable test suite. Dependencies and versions have not been selected.
 
-The root justfile exposes repository tooling inspection and the optional token exporter. Prototype application recipes are planned under P01 and later slices; they are not available yet. The [asset import record](exploitation/asset-import-001.md) retains its original scope and verification provenance; that verification was not rerun during this vault change.
+The root justfile exposes repository tooling inspection, the optional token exporter, and `just repo-root`, which prints this checkout's absolute root path through `bin/repo-root` and `scripts/repo-root.sh` and rejects extra arguments. Its Python stdlib acceptance checks live in `scripts/tests/`; see the [repo-root task log](TASK_LOGS.md#2026-10-03-just-repo-root-command). The command is on candidate branch `candidate/orch2-claude-repo-root` pending review and merge. Prototype application recipes are planned under P01 and later slices; they are not available yet. The [asset import record](exploitation/asset-import-001.md) retains its original scope and verification provenance; that verification was not rerun during this vault change.
 
 ## Direction and planned work
 

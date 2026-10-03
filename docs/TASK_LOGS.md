@@ -328,3 +328,20 @@ ln -s ../../.agents/skills/ruach-simplification .claude/skills/ruach-simplificat
 ```
 
 These commands were not executed. They would create discovery aliases, not separately maintained definitions or native agents. The Coordinator can load its selected canonical workflow directly; a role-specific native workflow discovery surface can be considered when that launch needs it. Do not expose the whole workflow directory to every worker. A future Claude adapter check must verify the native catalog and invocation, rather than count file access as registration. Codex needs no corresponding skill aliases; its worker filter was per invocation only.
+
+## 2026-10-03 just repo-root command
+
+Scope: task `orch2-claude-repo-root`, Implementer. Source revision `ccd0668c25af53d72a55c2148311b122d64ae036`; work on `candidate/orch2-claude-repo-root`, not merged. Tested revision `f5acff3a666aad6033ce5577b2f01e0288a30fbf`. Report: [implementer handoff](mailbox/orch2-claude-repo-root/implementer.md).
+
+Changed: added `bin/repo-root` (resolves its checkout like the existing entry points and delegates), `scripts/repo-root.sh` (prints the root resolved from its own location; any argument prints `usage: repo-root (takes no arguments)` on stderr and exits 2), a thin `repo-root *args` recipe, `scripts/tests/test_repo_root.py`, and one README sentence. Existing recipes and prototype files are unchanged.
+
+| Command | Result |
+| --- | --- |
+| `cd /tmp && PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s /tmp/brainlab-orch2-claude/scripts/tests -v` | Exit 0; 5 tests passed: direct invocation from an unrelated cwd, copied checkout whose path contains spaces, extra arguments (`extra`, `--help`, two args with a space, empty string), `just --justfile … repo-root` for the real and spaced copies, and `just` with an extra argument. |
+| Mutation runs of the same suite with `scripts/repo-root.sh` replaced by `pwd`, then with the argument rejection disabled | 7 and 5 failures respectively; the original script restored and passing. |
+| `cd / && /tmp/brainlab-orch2-claude/bin/repo-root`; same with `a b` | Exit 0, `/tmp/brainlab-orch2-claude`; exit 2, usage on stderr, 0 stdout bytes. |
+| `just --justfile /tmp/brainlab-orch2-claude/justfile repo-root` from `/` | Exit 0, one line with the checkout root. |
+| `just --list`, `just doctor`, `just export-tokens --help` | Exit 0 each; `repo-root *args` listed alongside the existing recipes. Actual PNG export was not run (optional CairoSVG). |
+| `sh -n bin/repo-root scripts/repo-root.sh`; `git diff --check ccd0668 HEAD` | Exit 0 each. |
+
+Limitations: the printed path is the logical path of the checkout (symlinked parents are not resolved); tests compare it by file identity. The repository had no prior test suite to rerun. Independent review has not been performed.
