@@ -328,3 +328,31 @@ ln -s ../../.agents/skills/ruach-simplification .claude/skills/ruach-simplificat
 ```
 
 These commands were not executed. They would create discovery aliases, not separately maintained definitions or native agents. The Coordinator can load its selected canonical workflow directly; a role-specific native workflow discovery surface can be considered when that launch needs it. Do not expose the whole workflow directory to every worker. A future Claude adapter check must verify the native catalog and invocation, rather than count file access as registration. Codex needs no corresponding skill aliases; its worker filter was per invocation only.
+
+## 2026-10-03 orch-codex-repo-root candidate
+
+Task: `orch-codex-repo-root`; Implementer and integration/merge owner. Scope: `just repo-root`, executable `bin/repo-root`, implementation `scripts/repo-root.sh`, new Python standard-library subprocess tests, relevant README/CURRENT facts and durable evidence. Inspected source and original destination `experiment/orch-codex-delivery`: `ccd0668c25af53d72a55c2148311b122d64ae036`. The worktree was clean. Read the canonical Implementer role, existing just/bin/scripts conventions, SCHEMA, ADR-0005/0006, and applied `ruach-testing`. Existing commands, prototype files and tests, canonical instructions/roles/skills, native agents and persistent harness configuration were preserved.
+
+Created `candidate/orch-codex-repo-root-20261003-7a4f9c2e` from source in `/tmp/brainlab-orch-codex`. Combined implementation commit and exact tested revision: `0b224052b1ef5d16022f0f741a180568d4a956bd`. This task-log entry and [owned report](mailbox/orch-codex-repo-root/implementer.md) form a documentation-only successor on the candidate branch; its final tip is returned in the handoff. Destination remains `ccd0668c25af53d72a55c2148311b122d64ae036`; no merge is authorized until independent review and explicit coordination.
+
+The command prints exactly the physical absolute root and one newline with zero arguments; extra arguments fail with concise usage stderr and empty stdout. The recipe forwards arguments to bin, which resolves and delegates to the shell implementation. New tests exercise public subprocess boundaries and controlled delegation substitutes, preserving argument boundaries and observing error propagation.
+
+Commands executed from this worktree:
+
+| Command | Result |
+| --- | --- |
+| `git switch -c candidate/orch-codex-repo-root-20261003-7a4f9c2e ccd0668c25af53d72a55c2148311b122d64ae036` | Initial sandbox failure: shared Git `index.lock` read-only. Bounded approved retry exit 0; destination preserved. |
+| `PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s scripts/tests -v > .agents/scratch/orch-codex-repo-root-before.txt 2>&1` before implementation | Initial scratch redirect denied before tests ran. Approved retry exit 1; 8 tests, 13 subtest failures and 10 errors establish absence of the recipe/files. |
+| `git add README.md docs/CURRENT.md justfile bin/repo-root scripts/repo-root.sh scripts/tests/test_repo_root.py` and `git commit -m 'Add checkout-root CLI with black-box acceptance checks'` | Approved shared-metadata operations exit 0; six-file local implementation commit `0b224052b1ef5d16022f0f741a180568d4a956bd`. |
+| `PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s scripts/tests -v` at the exact tested commit | Exit 0; 8 tests passed. Covers both contributor commands and shell implementation, exact output/exit, foreign cwd, nested just lookup, spaced checkout layout, ordinary/option/empty/multiple argument rejection, just delegation and bin delegation. |
+| `python3 .agents/scratch/check-orch-codex-repo-root-scope.py implementation` | Exit 0 at the tested commit; six owned files only, executable mode, unchanged destination and preserved protected/prototype/existing-test paths. |
+| `just` and `just --list` | Both exit 0; existing commands and new recipe listed. |
+| `just doctor` and `./bin/doctor` | Both exit 0; Bun unavailable, Docker CLI `29.7.2` with inaccessible daemon, just `1.40.0`, Python `3.13.5`; existing scaffold-pending output preserved. |
+| `just export-tokens --help` and `./bin/export-token-pngs --help` | Both exit 0; existing optional exporter usage intact. |
+| `sh -n bin/doctor bin/export-token-pngs bin/repo-root scripts/doctor.sh scripts/repo-root.sh` | Exit 0; all relevant shell syntax passed. |
+| `git diff --check ccd0668c25af53d72a55c2148311b122d64ae036` and `git diff --cached --check` | Exit 0; whitespace clean. |
+| `python3 .agents/scratch/check-orch-codex-repo-root-scope.py combined` | Exit 0; combined candidate changes exactly eight owned files, destination unchanged, Git executable mode `100755`, file whitespace clean. |
+
+The source had no existing executable prototype suite or repository acceptance tests; none were edited. New tests use only the Python standard library plus the already available shell and just. Space-path tests copy actual command files into ignored scratch fixtures with their original modes and no Git metadata; no other Git checkout or worktree was created. Baseline evidence and the bounded scope checker remain local in `.agents/scratch/`. Scratch is sandbox-protected; approved test/checker runs kept temporary files within the assigned directory. No interactive approval/question dialog appeared.
+
+No required check remains failing. Full optional token rasterization, application/browser tests, builds and playtests were not run. No dependencies were installed, master edited, destination merged, push performed, native agent created or persistent harness configuration changed. Candidate preparation is complete; independent review and explicit merge coordination remain pending. Detailed evidence, files and integration state are in the [Implementer report](mailbox/orch-codex-repo-root/implementer.md).
