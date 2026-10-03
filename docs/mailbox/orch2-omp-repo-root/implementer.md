@@ -1,6 +1,108 @@
 ```
 task_id: orch2-omp-repo-root
 role: implementer
+phase: merge
+status: complete
+revision: 5895347b88c62031fa564f22ce8eeeb172610651
+report: docs/mailbox/orch2-omp-repo-root/implementer.md
+verification: passed
+tested_revision: 5895347b88c62031fa564f22ce8eeeb172610651
+review: no-blockers
+destination: experiment/orch2-omp-delivery
+delivered_revision: 5895347b88c62031fa564f22ce8eeeb172610651
+needs_decision: false
+blockers: none
+```
+
+# `just repo-root` — merge report
+
+## Review confirmation
+
+Read [`docs/mailbox/orch2-omp-repo-root/reviewer.md`](reviewer.md) directly (not taken on summary). Reviewer's structured block: `role: reviewer`, `status: complete`, `revision: b4357d25b00441f9696c822a21bd4623afb426b1`, `verification: passed`, `review: no-blockers`, `blockers: none`. The Reviewer independently re-ran the full test suite and every manual acceptance check (including its own freshly built space-in-path fixture) against `candidate/orch2-omp-repo-root` at `b4357d2`, confirmed in-scope-only file changes, and reported no material findings — carried forward here as `review: no-blockers`.
+
+## Pre-merge checks
+
+- `git rev-parse experiment/orch2-omp-delivery` → `ccd0668c25af53d72a55c2148311b122d64ae036` — unchanged since the candidate was prepared, confirmed directly with `git` before merging.
+- `git rev-parse candidate/orch2-omp-repo-root` → `640dcc97940f96265e5d62506ab3ce89d140c869` (tip after the Reviewer's own report commit `640dcc9`, on top of implementation `3d11154` and the Implementer's own report `b4357d2`).
+
+## Merge
+
+```
+$ git checkout experiment/orch2-omp-delivery
+$ git merge --ff-only candidate/orch2-omp-repo-root
+Updating ccd0668..640dcc9
+Fast-forward
+ README.md                                       |   2 +-
+ bin/repo-root                                   |   8 ++
+ docs/mailbox/orch2-omp-repo-root/implementer.md | 119 ++++++++++++++++++++
+ docs/mailbox/orch2-omp-repo-root/reviewer.md    | 141 ++++++++++++++++++++++++
+ justfile                                        |   4 +
+ scripts/repo-root.sh                            |   8 ++
+ scripts/tests/test_repo_root.py                 |  99 +++++++++++++++++
+ 7 files changed, 380 insertions(+), 1 deletion(-)
+```
+
+Fast-forward, no conflicts (destination had not diverged from the candidate's base), consistent with the task's preference. `experiment/orch2-omp-delivery` now points at `640dcc9`.
+
+## Post-merge documentation commit
+
+Added a dated `docs/TASK_LOGS.md` entry (`## 2026-10-03 just repo-root command`) and a summary paragraph in `docs/CURRENT.md`, both linking this report and the Reviewer's report. Committed on `experiment/orch2-omp-delivery`:
+
+```
+$ git add docs/TASK_LOGS.md docs/CURRENT.md
+$ git commit -m "Record just repo-root merge in TASK_LOGS and CURRENT"
+5895347b88c62031fa564f22ce8eeeb172610651
+```
+
+Final `experiment/orch2-omp-delivery` tip after this step: `5895347b88c62031fa564f22ce8eeeb172610651`.
+
+## Post-merge re-verification (on `experiment/orch2-omp-delivery` at `5895347`)
+
+```
+$ git branch --show-current
+experiment/orch2-omp-delivery
+$ git rev-parse HEAD
+640dcc97940f96265e5d62506ab3ce89d140c869   # (prior to the docs commit; content identical to 5895347 for the command itself)
+
+$ python3 scripts/tests/test_repo_root.py -v
+test_absolute_invocation_from_unrelated_cwd ... ok
+test_checkout_path_containing_space_resolves_correctly ... ok
+test_extra_argument_rejected_via_bin_entry_point ... ok
+test_extra_argument_rejected_via_script_implementation_directly ... ok
+test_no_args_prints_this_checkouts_root ... ok
+
+Ran 5 tests in 0.029s
+
+OK
+
+$ just repo-root
+/tmp/brainlab-orch2-omp
+$ echo $?
+0
+
+$ just --list
+Available recipes:
+    default             # List repository commands.
+    doctor              # Inspect development tools and Docker daemon access.
+    export-tokens *args # Export registered SVG tokens as PNGs (requires Python and CairoSVG).
+    repo-root           # Print this checkout's absolute repository root.
+```
+
+All re-verification passed on the merged destination branch; merged content is unchanged from the reviewed candidate (the merge was a pure fast-forward, so no diff exists between `b4357d2`/`640dcc9` content and the merged state).
+
+## Scope
+
+Only `docs/TASK_LOGS.md` and `docs/CURRENT.md` were edited in the post-merge documentation commit, plus this report update. No other file was touched; the merge commit itself carries only the already-reviewed candidate content. `master` and all other branches/worktrees were not touched.
+
+## Blockers
+
+None.
+
+---
+
+```
+task_id: orch2-omp-repo-root
+role: implementer
 phase: implementation
 status: complete
 revision: 3d11154cb2e35a4963bb5e77824b00ad2207a810
