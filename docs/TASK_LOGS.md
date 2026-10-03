@@ -347,3 +347,14 @@ Changed: new executables `bin/repo-root` and `scripts/repo-root.sh`, a thin `rep
 | `git diff --check`; `git diff --stat ccd0668 -- poc-001-linked-formation assets shared tools AGENTS.md CLAUDE.md .agents/agents .agents/skills <existing bin/scripts files>` | Exit 0 and empty; prototype, asset, agent resource, and existing tooling files are unchanged. The justfile diff is only the appended recipe. |
 
 Limits: `shellcheck` is not installed and was not run. The fixture copies `bin/`, `scripts/`, and `justfile` rather than the whole checkout; it is not a Git worktree, which the path-based implementation does not require. Paths containing a trailing newline and invocation through a symlink to `bin/repo-root` placed outside the checkout were not tested; the latter would resolve relative to the symlink's location. No repository-wide test recipe was added.
+
+### Review
+
+Independent review by `oc-claude-review` of `ccd0668c25af53d72a55c2148311b122d64ae036..96ea6affa079034a2e483a607ff7320117a7717c`: verdict approve, no blocking findings. See the [reviewer report](mailbox/orch-claude-repo-root/reviewer.md) for its probes and commands. Optional follow-ups, not addressed in this task:
+
+- An entry point reached through a symlink placed outside the checkout resolves relative to the symlink and fails. This matches the existing `bin/` wrapper pattern.
+- Test runs leave an untracked `scripts/tests/__pycache__/`; `.gitignore` has no `__pycache__/` entry.
+- `test_entry_points_are_executable` is redundant with the tests that execute the entry points.
+- The `pwd -P` physical-path output is intentional; noted for awareness only.
+
+The commit recording this review changes documentation only. After it, `cd / && python3 -m unittest discover -s /tmp/brainlab-orch-claude/scripts/tests -v` was rerun on the new candidate HEAD; results are reported in the implementer's handoff. The merge outcome is reported in the handoff rather than in a post-merge commit, so the delivered revision equals the final candidate.
