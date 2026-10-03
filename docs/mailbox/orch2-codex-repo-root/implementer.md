@@ -3,7 +3,7 @@ task_id: orch2-codex-repo-root
 role: implementer
 phase: implementation-integration-verification
 status: complete
-revision: bee4cd80395b6ec893e95ad0f89a462ef9a8aaae
+revision: 901afe55e47fa454b7c1bff32dda9e9bb32485bd
 report: docs/mailbox/orch2-codex-repo-root/implementer.md
 verification: passed
 tested_revision: bee4cd80395b6ec893e95ad0f89a462ef9a8aaae
@@ -132,3 +132,17 @@ PY
 ```
 
 The candidate branch also receives an evidence-only commit updating this report and TASK_LOGS after those successful checks. The structured `revision` and `tested_revision` identify the fully tested feature commit above; the follow-up changes no command, test, executable mode, recipe, README, or CURRENT content. Review the candidate branch tip with that documented evidence-only difference. No blocker or decision is pending in this phase; independent review and the separate delivery assignment remain required.
+
+## Final candidate clarification
+
+The candidate has an evidence-only successor: `901afe55e47fa454b7c1bff32dda9e9bb32485bd` (`Record repo-root candidate verification and handoff`). This is the final tip of `candidate/orch2-codex-repo-root` and the corrected TOP handoff's `revision`. The earlier paragraph's description of the structured revision is superseded by this clarification; prior verification evidence is preserved. `tested_revision` remains `bee4cd80395b6ec893e95ad0f89a462ef9a8aaae`.
+
+Clarification checks executed:
+
+- `git rev-parse HEAD` and `git rev-parse candidate/orch2-codex-repo-root`: exit 0, both `901afe55e47fa454b7c1bff32dda9e9bb32485bd`.
+- `git status --porcelain=v1`: exit 0, empty before this report correction.
+- `git log -2 --format='%H %s'`: exit 0, identifies the evidence-only successor and tested feature commit.
+- `git diff --name-only bee4cd80395b6ec893e95ad0f89a462ef9a8aaae candidate/orch2-codex-repo-root`: exit 0; only `docs/TASK_LOGS.md` and this owned report differ.
+- `git diff --exit-code bee4cd80395b6ec893e95ad0f89a462ef9a8aaae candidate/orch2-codex-repo-root -- bin scripts justfile README.md docs/CURRENT.md`: exit 0, empty diff. All command/test content, executable modes, recipe, README, and CURRENT are identical to the successfully tested feature commit.
+
+This clarification edits only the owned report in the workspace; no further commit is created, so the candidate branch remains at the final SHA above. No command or test content was modified, no unrelated verification was rerun, and no merge or push occurred. Independent review remains not run.
