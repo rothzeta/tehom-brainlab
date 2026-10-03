@@ -2,6 +2,25 @@
 
 Record dated execution, evidence, and limitations here. Intended work follows [ADR-0002](adr/0002-plan-filenames.md) and [ADR-0003](adr/0003-implementation-plan-writing.md). Retain historical entries and link governing plans and detailed playtest reports where applicable.
 
+## 2026-10-03 orch2-codex repo-root
+
+Task `orch2-codex-repo-root`, Implementer and designated integration/merge owner. Inspected a clean `/tmp/brainlab-orch2-codex` at source `ccd0668c25af53d72a55c2148311b122d64ae036`, initially on destination `experiment/orch2-codex-delivery`; recorded that same revision as its original tip. Created owned branch `candidate/orch2-codex-repo-root` directly from source. Destination merging is deferred until independent review and a separate Coordinator assignment. No push or other worktree edit occurred.
+
+Added executable `bin/repo-root`, executable shell implementation `scripts/repo-root.sh`, a thin `just repo-root` recipe, and stdlib black-box tests under `scripts/tests`. Updated README usage, CURRENT facts, and the [owned Implementer report](mailbox/orch2-codex-repo-root/implementer.md). Existing commands, all prototype files, canonical instructions, roles/skills, native agent files, and persistent harness configuration remain unchanged. ADR-0006 and the technical testing/simplification skills guided the bounded implementation; no workflow body was read.
+
+Working-tree checks executed before the candidate commit:
+
+| Command | Result |
+| --- | --- |
+| `python3 scripts/tests/test_repo_root.py` | Exit 0, 3 tests passed; 12 successful invocations, 24 invalid-argument invocations, and executable access checks across the actual and space-containing copied checkouts. All bin/script/just entry points enforce exact root-line stdout, status, stderr, unrelated cwd behavior, and argument rejection. Rerun after strengthening stderr assertions also passed. |
+| `sh -n bin/repo-root scripts/repo-root.sh` | Exit 0. |
+| `git diff --check` | Exit 0. |
+| `just --list` | Exit 0; all existing recipes plus repo-root discovered. |
+| `just --version`; `python3 --version` | Exit 0 each: just 1.40.0, Python 3.13.5. |
+| Regression comparison (`python3 - <<'PY' ... PY`, exact command in the report) | Exit 0; `just` and `just --list` agree; doctor via just/bin/script agrees; exporter `--help` via just/bin/Python agrees. Every invocation exits 0 with empty stderr. Existing command files are byte-identical to source, and prototype diff is empty. |
+
+The initial candidate-branch operation failed because linked Git metadata is outside the writable sandbox; its automatic approval-reviewed retry succeeded. An attempted scratch directory creation failed because `.agents` is read-only in this sandbox; no scratch files were needed. These permission observations did not block implementation. No dependency install, PNG rendering, application suite, browser check, or playtest ran. The report retains detailed acceptance coverage, limitations, and later committed-revision evidence.
+
 ## 2026-10-03 Vault alignment
 
 Scope: align `docs/` with the user's Obsidian vault structure and adapt the missing plan/task conventions from `../enoch`. Inspected repository revision: `1cd41a0b419ddc0ac805f92c0af57b57064e800d`, with pre-existing uncommitted tooling changes, edits to the draft plans, and migration from `doc/` to `docs/`. No implementation commit was created.
