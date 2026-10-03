@@ -40,6 +40,8 @@ Claude Code did not register any `ruach-*` skills in its native Skill tool. The 
 
 Codex CLI `0.160.0` natively discovers all three skills in `.agents/skills/`. Its Architect launch injected the canonical role through `developer_instructions` and disabled `ruach-workflow-feature` for that invocation. A prompt-input comparison confirmed the exact AGENTS and role bodies, preserved existing developer messages, and a worker catalog containing only the two technical Ruach skills. The live session identified the same boundaries and used those skills in its [readiness report](mailbox/codex-architect-injection/architect.md). No native agent, persistent configuration, or skill adapter was required. The worker observed Bun unavailable on its PATH and inaccessible Docker daemon access; it ran no application acceptance checks. These observations describe that session, rather than a repository stack incompatibility.
 
+`just repo-root` now exists alongside `doctor` and `export-tokens`. `bin/repo-root` resolves its own install location (no cwd or git dependence) and execs `scripts/repo-root.sh`, which prints this checkout's absolute root with no arguments; both layers independently reject extra arguments with a usage diagnostic. See the [repo-root command record](TASK_LOGS.md#2026-10-03-just-repo-root-command) for the candidate, merge, and verification evidence.
+
 ## Verification and limits
 
 The [vault alignment task log](TASK_LOGS.md#2026-10-03-vault-alignment) records documentation changes and executed checks. No application tests, browser combat checks, or human playtests were performed in this task. [Playtests](playtests/README.md) currently contains navigation and a template only.

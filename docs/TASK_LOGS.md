@@ -328,3 +328,25 @@ ln -s ../../.agents/skills/ruach-simplification .claude/skills/ruach-simplificat
 ```
 
 These commands were not executed. They would create discovery aliases, not separately maintained definitions or native agents. The Coordinator can load its selected canonical workflow directly; a role-specific native workflow discovery surface can be considered when that launch needs it. Do not expose the whole workflow directory to every worker. A future Claude adapter check must verify the native catalog and invocation, rather than count file access as registration. Codex needs no corresponding skill aliases; its worker filter was per invocation only.
+
+## 2026-10-03 `just repo-root` command
+
+Scope: add a `just repo-root` command that prints this checkout's absolute root with no arguments, following the existing `bin/doctor` → `scripts/doctor.sh` → `justfile` convention from [ADR-0005](adr/0005-repository-management-and-tooling.md), with stdlib-only acceptance tests. Candidate branch: `candidate/orch2-omp-repo-root`, created from `experiment/orch2-omp-delivery` at `ccd0668c25af53d72a55c2148311b122d64ae036`. Implementation commit: `3d11154cb2e35a4963bb5e77824b00ad2207a810`. Merged into `experiment/orch2-omp-delivery` by fast-forward at `640dcc97940f96265e5d62506ab3ce89d140c869` (no conflicts; destination had not advanced since the candidate was prepared).
+
+Added `bin/repo-root` (resolves its own install location via `CDPATH= cd -- "$(dirname -- "$0")/.." && pwd`, no git dependency, no cwd dependence; rejects any argument with a usage diagnostic on stderr and nonzero exit; otherwise execs `scripts/repo-root.sh "$@"`) and `scripts/repo-root.sh` (independently enforces the same zero-argument contract and prints the resolved root). Added a thin `repo-root:` recipe to the root `justfile`. Added `scripts/tests/test_repo_root.py`, a stdlib `unittest` black-box suite covering no-arg invocation, invocation by absolute path from an unrelated cwd, a checkout path containing a space, and extra-argument rejection at both the `bin/` and `scripts/` layers. Updated the README `just` command-surface paragraph to mention `just repo-root`. No ADR-0005 edit was needed; it already covers this pattern generically through the existing `doctor`/`export-tokens` examples — confirmed independently by both the Implementer and the Reviewer.
+
+An independent Reviewer inspected `candidate/orch2-omp-repo-root` at `b4357d25b00441f9696c822a21bd4623afb426b1`, re-ran the full acceptance test suite and every manual check independently (including its own freshly constructed space-in-path fixture), confirmed in-scope file changes only, and reported `review: no-blockers`. See [the reviewer's report](mailbox/orch2-omp-repo-root/reviewer.md) for its exact independent commands and results.
+
+### Executed verification
+
+| Command | Result |
+| --- | --- |
+| `python3 scripts/tests/test_repo_root.py -v` (on merged `experiment/orch2-omp-delivery` at `640dcc9`) | Exit 0; all 5 tests passed: no-args root, absolute-path invocation from an unrelated cwd, checkout path containing a space, and extra-argument rejection at both `bin/repo-root` and `scripts/repo-root.sh`. |
+| `./bin/repo-root` (repo root) | Exit 0; printed `/tmp/brainlab-orch2-omp`. |
+| `(cd /tmp && /tmp/brainlab-orch2-omp/bin/repo-root)` | Exit 0; printed `/tmp/brainlab-orch2-omp`. |
+| `./bin/repo-root extra` | Exit 1; empty stdout; stderr `usage: repo-root`. |
+| `just repo-root` (on merged `experiment/orch2-omp-delivery`) | Exit 0; printed `/tmp/brainlab-orch2-omp`. |
+| `just --list` (on merged `experiment/orch2-omp-delivery`) | Exit 0; lists `default`, `doctor`, `export-tokens`, and `repo-root`; `doctor` and `export-tokens` unchanged. |
+| `git merge --ff-only candidate/orch2-omp-repo-root` (from `experiment/orch2-omp-delivery` at `ccd0668`) | Fast-forward to `640dcc9`; no conflicts. |
+
+No application suite, build, or playtest ran; this is a repository-tooling command with no application dependency. See [the implementer's report](mailbox/orch2-omp-repo-root/implementer.md) for the full implementation-phase and merge-phase evidence.
