@@ -1,5 +1,43 @@
 # orch2-claude-repo-root — Implementer handoff
 
+## Merge phase
+
+```yaml
+task_id: orch2-claude-repo-root
+role: implementer
+phase: merge
+status: complete
+revision: evidence-only commit adding this section on experiment/orch2-claude-delivery (direct child of a6dddad; exact SHA in the terminal handoff)
+report: docs/mailbox/orch2-claude-repo-root/implementer.md
+verification: passed
+tested_revision: a6dddadc43e35afe06df5959398d75b9faa11ba8
+review: no-blockers
+destination: experiment/orch2-claude-delivery
+delivered_revision: evidence-only commit adding this section (same as revision)
+needs_decision: false
+blockers: none
+```
+
+- **Reviewed candidate:** `candidate/orch2-claude-repo-root` at `a6dddadc43e35afe06df5959398d75b9faa11ba8` (tested command/test content `f5acff3a666aad6033ce5577b2f01e0288a30fbf`); [reviewer report](reviewer.md): no blockers, optional findings not acted on per assignment.
+- **Destination:** `experiment/orch2-claude-delivery`, confirmed at `ccd0668c25af53d72a55c2148311b122d64ae036` before merging (not advanced).
+- **Merge outcome:** `git merge --ff-only a6dddad` — fast-forward `ccd0668..a6dddad`; no merge commit, no conflicts. Merged revision = `a6dddad`.
+- **Tested delivery revision:** `a6dddad` (destination HEAD after fast-forward).
+- **Content identity:** `git diff a6dddad HEAD` was empty after the merge; `bin/`, `scripts/`, `justfile`, and `README.md` are identical across the reviewed candidate, the merged revision, and the evidence commit (the evidence commit changes only `docs/CURRENT.md`, `docs/TASK_LOGS.md`, this report, and adds the unmodified `reviewer.md`).
+
+| Command (on destination at `a6dddad`) | Result |
+| --- | --- |
+| `git rev-parse experiment/orch2-claude-delivery candidate/orch2-claude-repo-root` (before merge) | `ccd0668…`, `a6dddad…` |
+| `git switch experiment/orch2-claude-delivery && git merge --ff-only a6dddadc43e35afe06df5959398d75b9faa11ba8` | Fast-forward; HEAD `a6dddad` |
+| `git diff --stat a6dddad HEAD`; `git diff --quiet a6dddad HEAD -- bin scripts justfile README.md` | Empty; exit 0 |
+| `cd /tmp && PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s /tmp/brainlab-orch2-claude/scripts/tests -v` | Exit 0; 5/5 passed |
+| `cd / && just --justfile /tmp/brainlab-orch2-claude/justfile repo-root` | Exit 0; `/tmp/brainlab-orch2-claude` |
+| `cd / && just --justfile /tmp/brainlab-orch2-claude/justfile repo-root extra` | Exit 2; usage on stderr plus just's recipe-failure line |
+| `just repo-root` (from worktree root) | Exit 0; `/tmp/brainlab-orch2-claude` |
+
+Prior verification evidence below is reused because command/test content is unchanged. No push; master untouched.
+
+## Implement phase
+
 ```yaml
 task_id: orch2-claude-repo-root
 role: implementer

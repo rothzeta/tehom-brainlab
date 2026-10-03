@@ -345,3 +345,17 @@ Changed: added `bin/repo-root` (resolves its checkout like the existing entry po
 | `sh -n bin/repo-root scripts/repo-root.sh`; `git diff --check ccd0668 HEAD` | Exit 0 each. |
 
 Limitations: the printed path is the logical path of the checkout (symlinked parents are not resolved); tests compare it by file identity. The repository had no prior test suite to rerun. Independent review has not been performed.
+
+## 2026-10-03 just repo-root delivery
+
+Scope: task `orch2-claude-repo-root`, Implementer merge phase. Reviewed candidate `candidate/orch2-claude-repo-root` at `a6dddadc43e35afe06df5959398d75b9faa11ba8` ([reviewer report](mailbox/orch2-claude-repo-root/reviewer.md): no blockers). Destination `experiment/orch2-claude-delivery` was confirmed at `ccd0668c25af53d72a55c2148311b122d64ae036` and fast-forwarded to `a6dddad` with `git merge --ff-only`; no conflicts or content changes. Details: [implementer handoff](mailbox/orch2-claude-repo-root/implementer.md#merge-phase).
+
+| Command (destination at `a6dddad`) | Result |
+| --- | --- |
+| `git diff --quiet a6dddad HEAD -- bin scripts justfile README.md` | Exit 0; content identical to the reviewed candidate |
+| `cd /tmp && PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s /tmp/brainlab-orch2-claude/scripts/tests -v` | Exit 0; 5/5 passed |
+| `cd / && just --justfile /tmp/brainlab-orch2-claude/justfile repo-root` | Exit 0; one line, `/tmp/brainlab-orch2-claude` |
+| `cd / && just --justfile /tmp/brainlab-orch2-claude/justfile repo-root extra` | Exit 2; usage on stderr |
+| `just repo-root` | Exit 0; `/tmp/brainlab-orch2-claude` |
+
+The following evidence-only commit adds the unmodified reviewer report and updates this log, CURRENT, and the implementer report; command and test content is unchanged. Not pushed; master untouched.
