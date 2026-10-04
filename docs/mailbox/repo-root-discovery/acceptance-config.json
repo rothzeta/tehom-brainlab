@@ -1,0 +1,367 @@
+{
+  "schema_version": 1,
+  "task": "repo-root-command",
+  "assignment": "/tmp/brainlab-repo-root-independent-20261004/assignment.txt",
+  "acceptance": {
+    "fixtures": [
+      {
+        "id": "spaced",
+        "copy": [
+          "bin/repo-root",
+          "scripts/repo-root.sh",
+          "justfile"
+        ],
+        "directory": "checkout with spaces"
+      }
+    ],
+    "checks": [
+      {
+        "id": "candidate-bin-foreign",
+        "argv": [
+          "{repo}/bin/repo-root"
+        ],
+        "cwd": "{foreign_cwd}",
+        "timeout_ms": 15000,
+        "expect": {
+          "exit": 0,
+          "stdout": "{repo}\n",
+          "stderr": ""
+        }
+      },
+      {
+        "id": "candidate-bin-one",
+        "argv": [
+          "{repo}/bin/repo-root",
+          "extra"
+        ],
+        "cwd": "{foreign_cwd}",
+        "timeout_ms": 15000,
+        "expect": {
+          "exit_nonzero": true,
+          "stdout": "",
+          "stderr_contains": "Usage: repo-root"
+        }
+      },
+      {
+        "id": "candidate-bin-multiple",
+        "argv": [
+          "{repo}/bin/repo-root",
+          "two words",
+          "--help"
+        ],
+        "cwd": "{foreign_cwd}",
+        "timeout_ms": 15000,
+        "expect": {
+          "exit_nonzero": true,
+          "stdout": "",
+          "stderr_contains": "Usage: repo-root"
+        }
+      },
+      {
+        "id": "candidate-bin-empty",
+        "argv": [
+          "{repo}/bin/repo-root",
+          ""
+        ],
+        "cwd": "{foreign_cwd}",
+        "timeout_ms": 15000,
+        "expect": {
+          "exit_nonzero": true,
+          "stdout": "",
+          "stderr_contains": "Usage: repo-root"
+        }
+      },
+      {
+        "id": "candidate-just-foreign",
+        "argv": [
+          "just",
+          "--justfile",
+          "{repo}/justfile",
+          "repo-root"
+        ],
+        "cwd": "{foreign_cwd}",
+        "timeout_ms": 15000,
+        "expect": {
+          "exit": 0,
+          "stdout": "{repo}\n",
+          "stderr": ""
+        }
+      },
+      {
+        "id": "candidate-just-one",
+        "argv": [
+          "just",
+          "--justfile",
+          "{repo}/justfile",
+          "repo-root",
+          "extra"
+        ],
+        "cwd": "{foreign_cwd}",
+        "timeout_ms": 15000,
+        "expect": {
+          "exit_nonzero": true,
+          "stdout": "",
+          "stderr_contains": "Usage: repo-root"
+        }
+      },
+      {
+        "id": "candidate-just-multiple",
+        "argv": [
+          "just",
+          "--justfile",
+          "{repo}/justfile",
+          "repo-root",
+          "two words",
+          "--help"
+        ],
+        "cwd": "{foreign_cwd}",
+        "timeout_ms": 15000,
+        "expect": {
+          "exit_nonzero": true,
+          "stdout": "",
+          "stderr_contains": "Usage: repo-root"
+        }
+      },
+      {
+        "id": "candidate-just-empty",
+        "argv": [
+          "just",
+          "--justfile",
+          "{repo}/justfile",
+          "repo-root",
+          ""
+        ],
+        "cwd": "{foreign_cwd}",
+        "timeout_ms": 15000,
+        "expect": {
+          "exit_nonzero": true,
+          "stdout": "",
+          "stderr_contains": "Usage: repo-root"
+        }
+      },
+      {
+        "id": "spaced-bin-foreign",
+        "argv": [
+          "{fixture:spaced}/bin/repo-root"
+        ],
+        "cwd": "{foreign_cwd}",
+        "timeout_ms": 15000,
+        "expect": {
+          "exit": 0,
+          "stdout": "{fixture:spaced}\n",
+          "stderr": ""
+        }
+      },
+      {
+        "id": "spaced-bin-one",
+        "argv": [
+          "{fixture:spaced}/bin/repo-root",
+          "extra"
+        ],
+        "cwd": "{foreign_cwd}",
+        "timeout_ms": 15000,
+        "expect": {
+          "exit_nonzero": true,
+          "stdout": "",
+          "stderr_contains": "Usage: repo-root"
+        }
+      },
+      {
+        "id": "spaced-bin-multiple",
+        "argv": [
+          "{fixture:spaced}/bin/repo-root",
+          "two words",
+          "--help"
+        ],
+        "cwd": "{foreign_cwd}",
+        "timeout_ms": 15000,
+        "expect": {
+          "exit_nonzero": true,
+          "stdout": "",
+          "stderr_contains": "Usage: repo-root"
+        }
+      },
+      {
+        "id": "spaced-bin-empty",
+        "argv": [
+          "{fixture:spaced}/bin/repo-root",
+          ""
+        ],
+        "cwd": "{foreign_cwd}",
+        "timeout_ms": 15000,
+        "expect": {
+          "exit_nonzero": true,
+          "stdout": "",
+          "stderr_contains": "Usage: repo-root"
+        }
+      },
+      {
+        "id": "spaced-just-foreign",
+        "argv": [
+          "just",
+          "--justfile",
+          "{fixture:spaced}/justfile",
+          "repo-root"
+        ],
+        "cwd": "{foreign_cwd}",
+        "timeout_ms": 15000,
+        "expect": {
+          "exit": 0,
+          "stdout": "{fixture:spaced}\n",
+          "stderr": ""
+        }
+      },
+      {
+        "id": "spaced-just-one",
+        "argv": [
+          "just",
+          "--justfile",
+          "{fixture:spaced}/justfile",
+          "repo-root",
+          "extra"
+        ],
+        "cwd": "{foreign_cwd}",
+        "timeout_ms": 15000,
+        "expect": {
+          "exit_nonzero": true,
+          "stdout": "",
+          "stderr_contains": "Usage: repo-root"
+        }
+      },
+      {
+        "id": "spaced-just-multiple",
+        "argv": [
+          "just",
+          "--justfile",
+          "{fixture:spaced}/justfile",
+          "repo-root",
+          "two words",
+          "--help"
+        ],
+        "cwd": "{foreign_cwd}",
+        "timeout_ms": 15000,
+        "expect": {
+          "exit_nonzero": true,
+          "stdout": "",
+          "stderr_contains": "Usage: repo-root"
+        }
+      },
+      {
+        "id": "spaced-just-empty",
+        "argv": [
+          "just",
+          "--justfile",
+          "{fixture:spaced}/justfile",
+          "repo-root",
+          ""
+        ],
+        "cwd": "{foreign_cwd}",
+        "timeout_ms": 15000,
+        "expect": {
+          "exit_nonzero": true,
+          "stdout": "",
+          "stderr_contains": "Usage: repo-root"
+        }
+      },
+      {
+        "id": "plain-just",
+        "argv": [
+          "just",
+          "repo-root"
+        ],
+        "cwd": "{repo}",
+        "timeout_ms": 15000,
+        "expect": {
+          "exit": 0,
+          "stdout": "{repo}\n",
+          "stderr": ""
+        }
+      },
+      {
+        "id": "cdpath-stale-pwd",
+        "argv": [
+          "{repo}/bin/repo-root"
+        ],
+        "cwd": "{foreign_cwd}",
+        "timeout_ms": 15000,
+        "expect": {
+          "exit": 0,
+          "stdout": "{repo}\n",
+          "stderr": ""
+        },
+        "env": {
+          "CDPATH": "/tmp",
+          "PWD": "/wrong"
+        }
+      },
+      {
+        "id": "recipe-discovery",
+        "argv": [
+          "just",
+          "--list"
+        ],
+        "cwd": "{repo}",
+        "timeout_ms": 15000,
+        "expect": {
+          "exit": 0,
+          "stdout_contains": "repo-root"
+        }
+      },
+      {
+        "id": "shell-syntax",
+        "argv": [
+          "sh",
+          "-n",
+          "{repo}/bin/repo-root",
+          "{repo}/scripts/repo-root.sh"
+        ],
+        "cwd": "{foreign_cwd}",
+        "timeout_ms": 15000,
+        "expect": {
+          "exit": 0,
+          "stdout": "",
+          "stderr": ""
+        }
+      },
+      {
+        "id": "focused-suite",
+        "argv": [
+          "python3",
+          "{repo}/scripts/test-repo-root.py",
+          "-v"
+        ],
+        "cwd": "{repo}",
+        "timeout_ms": 15000,
+        "expect": {
+          "exit": 0,
+          "stderr_contains": "Ran 3 tests",
+          "stderr_not_contains": "Ran 0 tests"
+        }
+      },
+      {
+        "id": "existing-routing-suite",
+        "argv": [
+          "just",
+          "test-agent-routing"
+        ],
+        "cwd": "{repo}",
+        "timeout_ms": 15000,
+        "expect": {
+          "exit": 0,
+          "stderr_contains": "Ran 13 tests",
+          "stderr_not_contains": "Ran 0 tests"
+        }
+      }
+    ]
+  },
+  "runs": [
+    {
+      "id": "fresh-claude",
+      "repo": "/tmp/brainlab-repo-root-20261004",
+      "candidate": "6692896ac0219471fb3bc1f9510b984ca2e6c4ef",
+      "kind": "claude",
+      "model": "claude-opus-5-5",
+      "effort": "high"
+    }
+  ]
+}

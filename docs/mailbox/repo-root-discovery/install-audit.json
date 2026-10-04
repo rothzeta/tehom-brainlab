@@ -1,0 +1,45 @@
+{
+  "global_skills": [
+    {
+      "skill": "ruach-herdr",
+      "symlink": true,
+      "target": "/opt/dev/tehom-brainlab/.agents/skills/ruach-herdr",
+      "canonical": true,
+      "entry_matches_master": true
+    },
+    {
+      "skill": "ruach-handoff",
+      "symlink": true,
+      "target": "/opt/dev/tehom-brainlab/.agents/skills/ruach-handoff",
+      "canonical": true,
+      "entry_matches_master": true
+    },
+    {
+      "skill": "ruach-harness-eval",
+      "symlink": true,
+      "target": "/opt/dev/tehom-brainlab/.agents/skills/ruach-harness-eval",
+      "canonical": true,
+      "entry_matches_master": true
+    }
+  ],
+  "p02_unchanged": true,
+  "production_master": "e66b4f588a9db0c0f72e5ed3f276bf458c68e93f",
+  "production_clean": true,
+  "reviewed_skills_revision": "8ea1c677e88b4c0d9b96646719836cae721c3454",
+  "delivered_technical_revision": "50420314efb474122d4570beac6fe704cccb9dff",
+  "reviewed_technical_content_matches_master": true,
+  "routing_suite_main": {
+    "exit": 0,
+    "tests": 13,
+    "seconds": 6.583
+  },
+  "routing_suite_worker_checkout": {
+    "exit": 0,
+    "tests": 13,
+    "seconds": 6.434
+  },
+  "routing_suite_trial_checkout": {
+    "exit": 1,
+    "cause": "ruach-herdr YAML dependency absent; failed evidence retained in acceptance.json"
+  }
+}

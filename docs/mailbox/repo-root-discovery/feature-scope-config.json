@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "paths": [
+    "README.md",
+    "justfile",
+    "bin/repo-root",
+    "scripts/repo-root.sh",
+    "scripts/test-repo-root.py",
+    "docs/TASK_LOGS.md"
+  ],
+  "prefixes": [
+    "docs/mailbox/repo-root-command/"
+  ],
+  "protected_paths": [
+    ".agents/",
+    "poc-001-linked-formation/",
+    "assets/",
+    "shared/",
+    "tools/",
+    "AGENTS.md",
+    "CLAUDE.md",
+    ".gitignore",
+    "scripts/agent-routing.py",
+    "scripts/test-agent-routing.py",
+    "scripts/doctor.sh",
+    "bin/agent-routing",
+    "bin/doctor"
+  ],
+  "require_clean": true,
+  "expected_branch": "experiment/repo-root-20261004",
+  "reviewed_revision": "7ec8e4b3841282e9bf71107cb1c6fb480629a98f",
+  "technical_paths": [
+    "README.md",
+    "justfile",
+    "bin/repo-root",
+    "scripts/repo-root.sh",
+    "scripts/test-repo-root.py"
+  ],
+  "canonical_files": [
+    ".agents/models.yaml",
+    ".agents/routing.yaml",
+    ".agents/roles.yaml",
+    ".agents/agents/coordinator.md"
+  ],
+  "task": "repo-root-command",
+  "run": "fresh-claude",
+  "evidence": {
+    "acceptance": "/tmp/brainlab-repo-root-independent-20261004/feature-acceptance.json"
+  }
+}

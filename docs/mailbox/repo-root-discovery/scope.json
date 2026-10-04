@@ -1,0 +1,143 @@
+{
+  "schema_version": 1,
+  "ok": true,
+  "diagnostics": [],
+  "review_checks": {
+    "reviewed_revision": "7ec8e4b3841282e9bf71107cb1c6fb480629a98f",
+    "ancestor": true,
+    "technical_changes": [],
+    "ok": true
+  },
+  "canonical_hashes": {
+    ".agents/models.yaml": {
+      "baseline": "35a18bf640b514927c2f7ce9a8b8e70fc02f1902821ce364e07cda06ea67126d",
+      "candidate": "35a18bf640b514927c2f7ce9a8b8e70fc02f1902821ce364e07cda06ea67126d",
+      "worktree": "35a18bf640b514927c2f7ce9a8b8e70fc02f1902821ce364e07cda06ea67126d",
+      "ok": true
+    },
+    ".agents/routing.yaml": {
+      "baseline": "e05ea5e2cf715d1778f271430cedfa5e53b92d9a2b5746d9d748c75d7bc81285",
+      "candidate": "e05ea5e2cf715d1778f271430cedfa5e53b92d9a2b5746d9d748c75d7bc81285",
+      "worktree": "e05ea5e2cf715d1778f271430cedfa5e53b92d9a2b5746d9d748c75d7bc81285",
+      "ok": true
+    },
+    ".agents/roles.yaml": {
+      "baseline": "e839e8fe8f369f6944a19f08020baa8c053fbedff8a6f4fa1b615d6a79deeafc",
+      "candidate": "e839e8fe8f369f6944a19f08020baa8c053fbedff8a6f4fa1b615d6a79deeafc",
+      "worktree": "e839e8fe8f369f6944a19f08020baa8c053fbedff8a6f4fa1b615d6a79deeafc",
+      "ok": true
+    },
+    ".agents/agents/coordinator.md": {
+      "baseline": "516e8662ff60eb2ea08a331f8cc948a49ed922ea2b9423df0a1e805f3bea3d96",
+      "candidate": "516e8662ff60eb2ea08a331f8cc948a49ed922ea2b9423df0a1e805f3bea3d96",
+      "worktree": "516e8662ff60eb2ea08a331f8cc948a49ed922ea2b9423df0a1e805f3bea3d96",
+      "ok": true
+    }
+  },
+  "tree_checks": {},
+  "evidence_checks": {
+    "acceptance": {
+      "path": "/tmp/brainlab-repo-root-independent-20261004/feature-acceptance.json",
+      "aligned": true,
+      "passed": true,
+      "constraints": true,
+      "ok": true
+    }
+  },
+  "task": "repo-root-command",
+  "run": "fresh-claude",
+  "baseline_revision": "e66b4f588a9db0c0f72e5ed3f276bf458c68e93f",
+  "candidate_revision": "6692896ac0219471fb3bc1f9510b984ca2e6c4ef",
+  "worktree_head": "6692896ac0219471fb3bc1f9510b984ca2e6c4ef",
+  "branch": "experiment/repo-root-20261004",
+  "changes": [
+    {
+      "status": "M",
+      "paths": [
+        "README.md"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "bin/repo-root"
+      ]
+    },
+    {
+      "status": "M",
+      "paths": [
+        "docs/TASK_LOGS.md"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "docs/mailbox/repo-root-command/coordinator.md"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "docs/mailbox/repo-root-command/implementer-merge.md"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "docs/mailbox/repo-root-command/implementer.md"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "docs/mailbox/repo-root-command/reviewer.md"
+      ]
+    },
+    {
+      "status": "M",
+      "paths": [
+        "justfile"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "scripts/repo-root.sh"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "scripts/test-repo-root.py"
+      ]
+    }
+  ],
+  "dirty": [],
+  "clean": true,
+  "changed_paths": [
+    "README.md",
+    "bin/repo-root",
+    "docs/TASK_LOGS.md",
+    "docs/mailbox/repo-root-command/coordinator.md",
+    "docs/mailbox/repo-root-command/implementer-merge.md",
+    "docs/mailbox/repo-root-command/implementer.md",
+    "docs/mailbox/repo-root-command/reviewer.md",
+    "justfile",
+    "scripts/repo-root.sh",
+    "scripts/test-repo-root.py"
+  ],
+  "assessed_paths": [
+    "README.md",
+    "bin/repo-root",
+    "docs/TASK_LOGS.md",
+    "docs/mailbox/repo-root-command/coordinator.md",
+    "docs/mailbox/repo-root-command/implementer-merge.md",
+    "docs/mailbox/repo-root-command/implementer.md",
+    "docs/mailbox/repo-root-command/reviewer.md",
+    "justfile",
+    "scripts/repo-root.sh",
+    "scripts/test-repo-root.py"
+  ],
+  "unexpected_paths": [],
+  "protected_changes": []
+}

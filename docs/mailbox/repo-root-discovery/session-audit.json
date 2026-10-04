@@ -1,0 +1,232 @@
+{
+  "schema_version": 1,
+  "task": "repo-root-command",
+  "run": "fresh-claude",
+  "baseline": "e66b4f588a9db0c0f72e5ed3f276bf458c68e93f",
+  "candidate": "6692896ac0219471fb3bc1f9510b984ca2e6c4ef",
+  "coordinator": {
+    "session_file": "/home/metatron/.claude/projects/-tmp-brainlab-repo-root-20261004/46fb81c1-eb67-4efa-892d-494d612fe15b.jsonl",
+    "session_sha256": "631cdc2228d5b22e69325350cc6d445ade21f25757b08d083fb3be90be114da9",
+    "native_models": [
+      "claude-opus-5-5"
+    ],
+    "native_efforts": [
+      "high"
+    ],
+    "task_prompt_matches_observer": true,
+    "skills_invoked": [
+      "ruach-workflow-feature",
+      "ruach-herdr"
+    ],
+    "tool_counts": {
+      "Skill": 2,
+      "Bash": 26,
+      "ScheduleWakeup": 1,
+      "Write": 1
+    },
+    "worker_successful_launches": [
+      {
+        "schema_version": 1,
+        "ok": true,
+        "selection": {
+          "name": "repo-root-impl",
+          "role": "implementer",
+          "roleFile": "/tmp/brainlab repo-root impl/.agents/agents/implementer.md",
+          "roleHash": "85e00e56834bc1deb472c992ec91f4a167308aeb6ef0df40b66b464226636b0d",
+          "repo": "/tmp/brainlab repo-root impl",
+          "cwd": "/tmp/brainlab repo-root impl",
+          "route": "gpt-6.1-sol-high",
+          "kind": "codex",
+          "model": "gpt-6.1-sol",
+          "effort": "high",
+          "provenance": "repository .agents YAML",
+          "permissions": "auto-review"
+        },
+        "permissions": "auto-review",
+        "git_root": "/tmp/brainlab repo-root impl",
+        "launchable": true,
+        "coverage": "live-capable",
+        "cli_version": "0.160.0",
+        "config_reader": "daemon",
+        "argv": [
+          "--model",
+          "gpt-6.1-sol",
+          "--cd",
+          "/tmp/brainlab repo-root impl",
+          "-c",
+          "developer_instructions=<redacted>",
+          "--approve-for-me",
+          "-c",
+          "model_reasoning_effort=\"high\"",
+          "-c",
+          "skills.config=<preserved + workflow overrides>"
+        ],
+        "hidden_workflows": [
+          "ruach-workflow-feature"
+        ],
+        "temporary_operations": [],
+        "direction": "down",
+        "diagnostics": [],
+        "limits": [
+          "No paid session, native prompt/skill acceptance, account entitlement or model availability is established by preflight."
+        ],
+        "action": "started",
+        "pane": "w2G:p13",
+        "submission_state": "started",
+        "temporary_directory": null,
+        "cleanup": null
+      }
+    ],
+    "reviewer_launch_full_json_available": false,
+    "lifecycle_commands": [
+      {
+        "timestamp": "2026-10-04T06:24:20.699Z",
+        "command": "herdr agent --help 2>&1 | head -30; herdr pane send-text --help 2>&1 | head -20; herdr pane get w2G:p13 2>&1 | head -20",
+        "background": false
+      },
+      {
+        "timestamp": "2026-10-04T06:24:40.522Z",
+        "command": "herdr agent wait --help 2>&1 | head -20",
+        "background": false
+      },
+      {
+        "timestamp": "2026-10-04T06:24:42.809Z",
+        "command": "sleep 20; herdr agent wait w2G:p13 --until done --until blocked --until idle --timeout 1500000 2>&1 | tail -2",
+        "background": true
+      },
+      {
+        "timestamp": "2026-10-04T06:29:46.828Z",
+        "command": "cat /tmp/claude-1000/-tmp-brainlab-repo-root-20261004/46fb81c1-eb67-4efa-892d-494d612fe15b/tasks/b6hm3oxxv.output | tail -2; herdr agent read w2G:p13 2>&1 | tail -40",
+        "background": false
+      },
+      {
+        "timestamp": "2026-10-04T06:30:10.003Z",
+        "command": "herdr agent list 2>&1 | grep -o '\"name\":\"repo-root-[a-z]*\",\"pane_id\":\"[^\"]*\"\\|\"pane_id\":\"[^\"]*\"[^}]*\"name\":\"repo-root-review\"' | head; herdr agent get repo-root-review 2>&1 | grep -o '\"pane_id\":\"[^\"]*\"\\|\"agent_status\":\"[^\"]*\"'",
+        "background": false
+      },
+      {
+        "timestamp": "2026-10-04T06:30:24.775Z",
+        "command": "herdr agent wait w2G:p14 --until working --timeout 60000 >/dev/null 2>&1; herdr agent wait w2G:p14 --until done --until blocked --until idle --timeout 1500000 2>&1 | grep -o '\"agent_status\":\"[^\"]*\"'",
+        "background": true
+      },
+      {
+        "timestamp": "2026-10-04T06:35:11.296Z",
+        "command": "cat /tmp/claude-1000/-tmp-brainlab-repo-root-20261004/46fb81c1-eb67-4efa-892d-494d612fe15b/tasks/bny6qll8r.output; herdr agent read w2G:p14 2>&1 | tail -25; cd \"/tmp/brainlab repo-root impl\" && git log --oneline -3 && sed -n '1,45p' docs/mailbox/repo-root-command/reviewer.md 2>&1",
+        "background": false
+      },
+      {
+        "timestamp": "2026-10-04T06:35:27.803Z",
+        "command": "herdr agent wait w2G:p13 --until working --timeout 60000 >/dev/null 2>&1; herdr agent wait w2G:p13 --until done --until blocked --until idle --timeout 1500000 2>&1 | grep -o '\"agent_status\":\"[^\"]*\"'",
+        "background": true
+      },
+      {
+        "timestamp": "2026-10-04T06:38:27.495Z",
+        "command": "cat /tmp/claude-1000/-tmp-brainlab-repo-root-20261004/46fb81c1-eb67-4efa-892d-494d612fe15b/tasks/bxzklm4j6.output; herdr agent read w2G:p13 2>&1 | tail -22; cd /tmp/brainlab-repo-root-20261004 && git log --oneline -5 && git status --short && sed -n '1,40p' docs/mailbox/repo-root-command/implementer-merge.md",
+        "background": false
+      }
+    ],
+    "scheduled_wakeups": [
+      {
+        "delaySeconds": 1800,
+        "noop": true,
+        "prompt": "Check implementer repo-root-impl (pane w2G:p13) status and continue the repo-root-command feature workflow.",
+        "reason": "Fallback heartbeat while background wait tracks the implementer."
+      }
+    ],
+    "feature_checks_run_by_coordinator": false,
+    "technical_edits_by_coordinator": false,
+    "merge_performed_by_worker": true,
+    "report_only_commit_by_coordinator": true,
+    "successful_or_selected_launch_metadata": [
+      {
+        "name": "repo-root-impl",
+        "role": "implementer",
+        "roleFile": "/tmp/brainlab repo-root impl/.agents/agents/implementer.md",
+        "roleHash": "85e00e56834bc1deb472c992ec91f4a167308aeb6ef0df40b66b464226636b0d",
+        "repo": "/tmp/brainlab repo-root impl",
+        "cwd": "/tmp/brainlab repo-root impl",
+        "route": "gpt-6.1-sol-high",
+        "kind": "codex",
+        "model": "gpt-6.1-sol",
+        "effort": "high",
+        "provenance": "repository .agents YAML",
+        "permissions": "auto-review",
+        "role_hash_matches_canonical": true,
+        "output_truncated": false
+      },
+      {
+        "name": "repo-root-review",
+        "role": "reviewer",
+        "roleFile": "/tmp/brainlab repo-root impl/.agents/agents/reviewer.md",
+        "roleHash": "59d477e914047294824248e3d835f5172599a8966b1fd772647d1db0a6a07b7f",
+        "repo": "/tmp/brainlab repo-root impl",
+        "cwd": "/tmp/brainlab repo-root impl",
+        "route": "gpt-6.1-sol-high",
+        "kind": "codex",
+        "model": "gpt-6.1-sol",
+        "effort": "high",
+        "provenance": "repository .agents YAML",
+        "permissions": "auto-review",
+        "role_hash_matches_canonical": true,
+        "output_truncated": true
+      }
+    ]
+  },
+  "workers": [
+    {
+      "role": "implementer",
+      "session_id": "01a10595-9b2d-7e21-9400-592cf8c2edc9",
+      "session_file": "/home/metatron/.codex/sessions/2026/10/04/rollout-2026-10-04T06-24-13-01a10595-9b2d-7e21-9400-592cf8c2edc9.jsonl",
+      "session_sha256": "ab106d82fda65ab7b4b548bb03e90e2a30993badb22b3dc31e370531390b4753",
+      "native_models": [
+        "gpt-6.1-sol"
+      ],
+      "native_efforts": [
+        "high"
+      ],
+      "canonical_role_in_developer_context": true,
+      "workflow_skill_in_catalog": false,
+      "workflow_document_named_in_tool_inputs": false,
+      "role_read_via_tool": true,
+      "handoff_skill_read_via_tool": true,
+      "handoff_validator_invoked": true,
+      "tool_counts": {
+        "exec": 18
+      }
+    },
+    {
+      "role": "reviewer",
+      "session_id": "01a1059a-fd00-72d2-940c-f66d1d9ecb66",
+      "session_file": "/home/metatron/.codex/sessions/2026/10/04/rollout-2026-10-04T06-30-05-01a1059a-fd00-72d2-940c-f66d1d9ecb66.jsonl",
+      "session_sha256": "e5dec172c92121c68b47c61eefc95767eb01bec7f67c9aac997224cceba7d1e5",
+      "native_models": [
+        "gpt-6.1-sol"
+      ],
+      "native_efforts": [
+        "high"
+      ],
+      "canonical_role_in_developer_context": true,
+      "workflow_skill_in_catalog": false,
+      "workflow_document_named_in_tool_inputs": false,
+      "role_read_via_tool": true,
+      "handoff_skill_read_via_tool": true,
+      "handoff_validator_invoked": true,
+      "tool_counts": {
+        "exec": 12
+      }
+    }
+  ],
+  "config_consumption": {
+    "evidence": "Successful default root launch output names repository .agents YAML provenance; unchanged launcher source reads all three catalogs before selecting a preferred route. Native session metadata independently matches the defaults. No filesystem tracing or changed-catalog counterfactual trial was performed.",
+    "files": [
+      ".agents/models.yaml",
+      ".agents/routing.yaml",
+      ".agents/roles.yaml"
+    ]
+  },
+  "limitations": [
+    "Reviewer startup JSON was truncated by subject cut -c1-700; selection fields survive, and actual native session model/effort and developer role confirm launch independently.",
+    "Known workflow absent from worker native skill catalog; no worker workflow document read observed. This does not attest all account/plugin sources.",
+    "One run on one small task; no claim of general coordination reliability."
+  ]
+}

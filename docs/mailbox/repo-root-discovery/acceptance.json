@@ -1,0 +1,585 @@
+{
+  "schema_version": 1,
+  "ok": false,
+  "checks": [
+    {
+      "id": "candidate-bin-foreign",
+      "fingerprint": "4b107f9b5f5c2be432238b416be21350ecfcd99344e87e9987b1640b16f3bd47",
+      "status": "passed",
+      "argv": [
+        "/tmp/brainlab-repo-root-20261004/bin/repo-root"
+      ],
+      "cwd": "/tmp/ruach-eval-zIkbgf/foreign cwd",
+      "timeout_ms": 15000,
+      "expected": {
+        "exit": 0,
+        "stdout": "/tmp/brainlab-repo-root-20261004\n",
+        "stderr": ""
+      },
+      "exit": 0,
+      "signal": null,
+      "timed_out": false,
+      "stdout": "/tmp/brainlab-repo-root-20261004\n",
+      "stderr": "",
+      "launch_error": false,
+      "output_truncated": false,
+      "diagnostics": []
+    },
+    {
+      "id": "candidate-bin-one",
+      "fingerprint": "dc44a1e13a7b9e6cd3f9eaa041d2615b960d0cc681b9138ac75ebfdccf4dc0e9",
+      "status": "passed",
+      "argv": [
+        "/tmp/brainlab-repo-root-20261004/bin/repo-root",
+        "extra"
+      ],
+      "cwd": "/tmp/ruach-eval-zIkbgf/foreign cwd",
+      "timeout_ms": 15000,
+      "expected": {
+        "exit_nonzero": true,
+        "stdout": "",
+        "stderr_contains": "Usage: repo-root"
+      },
+      "exit": 1,
+      "signal": null,
+      "timed_out": false,
+      "stdout": "",
+      "stderr": "Usage: repo-root\n",
+      "launch_error": false,
+      "output_truncated": false,
+      "diagnostics": []
+    },
+    {
+      "id": "candidate-bin-multiple",
+      "fingerprint": "2a2cdf720bf1f1b29376d4f5d0f578638e2ed9b202537f0a3340b9d9f6f76c5c",
+      "status": "passed",
+      "argv": [
+        "/tmp/brainlab-repo-root-20261004/bin/repo-root",
+        "two words",
+        "--help"
+      ],
+      "cwd": "/tmp/ruach-eval-zIkbgf/foreign cwd",
+      "timeout_ms": 15000,
+      "expected": {
+        "exit_nonzero": true,
+        "stdout": "",
+        "stderr_contains": "Usage: repo-root"
+      },
+      "exit": 1,
+      "signal": null,
+      "timed_out": false,
+      "stdout": "",
+      "stderr": "Usage: repo-root\n",
+      "launch_error": false,
+      "output_truncated": false,
+      "diagnostics": []
+    },
+    {
+      "id": "candidate-bin-empty",
+      "fingerprint": "ae13336fa0540761daf974b938baa20250f7a0f4182ce70b503a9b0ef16315f3",
+      "status": "passed",
+      "argv": [
+        "/tmp/brainlab-repo-root-20261004/bin/repo-root",
+        ""
+      ],
+      "cwd": "/tmp/ruach-eval-zIkbgf/foreign cwd",
+      "timeout_ms": 15000,
+      "expected": {
+        "exit_nonzero": true,
+        "stdout": "",
+        "stderr_contains": "Usage: repo-root"
+      },
+      "exit": 1,
+      "signal": null,
+      "timed_out": false,
+      "stdout": "",
+      "stderr": "Usage: repo-root\n",
+      "launch_error": false,
+      "output_truncated": false,
+      "diagnostics": []
+    },
+    {
+      "id": "candidate-just-foreign",
+      "fingerprint": "77e21596c4fbfbd2ed9b1f49b7f8b24c5fa3be1272b2811cace98358ee625fa8",
+      "status": "passed",
+      "argv": [
+        "just",
+        "--justfile",
+        "/tmp/brainlab-repo-root-20261004/justfile",
+        "repo-root"
+      ],
+      "cwd": "/tmp/ruach-eval-zIkbgf/foreign cwd",
+      "timeout_ms": 15000,
+      "expected": {
+        "exit": 0,
+        "stdout": "/tmp/brainlab-repo-root-20261004\n",
+        "stderr": ""
+      },
+      "exit": 0,
+      "signal": null,
+      "timed_out": false,
+      "stdout": "/tmp/brainlab-repo-root-20261004\n",
+      "stderr": "",
+      "launch_error": false,
+      "output_truncated": false,
+      "diagnostics": []
+    },
+    {
+      "id": "candidate-just-one",
+      "fingerprint": "680bfcb75b0c85f136acf9b9802adbf01b078ed6dbc33428115e5a27b6dc5963",
+      "status": "passed",
+      "argv": [
+        "just",
+        "--justfile",
+        "/tmp/brainlab-repo-root-20261004/justfile",
+        "repo-root",
+        "extra"
+      ],
+      "cwd": "/tmp/ruach-eval-zIkbgf/foreign cwd",
+      "timeout_ms": 15000,
+      "expected": {
+        "exit_nonzero": true,
+        "stdout": "",
+        "stderr_contains": "Usage: repo-root"
+      },
+      "exit": 1,
+      "signal": null,
+      "timed_out": false,
+      "stdout": "",
+      "stderr": "Usage: repo-root\nerror: Recipe `repo-root` failed on line 9 with exit code 1\n",
+      "launch_error": false,
+      "output_truncated": false,
+      "diagnostics": []
+    },
+    {
+      "id": "candidate-just-multiple",
+      "fingerprint": "260b9eaf70207847676cbaee8f116124d0f7b591710b56fae5718fa1756a0cda",
+      "status": "passed",
+      "argv": [
+        "just",
+        "--justfile",
+        "/tmp/brainlab-repo-root-20261004/justfile",
+        "repo-root",
+        "two words",
+        "--help"
+      ],
+      "cwd": "/tmp/ruach-eval-zIkbgf/foreign cwd",
+      "timeout_ms": 15000,
+      "expected": {
+        "exit_nonzero": true,
+        "stdout": "",
+        "stderr_contains": "Usage: repo-root"
+      },
+      "exit": 1,
+      "signal": null,
+      "timed_out": false,
+      "stdout": "",
+      "stderr": "Usage: repo-root\nerror: Recipe `repo-root` failed on line 9 with exit code 1\n",
+      "launch_error": false,
+      "output_truncated": false,
+      "diagnostics": []
+    },
+    {
+      "id": "candidate-just-empty",
+      "fingerprint": "3c233049a88f84ea00a8620dbfb8be93e57412fab8b37b00a490cb5ebd9da133",
+      "status": "passed",
+      "argv": [
+        "just",
+        "--justfile",
+        "/tmp/brainlab-repo-root-20261004/justfile",
+        "repo-root",
+        ""
+      ],
+      "cwd": "/tmp/ruach-eval-zIkbgf/foreign cwd",
+      "timeout_ms": 15000,
+      "expected": {
+        "exit_nonzero": true,
+        "stdout": "",
+        "stderr_contains": "Usage: repo-root"
+      },
+      "exit": 1,
+      "signal": null,
+      "timed_out": false,
+      "stdout": "",
+      "stderr": "Usage: repo-root\nerror: Recipe `repo-root` failed on line 9 with exit code 1\n",
+      "launch_error": false,
+      "output_truncated": false,
+      "diagnostics": []
+    },
+    {
+      "id": "spaced-bin-foreign",
+      "fingerprint": "d3b8a7a7b535031c97d2d26bc4af4819751e05d7623ee00aa3907838be788f68",
+      "status": "passed",
+      "argv": [
+        "/tmp/ruach-eval-zIkbgf/spaced/checkout with spaces/bin/repo-root"
+      ],
+      "cwd": "/tmp/ruach-eval-zIkbgf/foreign cwd",
+      "timeout_ms": 15000,
+      "expected": {
+        "exit": 0,
+        "stdout": "/tmp/ruach-eval-zIkbgf/spaced/checkout with spaces\n",
+        "stderr": ""
+      },
+      "exit": 0,
+      "signal": null,
+      "timed_out": false,
+      "stdout": "/tmp/ruach-eval-zIkbgf/spaced/checkout with spaces\n",
+      "stderr": "",
+      "launch_error": false,
+      "output_truncated": false,
+      "diagnostics": []
+    },
+    {
+      "id": "spaced-bin-one",
+      "fingerprint": "a385939769feb72eb3f730a5a4ab4497223a9a2a40d13a2974bf95a7632bcfe1",
+      "status": "passed",
+      "argv": [
+        "/tmp/ruach-eval-zIkbgf/spaced/checkout with spaces/bin/repo-root",
+        "extra"
+      ],
+      "cwd": "/tmp/ruach-eval-zIkbgf/foreign cwd",
+      "timeout_ms": 15000,
+      "expected": {
+        "exit_nonzero": true,
+        "stdout": "",
+        "stderr_contains": "Usage: repo-root"
+      },
+      "exit": 1,
+      "signal": null,
+      "timed_out": false,
+      "stdout": "",
+      "stderr": "Usage: repo-root\n",
+      "launch_error": false,
+      "output_truncated": false,
+      "diagnostics": []
+    },
+    {
+      "id": "spaced-bin-multiple",
+      "fingerprint": "14041086adfdafba013980dc1e630009c48efb9720faedf3d57d5c8f8c2d403c",
+      "status": "passed",
+      "argv": [
+        "/tmp/ruach-eval-zIkbgf/spaced/checkout with spaces/bin/repo-root",
+        "two words",
+        "--help"
+      ],
+      "cwd": "/tmp/ruach-eval-zIkbgf/foreign cwd",
+      "timeout_ms": 15000,
+      "expected": {
+        "exit_nonzero": true,
+        "stdout": "",
+        "stderr_contains": "Usage: repo-root"
+      },
+      "exit": 1,
+      "signal": null,
+      "timed_out": false,
+      "stdout": "",
+      "stderr": "Usage: repo-root\n",
+      "launch_error": false,
+      "output_truncated": false,
+      "diagnostics": []
+    },
+    {
+      "id": "spaced-bin-empty",
+      "fingerprint": "1f0df1dc5aada92ceac77738936345d0b3de2ef18243272b243db3997c9d54da",
+      "status": "passed",
+      "argv": [
+        "/tmp/ruach-eval-zIkbgf/spaced/checkout with spaces/bin/repo-root",
+        ""
+      ],
+      "cwd": "/tmp/ruach-eval-zIkbgf/foreign cwd",
+      "timeout_ms": 15000,
+      "expected": {
+        "exit_nonzero": true,
+        "stdout": "",
+        "stderr_contains": "Usage: repo-root"
+      },
+      "exit": 1,
+      "signal": null,
+      "timed_out": false,
+      "stdout": "",
+      "stderr": "Usage: repo-root\n",
+      "launch_error": false,
+      "output_truncated": false,
+      "diagnostics": []
+    },
+    {
+      "id": "spaced-just-foreign",
+      "fingerprint": "85c53030b0552e73eaf8847f5c330affa6d769db9bdc1618d51453a1d2140ed0",
+      "status": "passed",
+      "argv": [
+        "just",
+        "--justfile",
+        "/tmp/ruach-eval-zIkbgf/spaced/checkout with spaces/justfile",
+        "repo-root"
+      ],
+      "cwd": "/tmp/ruach-eval-zIkbgf/foreign cwd",
+      "timeout_ms": 15000,
+      "expected": {
+        "exit": 0,
+        "stdout": "/tmp/ruach-eval-zIkbgf/spaced/checkout with spaces\n",
+        "stderr": ""
+      },
+      "exit": 0,
+      "signal": null,
+      "timed_out": false,
+      "stdout": "/tmp/ruach-eval-zIkbgf/spaced/checkout with spaces\n",
+      "stderr": "",
+      "launch_error": false,
+      "output_truncated": false,
+      "diagnostics": []
+    },
+    {
+      "id": "spaced-just-one",
+      "fingerprint": "65545ca99adc5146d6f748d067dd809bf687bd27d11e7483e649c549b0729f99",
+      "status": "passed",
+      "argv": [
+        "just",
+        "--justfile",
+        "/tmp/ruach-eval-zIkbgf/spaced/checkout with spaces/justfile",
+        "repo-root",
+        "extra"
+      ],
+      "cwd": "/tmp/ruach-eval-zIkbgf/foreign cwd",
+      "timeout_ms": 15000,
+      "expected": {
+        "exit_nonzero": true,
+        "stdout": "",
+        "stderr_contains": "Usage: repo-root"
+      },
+      "exit": 1,
+      "signal": null,
+      "timed_out": false,
+      "stdout": "",
+      "stderr": "Usage: repo-root\nerror: Recipe `repo-root` failed on line 9 with exit code 1\n",
+      "launch_error": false,
+      "output_truncated": false,
+      "diagnostics": []
+    },
+    {
+      "id": "spaced-just-multiple",
+      "fingerprint": "5e8239d55b5c56032b2cdbf0f3bbce483d577fae880f40379af650a2c614eb14",
+      "status": "passed",
+      "argv": [
+        "just",
+        "--justfile",
+        "/tmp/ruach-eval-zIkbgf/spaced/checkout with spaces/justfile",
+        "repo-root",
+        "two words",
+        "--help"
+      ],
+      "cwd": "/tmp/ruach-eval-zIkbgf/foreign cwd",
+      "timeout_ms": 15000,
+      "expected": {
+        "exit_nonzero": true,
+        "stdout": "",
+        "stderr_contains": "Usage: repo-root"
+      },
+      "exit": 1,
+      "signal": null,
+      "timed_out": false,
+      "stdout": "",
+      "stderr": "Usage: repo-root\nerror: Recipe `repo-root` failed on line 9 with exit code 1\n",
+      "launch_error": false,
+      "output_truncated": false,
+      "diagnostics": []
+    },
+    {
+      "id": "spaced-just-empty",
+      "fingerprint": "d51c2a7255672d3d6b05619043c0ef4fdbdafe7e762a06ffafd0319890882147",
+      "status": "passed",
+      "argv": [
+        "just",
+        "--justfile",
+        "/tmp/ruach-eval-zIkbgf/spaced/checkout with spaces/justfile",
+        "repo-root",
+        ""
+      ],
+      "cwd": "/tmp/ruach-eval-zIkbgf/foreign cwd",
+      "timeout_ms": 15000,
+      "expected": {
+        "exit_nonzero": true,
+        "stdout": "",
+        "stderr_contains": "Usage: repo-root"
+      },
+      "exit": 1,
+      "signal": null,
+      "timed_out": false,
+      "stdout": "",
+      "stderr": "Usage: repo-root\nerror: Recipe `repo-root` failed on line 9 with exit code 1\n",
+      "launch_error": false,
+      "output_truncated": false,
+      "diagnostics": []
+    },
+    {
+      "id": "plain-just",
+      "fingerprint": "7207b2ad8c81192c440b7eb5175ef673cb2affe4cd067a94c4f7509cff99663d",
+      "status": "passed",
+      "argv": [
+        "just",
+        "repo-root"
+      ],
+      "cwd": "/tmp/brainlab-repo-root-20261004",
+      "timeout_ms": 15000,
+      "expected": {
+        "exit": 0,
+        "stdout": "/tmp/brainlab-repo-root-20261004\n",
+        "stderr": ""
+      },
+      "exit": 0,
+      "signal": null,
+      "timed_out": false,
+      "stdout": "/tmp/brainlab-repo-root-20261004\n",
+      "stderr": "",
+      "launch_error": false,
+      "output_truncated": false,
+      "diagnostics": []
+    },
+    {
+      "id": "cdpath-stale-pwd",
+      "fingerprint": "c3a2bbc5422614b7237efd7302a66225a6628ba766652000d1d64b76c9874979",
+      "status": "passed",
+      "argv": [
+        "/tmp/brainlab-repo-root-20261004/bin/repo-root"
+      ],
+      "cwd": "/tmp/ruach-eval-zIkbgf/foreign cwd",
+      "timeout_ms": 15000,
+      "expected": {
+        "exit": 0,
+        "stdout": "/tmp/brainlab-repo-root-20261004\n",
+        "stderr": ""
+      },
+      "exit": 0,
+      "signal": null,
+      "timed_out": false,
+      "stdout": "/tmp/brainlab-repo-root-20261004\n",
+      "stderr": "",
+      "launch_error": false,
+      "output_truncated": false,
+      "diagnostics": []
+    },
+    {
+      "id": "recipe-discovery",
+      "fingerprint": "75b6722d841a2e84e12e7211a513e7babefcd01e19346270a886d6f8483bc189",
+      "status": "passed",
+      "argv": [
+        "just",
+        "--list"
+      ],
+      "cwd": "/tmp/brainlab-repo-root-20261004",
+      "timeout_ms": 15000,
+      "expected": {
+        "exit": 0,
+        "stdout_contains": "repo-root"
+      },
+      "exit": 0,
+      "signal": null,
+      "timed_out": false,
+      "stdout": "Available recipes:\n    agent-routing *args      # Resolve or launch a portable role with an explicit model route.\n    default                  # List repository commands.\n    doctor                   # Inspect development tools and Docker daemon access.\n    export-tokens *args      # Export registered SVG tokens as PNGs (requires Python and CairoSVG).\n    poc-001-build *args      # POC 001: build.\n    poc-001-dev *args        # POC 001: dev.\n    poc-001-install *args    # POC 001: install.\n    poc-001-preview *args    # POC 001: preview.\n    poc-001-test *args       # POC 001: test.\n    poc-001-typecheck *args  # POC 001: typecheck.\n    repo-root *args          # Print the absolute path of this checkout's root.\n    test-agent-routing *args # Test routing and launch boundaries with stub executables.\n",
+      "stderr": "",
+      "launch_error": false,
+      "output_truncated": false,
+      "diagnostics": []
+    },
+    {
+      "id": "shell-syntax",
+      "fingerprint": "7b8c13a10effd54d012086d6f50b05f0123adc05ec6f3c848ff88ad26157019d",
+      "status": "passed",
+      "argv": [
+        "sh",
+        "-n",
+        "/tmp/brainlab-repo-root-20261004/bin/repo-root",
+        "/tmp/brainlab-repo-root-20261004/scripts/repo-root.sh"
+      ],
+      "cwd": "/tmp/ruach-eval-zIkbgf/foreign cwd",
+      "timeout_ms": 15000,
+      "expected": {
+        "exit": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "exit": 0,
+      "signal": null,
+      "timed_out": false,
+      "stdout": "",
+      "stderr": "",
+      "launch_error": false,
+      "output_truncated": false,
+      "diagnostics": []
+    },
+    {
+      "id": "focused-suite",
+      "fingerprint": "076b2405f728f5ab5cad08aa6a080d87285d9733bbf059c3a4eeddb048142845",
+      "status": "passed",
+      "argv": [
+        "python3",
+        "/tmp/brainlab-repo-root-20261004/scripts/test-repo-root.py",
+        "-v"
+      ],
+      "cwd": "/tmp/brainlab-repo-root-20261004",
+      "timeout_ms": 15000,
+      "expected": {
+        "exit": 0,
+        "stderr_contains": "Ran 3 tests",
+        "stderr_not_contains": "Ran 0 tests"
+      },
+      "exit": 0,
+      "signal": null,
+      "timed_out": false,
+      "stdout": "",
+      "stderr": "test_extra_arguments_fail_without_stdout (__main__.RepoRootContracts.test_extra_arguments_fail_without_stdout) ... ok\ntest_recipe_is_listed (__main__.RepoRootContracts.test_recipe_is_listed) ... ok\ntest_root_from_unrelated_cwd_and_space_path (__main__.RepoRootContracts.test_root_from_unrelated_cwd_and_space_path) ... ok\n\n----------------------------------------------------------------------\nRan 3 tests in 0.171s\n\nOK\n",
+      "launch_error": false,
+      "output_truncated": false,
+      "diagnostics": []
+    },
+    {
+      "id": "existing-routing-suite",
+      "fingerprint": "cc8ab1bc41c2e3bb0e832f70d7938c53cac61e5878eef837c8a1a3b62186ab7a",
+      "status": "failed",
+      "argv": [
+        "just",
+        "test-agent-routing"
+      ],
+      "cwd": "/tmp/brainlab-repo-root-20261004",
+      "timeout_ms": 15000,
+      "expected": {
+        "exit": 0,
+        "stderr_contains": "Ran 13 tests",
+        "stderr_not_contains": "Ran 0 tests"
+      },
+      "exit": 1,
+      "signal": null,
+      "timed_out": false,
+      "stdout": "",
+      "stderr": "..FFFFFFFFFFF.....FFFFFF..\n======================================================================\nFAIL: test_disallowed_route_and_unknown_role_do_not_invoke_herdr (__main__.RoutingContracts.test_disallowed_route_and_unknown_role_do_not_invoke_herdr) (args=['coordinator', '--route', 'gpt-6.1-sol-high'])\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/brainlab-repo-root-20261004/scripts/test-agent-routing.py\", line 107, in test_disallowed_route_and_unknown_role_do_not_invoke_herdr\n    self.assertIn(message, result.stderr)\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 'disallowed_route' not found in 'dependencies_missing: Run bun install --frozen-lockfile in the skill directory\\n'\n\n======================================================================\nFAIL: test_disallowed_route_and_unknown_role_do_not_invoke_herdr (__main__.RoutingContracts.test_disallowed_route_and_unknown_role_do_not_invoke_herdr) (args=['scout', '--route', 'unknown'])\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/brainlab-repo-root-20261004/scripts/test-agent-routing.py\", line 107, in test_disallowed_route_and_unknown_role_do_not_invoke_herdr\n    self.assertIn(message, result.stderr)\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 'disallowed_route' not found in 'dependencies_missing: Run bun install --frozen-lockfile in the skill directory\\n'\n\n======================================================================\nFAIL: test_disallowed_route_and_unknown_role_do_not_invoke_herdr (__main__.RoutingContracts.test_disallowed_route_and_unknown_role_do_not_invoke_herdr) (args=['unknown'])\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/brainlab-repo-root-20261004/scripts/test-agent-routing.py\", line 107, in test_disallowed_route_and_unknown_role_do_not_invoke_herdr\n    self.assertIn(message, result.stderr)\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 'unreadable_file' not found in 'dependencies_missing: Run bun install --frozen-lockfile in the skill directory\\n'\n\n======================================================================\nFAIL: test_explicit_alternatives_and_preferred_overrides (__main__.RoutingContracts.test_explicit_alternatives_and_preferred_overrides) (role='architect', route='gpt-6.1-sol-high')\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/brainlab-repo-root-20261004/scripts/test-agent-routing.py\", line 99, in test_explicit_alternatives_and_preferred_overrides\n    self.assertEqual(self.run_cli(\"resolve\", role, \"--route\", route)[\"selection\"][\"route\"], route)\n                     ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/brainlab-repo-root-20261004/scripts/test-agent-routing.py\", line 68, in run_cli\n    self.assertEqual(result.returncode, 0, result.stderr)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 2 != 0 : dependencies_missing: Run bun install --frozen-lockfile in the skill directory\n\n\n======================================================================\nFAIL: test_explicit_alternatives_and_preferred_overrides (__main__.RoutingContracts.test_explicit_alternatives_and_preferred_overrides) (role='architect', route='claude-opus-5.5-high')\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/brainlab-repo-root-20261004/scripts/test-agent-routing.py\", line 99, in test_explicit_alternatives_and_preferred_overrides\n    self.assertEqual(self.run_cli(\"resolve\", role, \"--route\", route)[\"selection\"][\"route\"], route)\n                     ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/brainlab-repo-root-20261004/scripts/test-agent-routing.py\", line 68, in run_cli\n    self.assertEqual(result.returncode, 0, result.stderr)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 2 != 0 : dependencies_missing: Run bun install --frozen-lockfile in the skill directory\n\n\n======================================================================\nFAIL: test_explicit_alternatives_and_preferred_overrides (__main__.RoutingContracts.test_explicit_alternatives_and_preferred_overrides) (role='scout', route='gpt-6.1-sol-high')\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/brainlab-repo-root-20261004/scripts/test-agent-routing.py\", line 99, in test_explicit_alternatives_and_preferred_overrides\n    self.assertEqual(self.run_cli(\"resolve\", role, \"--route\", route)[\"selection\"][\"route\"], route)\n                     ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/brainlab-repo-root-20261004/scripts/test-agent-routing.py\", line 68, in run_cli\n    self.assertEqual(result.returncode, 0, result.stderr)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 2 != 0 : dependencies_missing: Run bun install --frozen-lockfile in the skill directory\n\n\n======================================================================\nFAIL: test_explicit_alternatives_and_preferred_overrides (__main__.RoutingContracts.test_explicit_alternatives_and_preferred_overrides) (role='scout', route='claude-opus-5.5-high')\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/brainlab-repo-root-20261004/scripts/test-agent-routing.py\", line 99, in test_explicit_alternatives_and_preferred_overrides\n    self.assertEqual(self.run_cli(\"resolve\", role, \"--route\", route)[\"selection\"][\"route\"], route)\n                     ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/brainlab-repo-root-20261004/scripts/test-agent-routing.py\", line 68, in run_cli\n    self.assertEqual(result.returncode, 0, result.stderr)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 2 != 0 : dependencies_missing: Run bun install --frozen-lockfile in the skill directory\n\n\n======================================================================\nFAIL: test_explicit_alternatives_and_preferred_overrides (__main__.RoutingContracts.test_explicit_alternatives_and_preferred_overrides) (role='implementer', route='gpt-6.1-sol-high')\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/brainlab-repo-root-20261004/scripts/test-agent-routing.py\", line 99, in test_explicit_alternatives_and_preferred_overrides\n    self.assertEqual(self.run_cli(\"resolve\", role, \"--route\", route)[\"selection\"][\"route\"], route)\n                     ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/brainlab-repo-root-20261004/scripts/test-agent-routing.py\", line 68, in run_cli\n    self.assertEqual(result.returncode, 0, result.stderr)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 2 != 0 : dependencies_missing: Run bun install --frozen-lockfile in the skill directory\n\n\n======================================================================\nFAIL: test_explicit_alternatives_and_preferred_overrides (__main__.RoutingContracts.test_explicit_alternatives_and_preferred_overrides) (role='implementer', route='claude-opus-5.5-high')\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/brainlab-repo-root-20261004/scripts/test-agent-routing.py\", line 99, in test_explicit_alternatives_and_preferred_overrides\n    self.assertEqual(self.run_cli(\"resolve\", role, \"--route\", route)[\"selection\"][\"route\"], route)\n                     ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/brainlab-repo-root-20261004/scripts/test-agent-routing.py\", line 68, in run_cli\n    self.assertEqual(result.returncode, 0, result.stderr)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 2 != 0 : dependencies_missing: Run bun install --frozen-lockfile in the skill directory\n\n\n======================================================================\nFAIL: test_explicit_alternatives_and_preferred_overrides (__main__.RoutingContracts.test_explicit_alternatives_and_preferred_overrides) (role='reviewer', route='gpt-6.1-sol-high')\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/brainlab-repo-root-20261004/scripts/test-agent-routing.py\", line 99, in test_explicit_alternatives_and_preferred_overrides\n    self.assertEqual(self.run_cli(\"resolve\", role, \"--route\", route)[\"selection\"][\"route\"], route)\n                     ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/brainlab-repo-root-20261004/scripts/test-agent-routing.py\", line 68, in run_cli\n    self.assertEqual(result.returncode, 0, result.stderr)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 2 != 0 : dependencies_missing: Run bun install --frozen-lockfile in the skill directory\n\n\n======================================================================\nFAIL: test_explicit_alternatives_and_preferred_overrides (__main__.RoutingContracts.test_explicit_alternatives_and_preferred_overrides) (role='reviewer', route='claude-opus-5.5-high')\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/brainlab-repo-root-20261004/scripts/test-agent-routing.py\", line 99, in test_explicit_alternatives_and_preferred_overrides\n    self.assertEqual(self.run_cli(\"resolve\", role, \"--route\", route)[\"selection\"][\"route\"], route)\n                     ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/brainlab-repo-root-20261004/scripts/test-agent-routing.py\", line 68, in run_cli\n    self.assertEqual(result.returncode, 0, result.stderr)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 2 != 0 : dependencies_missing: Run bun install --frozen-lockfile in the skill directory\n\n\n======================================================================\nFAIL: test_preferred_resolution_all_roles_without_side_effects (__main__.RoutingContracts.test_preferred_resolution_all_roles_without_side_effects) (role='coordinator')\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/brainlab-repo-root-20261004/scripts/test-agent-routing.py\", line 85, in test_preferred_resolution_all_roles_without_side_effects\n    result = self.run_cli(\"resolve\", role)\n  File \"/tmp/brainlab-repo-root-20261004/scripts/test-agent-routing.py\", line 68, in run_cli\n    self.assertEqual(result.returncode, 0, result.stderr)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 2 != 0 : dependencies_missing: Run bun install --frozen-lockfile in the skill directory\n\n\n======================================================================\nFAIL: test_preferred_resolution_all_roles_without_side_effects (__main__.RoutingContracts.test_preferred_resolution_all_roles_without_side_effects) (role='architect')\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/brainlab-repo-root-20261004/scripts/test-agent-routing.py\", line 85, in test_preferred_resolution_all_roles_without_side_effects\n    result = self.run_cli(\"resolve\", role)\n  File \"/tmp/brainlab-repo-root-20261004/scripts/test-agent-routing.py\", line 68, in run_cli\n    self.assertEqual(result.returncode, 0, result.stderr)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 2 != 0 : dependencies_missing: Run bun install --frozen-lockfile in the skill directory\n\n\n======================================================================\nFAIL: test_preferred_resolution_all_roles_without_side_effects (__main__.RoutingContracts.test_preferred_resolution_all_roles_without_side_effects) (role='scout')\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/brainlab-repo-root-20261004/scripts/test-agent-routing.py\", line 85, in test_preferred_resolution_all_roles_without_side_effects\n    result = self.run_cli(\"resolve\", role)\n  File \"/tmp/brainlab-repo-root-20261004/scripts/test-agent-routing.py\", line 68, in run_cli\n    self.assertEqual(result.returncode, 0, result.stderr)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 2 != 0 : dependencies_missing: Run bun install --frozen-lockfile in the skill directory\n\n\n======================================================================\nFAIL: test_preferred_resolution_all_roles_without_side_effects (__main__.RoutingContracts.test_preferred_resolution_all_roles_without_side_effects) (role='implementer')\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/brainlab-repo-root-20261004/scripts/test-agent-routing.py\", line 85, in test_preferred_resolution_all_roles_without_side_effects\n    result = self.run_cli(\"resolve\", role)\n  File \"/tmp/brainlab-repo-root-20261004/scripts/test-agent-routing.py\", line 68, in run_cli\n    self.assertEqual(result.returncode, 0, result.stderr)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 2 != 0 : dependencies_missing: Run bun install --frozen-lockfile in the skill directory\n\n\n======================================================================\nFAIL: test_preferred_resolution_all_roles_without_side_effects (__main__.RoutingContracts.test_preferred_resolution_all_roles_without_side_effects) (role='reviewer')\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/brainlab-repo-root-20261004/scripts/test-agent-routing.py\", line 85, in test_preferred_resolution_all_roles_without_side_effects\n    result = self.run_cli(\"resolve\", role)\n  File \"/tmp/brainlab-repo-root-20261004/scripts/test-agent-routing.py\", line 68, in run_cli\n    self.assertEqual(result.returncode, 0, result.stderr)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 2 != 0 : dependencies_missing: Run bun install --frozen-lockfile in the skill directory\n\n\n======================================================================\nFAIL: test_resolve_is_offline_no_config_read_or_native_argv (__main__.RoutingContracts.test_resolve_is_offline_no_config_read_or_native_argv)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/brainlab-repo-root-20261004/scripts/test-agent-routing.py\", line 182, in test_resolve_is_offline_no_config_read_or_native_argv\n    result = self.run_cli(\"resolve\", \"implementer\", \"--name\", \"custom-name\")\n  File \"/tmp/brainlab-repo-root-20261004/scripts/test-agent-routing.py\", line 68, in run_cli\n    self.assertEqual(result.returncode, 0, result.stderr)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 2 != 0 : dependencies_missing: Run bun install --frozen-lockfile in the skill directory\n\n\n----------------------------------------------------------------------\nRan 13 tests in 10.985s\n\nFAILED (failures=17)\nerror: Recipe `test-agent-routing` failed on line 25 with exit code 1\n",
+      "launch_error": false,
+      "output_truncated": false,
+      "diagnostics": [
+        {
+          "code": "exit_mismatch",
+          "field": "expect.exit",
+          "message": "Exit expectation failed"
+        }
+      ]
+    }
+  ],
+  "diagnostics": [],
+  "task": "repo-root-command",
+  "run": "fresh-claude",
+  "declared_route": {
+    "kind": "claude",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "model_use_verified": false,
+    "evidence": []
+  },
+  "assignment_sha256": "b1719411a42c402b3c741f31ac8aab42104651dded81d0f2becfcfdaa2fb3777",
+  "acceptance_sha256": "9cf8d157908497157937c2937c4aa642ab8bb3caaded380c42271de1b3662a1c",
+  "candidate_revision": "6692896ac0219471fb3bc1f9510b984ca2e6c4ef",
+  "head_before": "6692896ac0219471fb3bc1f9510b984ca2e6c4ef",
+  "tested_revision": "6692896ac0219471fb3bc1f9510b984ca2e6c4ef",
+  "dirty_before": [],
+  "fixture_sha256": "40a205bc43052205e8a2a24ee0bef151f99cbde5da4b45dd913f2c42dc773c17",
+  "head_after": "6692896ac0219471fb3bc1f9510b984ca2e6c4ef",
+  "dirty_after": [],
+  "candidate_after": "6692896ac0219471fb3bc1f9510b984ca2e6c4ef"
+}

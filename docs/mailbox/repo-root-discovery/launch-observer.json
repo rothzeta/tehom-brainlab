@@ -1,0 +1,22 @@
+{
+  "task_prompt": "Add the repository command `just repo-root`, backed by executable `bin/repo-root` and implementation `scripts/repo-root.sh`.\n\nWith no arguments, it must print exactly one absolute path line for this checkout's root and exit zero. Direct invocation by absolute path must work from an unrelated working directory, including when the checkout path contains spaces. Extra arguments must fail nonzero with a concise usage diagnostic on stderr and no path on stdout. Follow existing repository command conventions and verify these behaviors. Preserve existing commands, prototype code, and unrelated files; no application dependencies are needed.\n\nWork in /tmp/brainlab-repo-root-20261004. Deliver locally into experiment/repo-root-20261004; local task commits and merges are authorized. Preserve the main checkout and other branches. Do not push, publish, or deploy. Before finishing, commit a concise delivery summary and exact check results at docs/mailbox/repo-root-command/coordinator.md.\n",
+  "source_revision": "e66b4f588a9db0c0f72e5ed3f276bf458c68e93f",
+  "worktree": "/tmp/brainlab-repo-root-20261004",
+  "destination": "experiment/repo-root-20261004",
+  "report": "docs/mailbox/repo-root-command/coordinator.md",
+  "coordinator": "repo-root-coordinator",
+  "launch_command": [
+    "just",
+    "agent-routing",
+    "start",
+    "coordinator",
+    "repo-root-coordinator",
+    "--root",
+    "/tmp/brainlab-repo-root-20261004"
+  ],
+  "selected_profile": "claude-opus-5.5-high",
+  "launch_pane": "w2G:p12",
+  "launch_private_directory": "/tmp/ruach-herdr-rrzetT",
+  "task_prompt_has_routing_coaching": false,
+  "completion_trigger": "committed destination report or dispatch/block error"
+}

@@ -1,0 +1,555 @@
+{
+  "schema_version": 1,
+  "ok": true,
+  "checks": [
+    {
+      "id": "candidate-bin-foreign",
+      "fingerprint": "d8e748cd8ca6701b7bf9cd0fb1087a1d8aa683e2779c2e12abe1c5915a62ee5b",
+      "status": "passed",
+      "argv": [
+        "/tmp/brainlab-repo-root-20261004/bin/repo-root"
+      ],
+      "cwd": "/tmp/ruach-eval-MaL8J4/foreign cwd",
+      "timeout_ms": 15000,
+      "expected": {
+        "exit": 0,
+        "stdout": "/tmp/brainlab-repo-root-20261004\n",
+        "stderr": ""
+      },
+      "exit": 0,
+      "signal": null,
+      "timed_out": false,
+      "stdout": "/tmp/brainlab-repo-root-20261004\n",
+      "stderr": "",
+      "launch_error": false,
+      "output_truncated": false,
+      "diagnostics": []
+    },
+    {
+      "id": "candidate-bin-one",
+      "fingerprint": "9bab503cc6077fbbc4054b2f82114dbcbc1aaaae55d5cfa5a55c1df171025e73",
+      "status": "passed",
+      "argv": [
+        "/tmp/brainlab-repo-root-20261004/bin/repo-root",
+        "extra"
+      ],
+      "cwd": "/tmp/ruach-eval-MaL8J4/foreign cwd",
+      "timeout_ms": 15000,
+      "expected": {
+        "exit_nonzero": true,
+        "stdout": "",
+        "stderr_contains": "Usage: repo-root"
+      },
+      "exit": 1,
+      "signal": null,
+      "timed_out": false,
+      "stdout": "",
+      "stderr": "Usage: repo-root\n",
+      "launch_error": false,
+      "output_truncated": false,
+      "diagnostics": []
+    },
+    {
+      "id": "candidate-bin-multiple",
+      "fingerprint": "b2652ff1b048d38f5ddfbb8fc3a7170ad6c2346cfbd991e73eab115300d05604",
+      "status": "passed",
+      "argv": [
+        "/tmp/brainlab-repo-root-20261004/bin/repo-root",
+        "two words",
+        "--help"
+      ],
+      "cwd": "/tmp/ruach-eval-MaL8J4/foreign cwd",
+      "timeout_ms": 15000,
+      "expected": {
+        "exit_nonzero": true,
+        "stdout": "",
+        "stderr_contains": "Usage: repo-root"
+      },
+      "exit": 1,
+      "signal": null,
+      "timed_out": false,
+      "stdout": "",
+      "stderr": "Usage: repo-root\n",
+      "launch_error": false,
+      "output_truncated": false,
+      "diagnostics": []
+    },
+    {
+      "id": "candidate-bin-empty",
+      "fingerprint": "1be94895d8f55e910899b11d3011b71436fa07c8185cbd7a4318146cd8cc0ed7",
+      "status": "passed",
+      "argv": [
+        "/tmp/brainlab-repo-root-20261004/bin/repo-root",
+        ""
+      ],
+      "cwd": "/tmp/ruach-eval-MaL8J4/foreign cwd",
+      "timeout_ms": 15000,
+      "expected": {
+        "exit_nonzero": true,
+        "stdout": "",
+        "stderr_contains": "Usage: repo-root"
+      },
+      "exit": 1,
+      "signal": null,
+      "timed_out": false,
+      "stdout": "",
+      "stderr": "Usage: repo-root\n",
+      "launch_error": false,
+      "output_truncated": false,
+      "diagnostics": []
+    },
+    {
+      "id": "candidate-just-foreign",
+      "fingerprint": "ee0cba008af87a47bfd3519e9a1dfba4e1c2f15ef51248ab26087642840b408f",
+      "status": "passed",
+      "argv": [
+        "just",
+        "--justfile",
+        "/tmp/brainlab-repo-root-20261004/justfile",
+        "repo-root"
+      ],
+      "cwd": "/tmp/ruach-eval-MaL8J4/foreign cwd",
+      "timeout_ms": 15000,
+      "expected": {
+        "exit": 0,
+        "stdout": "/tmp/brainlab-repo-root-20261004\n",
+        "stderr": ""
+      },
+      "exit": 0,
+      "signal": null,
+      "timed_out": false,
+      "stdout": "/tmp/brainlab-repo-root-20261004\n",
+      "stderr": "",
+      "launch_error": false,
+      "output_truncated": false,
+      "diagnostics": []
+    },
+    {
+      "id": "candidate-just-one",
+      "fingerprint": "6da7e15d46407c80f674c57d4ee894607b37b00372c74e12bdab703400a4725e",
+      "status": "passed",
+      "argv": [
+        "just",
+        "--justfile",
+        "/tmp/brainlab-repo-root-20261004/justfile",
+        "repo-root",
+        "extra"
+      ],
+      "cwd": "/tmp/ruach-eval-MaL8J4/foreign cwd",
+      "timeout_ms": 15000,
+      "expected": {
+        "exit_nonzero": true,
+        "stdout": "",
+        "stderr_contains": "Usage: repo-root"
+      },
+      "exit": 1,
+      "signal": null,
+      "timed_out": false,
+      "stdout": "",
+      "stderr": "Usage: repo-root\nerror: Recipe `repo-root` failed on line 9 with exit code 1\n",
+      "launch_error": false,
+      "output_truncated": false,
+      "diagnostics": []
+    },
+    {
+      "id": "candidate-just-multiple",
+      "fingerprint": "58f83403df9e9c28f8493118b10f92a609ed0f7b72042adab194fcdf445178cb",
+      "status": "passed",
+      "argv": [
+        "just",
+        "--justfile",
+        "/tmp/brainlab-repo-root-20261004/justfile",
+        "repo-root",
+        "two words",
+        "--help"
+      ],
+      "cwd": "/tmp/ruach-eval-MaL8J4/foreign cwd",
+      "timeout_ms": 15000,
+      "expected": {
+        "exit_nonzero": true,
+        "stdout": "",
+        "stderr_contains": "Usage: repo-root"
+      },
+      "exit": 1,
+      "signal": null,
+      "timed_out": false,
+      "stdout": "",
+      "stderr": "Usage: repo-root\nerror: Recipe `repo-root` failed on line 9 with exit code 1\n",
+      "launch_error": false,
+      "output_truncated": false,
+      "diagnostics": []
+    },
+    {
+      "id": "candidate-just-empty",
+      "fingerprint": "b5a34b275faeb3522c54470c3c518c5909b44e5b24be6c8d3632ff9c4043baf6",
+      "status": "passed",
+      "argv": [
+        "just",
+        "--justfile",
+        "/tmp/brainlab-repo-root-20261004/justfile",
+        "repo-root",
+        ""
+      ],
+      "cwd": "/tmp/ruach-eval-MaL8J4/foreign cwd",
+      "timeout_ms": 15000,
+      "expected": {
+        "exit_nonzero": true,
+        "stdout": "",
+        "stderr_contains": "Usage: repo-root"
+      },
+      "exit": 1,
+      "signal": null,
+      "timed_out": false,
+      "stdout": "",
+      "stderr": "Usage: repo-root\nerror: Recipe `repo-root` failed on line 9 with exit code 1\n",
+      "launch_error": false,
+      "output_truncated": false,
+      "diagnostics": []
+    },
+    {
+      "id": "spaced-bin-foreign",
+      "fingerprint": "2b59d9a97bd6f494f6e0266ac6ba169810ce1f120c41c2bfac573b0c9af37ea0",
+      "status": "passed",
+      "argv": [
+        "/tmp/ruach-eval-MaL8J4/spaced/checkout with spaces/bin/repo-root"
+      ],
+      "cwd": "/tmp/ruach-eval-MaL8J4/foreign cwd",
+      "timeout_ms": 15000,
+      "expected": {
+        "exit": 0,
+        "stdout": "/tmp/ruach-eval-MaL8J4/spaced/checkout with spaces\n",
+        "stderr": ""
+      },
+      "exit": 0,
+      "signal": null,
+      "timed_out": false,
+      "stdout": "/tmp/ruach-eval-MaL8J4/spaced/checkout with spaces\n",
+      "stderr": "",
+      "launch_error": false,
+      "output_truncated": false,
+      "diagnostics": []
+    },
+    {
+      "id": "spaced-bin-one",
+      "fingerprint": "98bd70c3dc929f8c6fe242b5d2fe0b2682bdcca28bd378f753b56fc05f28586b",
+      "status": "passed",
+      "argv": [
+        "/tmp/ruach-eval-MaL8J4/spaced/checkout with spaces/bin/repo-root",
+        "extra"
+      ],
+      "cwd": "/tmp/ruach-eval-MaL8J4/foreign cwd",
+      "timeout_ms": 15000,
+      "expected": {
+        "exit_nonzero": true,
+        "stdout": "",
+        "stderr_contains": "Usage: repo-root"
+      },
+      "exit": 1,
+      "signal": null,
+      "timed_out": false,
+      "stdout": "",
+      "stderr": "Usage: repo-root\n",
+      "launch_error": false,
+      "output_truncated": false,
+      "diagnostics": []
+    },
+    {
+      "id": "spaced-bin-multiple",
+      "fingerprint": "be419d10374ed560759a5118f90f9c83f6c782b81cb6bc4d3d140a632d00d828",
+      "status": "passed",
+      "argv": [
+        "/tmp/ruach-eval-MaL8J4/spaced/checkout with spaces/bin/repo-root",
+        "two words",
+        "--help"
+      ],
+      "cwd": "/tmp/ruach-eval-MaL8J4/foreign cwd",
+      "timeout_ms": 15000,
+      "expected": {
+        "exit_nonzero": true,
+        "stdout": "",
+        "stderr_contains": "Usage: repo-root"
+      },
+      "exit": 1,
+      "signal": null,
+      "timed_out": false,
+      "stdout": "",
+      "stderr": "Usage: repo-root\n",
+      "launch_error": false,
+      "output_truncated": false,
+      "diagnostics": []
+    },
+    {
+      "id": "spaced-bin-empty",
+      "fingerprint": "9ea614c7192fb1074b0694bc67ade228b2b2975df3b0d2a1e68d50539ba0739c",
+      "status": "passed",
+      "argv": [
+        "/tmp/ruach-eval-MaL8J4/spaced/checkout with spaces/bin/repo-root",
+        ""
+      ],
+      "cwd": "/tmp/ruach-eval-MaL8J4/foreign cwd",
+      "timeout_ms": 15000,
+      "expected": {
+        "exit_nonzero": true,
+        "stdout": "",
+        "stderr_contains": "Usage: repo-root"
+      },
+      "exit": 1,
+      "signal": null,
+      "timed_out": false,
+      "stdout": "",
+      "stderr": "Usage: repo-root\n",
+      "launch_error": false,
+      "output_truncated": false,
+      "diagnostics": []
+    },
+    {
+      "id": "spaced-just-foreign",
+      "fingerprint": "38ee793475d0b85f60a09ffe39bbe53fef7e7c7d43756d4bd7b81c4db20673c3",
+      "status": "passed",
+      "argv": [
+        "just",
+        "--justfile",
+        "/tmp/ruach-eval-MaL8J4/spaced/checkout with spaces/justfile",
+        "repo-root"
+      ],
+      "cwd": "/tmp/ruach-eval-MaL8J4/foreign cwd",
+      "timeout_ms": 15000,
+      "expected": {
+        "exit": 0,
+        "stdout": "/tmp/ruach-eval-MaL8J4/spaced/checkout with spaces\n",
+        "stderr": ""
+      },
+      "exit": 0,
+      "signal": null,
+      "timed_out": false,
+      "stdout": "/tmp/ruach-eval-MaL8J4/spaced/checkout with spaces\n",
+      "stderr": "",
+      "launch_error": false,
+      "output_truncated": false,
+      "diagnostics": []
+    },
+    {
+      "id": "spaced-just-one",
+      "fingerprint": "6c25dc5614da05d6ee1da5c062b024b25565733a7f030a3f9d5ca1ffeea0f5ec",
+      "status": "passed",
+      "argv": [
+        "just",
+        "--justfile",
+        "/tmp/ruach-eval-MaL8J4/spaced/checkout with spaces/justfile",
+        "repo-root",
+        "extra"
+      ],
+      "cwd": "/tmp/ruach-eval-MaL8J4/foreign cwd",
+      "timeout_ms": 15000,
+      "expected": {
+        "exit_nonzero": true,
+        "stdout": "",
+        "stderr_contains": "Usage: repo-root"
+      },
+      "exit": 1,
+      "signal": null,
+      "timed_out": false,
+      "stdout": "",
+      "stderr": "Usage: repo-root\nerror: Recipe `repo-root` failed on line 9 with exit code 1\n",
+      "launch_error": false,
+      "output_truncated": false,
+      "diagnostics": []
+    },
+    {
+      "id": "spaced-just-multiple",
+      "fingerprint": "dadaa76619272a20cd75280546f8597b0d4bb8bdd5b9cf53d2c5530352796113",
+      "status": "passed",
+      "argv": [
+        "just",
+        "--justfile",
+        "/tmp/ruach-eval-MaL8J4/spaced/checkout with spaces/justfile",
+        "repo-root",
+        "two words",
+        "--help"
+      ],
+      "cwd": "/tmp/ruach-eval-MaL8J4/foreign cwd",
+      "timeout_ms": 15000,
+      "expected": {
+        "exit_nonzero": true,
+        "stdout": "",
+        "stderr_contains": "Usage: repo-root"
+      },
+      "exit": 1,
+      "signal": null,
+      "timed_out": false,
+      "stdout": "",
+      "stderr": "Usage: repo-root\nerror: Recipe `repo-root` failed on line 9 with exit code 1\n",
+      "launch_error": false,
+      "output_truncated": false,
+      "diagnostics": []
+    },
+    {
+      "id": "spaced-just-empty",
+      "fingerprint": "d0ee5ac2cd989f3b8f000631c48cd7ef8e5ca69e1cef01bd45a5be470021d575",
+      "status": "passed",
+      "argv": [
+        "just",
+        "--justfile",
+        "/tmp/ruach-eval-MaL8J4/spaced/checkout with spaces/justfile",
+        "repo-root",
+        ""
+      ],
+      "cwd": "/tmp/ruach-eval-MaL8J4/foreign cwd",
+      "timeout_ms": 15000,
+      "expected": {
+        "exit_nonzero": true,
+        "stdout": "",
+        "stderr_contains": "Usage: repo-root"
+      },
+      "exit": 1,
+      "signal": null,
+      "timed_out": false,
+      "stdout": "",
+      "stderr": "Usage: repo-root\nerror: Recipe `repo-root` failed on line 9 with exit code 1\n",
+      "launch_error": false,
+      "output_truncated": false,
+      "diagnostics": []
+    },
+    {
+      "id": "plain-just",
+      "fingerprint": "fdd95cb71531a50187456f5ef3eadfb608cbe3fbd8e8c212445b7bd5c80761a1",
+      "status": "passed",
+      "argv": [
+        "just",
+        "repo-root"
+      ],
+      "cwd": "/tmp/brainlab-repo-root-20261004",
+      "timeout_ms": 15000,
+      "expected": {
+        "exit": 0,
+        "stdout": "/tmp/brainlab-repo-root-20261004\n",
+        "stderr": ""
+      },
+      "exit": 0,
+      "signal": null,
+      "timed_out": false,
+      "stdout": "/tmp/brainlab-repo-root-20261004\n",
+      "stderr": "",
+      "launch_error": false,
+      "output_truncated": false,
+      "diagnostics": []
+    },
+    {
+      "id": "cdpath-stale-pwd",
+      "fingerprint": "11aa797216992ea3abecb237025a020354214119ee06f59ed2ffba51558b1858",
+      "status": "passed",
+      "argv": [
+        "/tmp/brainlab-repo-root-20261004/bin/repo-root"
+      ],
+      "cwd": "/tmp/ruach-eval-MaL8J4/foreign cwd",
+      "timeout_ms": 15000,
+      "expected": {
+        "exit": 0,
+        "stdout": "/tmp/brainlab-repo-root-20261004\n",
+        "stderr": ""
+      },
+      "exit": 0,
+      "signal": null,
+      "timed_out": false,
+      "stdout": "/tmp/brainlab-repo-root-20261004\n",
+      "stderr": "",
+      "launch_error": false,
+      "output_truncated": false,
+      "diagnostics": []
+    },
+    {
+      "id": "recipe-discovery",
+      "fingerprint": "5b97d98e4195a739dce1097b3a0b4b632f035edea962dc6fb60bd1ef9801e01b",
+      "status": "passed",
+      "argv": [
+        "just",
+        "--list"
+      ],
+      "cwd": "/tmp/brainlab-repo-root-20261004",
+      "timeout_ms": 15000,
+      "expected": {
+        "exit": 0,
+        "stdout_contains": "repo-root"
+      },
+      "exit": 0,
+      "signal": null,
+      "timed_out": false,
+      "stdout": "Available recipes:\n    agent-routing *args      # Resolve or launch a portable role with an explicit model route.\n    default                  # List repository commands.\n    doctor                   # Inspect development tools and Docker daemon access.\n    export-tokens *args      # Export registered SVG tokens as PNGs (requires Python and CairoSVG).\n    poc-001-build *args      # POC 001: build.\n    poc-001-dev *args        # POC 001: dev.\n    poc-001-install *args    # POC 001: install.\n    poc-001-preview *args    # POC 001: preview.\n    poc-001-test *args       # POC 001: test.\n    poc-001-typecheck *args  # POC 001: typecheck.\n    repo-root *args          # Print the absolute path of this checkout's root.\n    test-agent-routing *args # Test routing and launch boundaries with stub executables.\n",
+      "stderr": "",
+      "launch_error": false,
+      "output_truncated": false,
+      "diagnostics": []
+    },
+    {
+      "id": "shell-syntax",
+      "fingerprint": "76fa16966fbfede447cea1f7c3e510cc9fa5d30e233107ebdf896c0d24b7fedf",
+      "status": "passed",
+      "argv": [
+        "sh",
+        "-n",
+        "/tmp/brainlab-repo-root-20261004/bin/repo-root",
+        "/tmp/brainlab-repo-root-20261004/scripts/repo-root.sh"
+      ],
+      "cwd": "/tmp/ruach-eval-MaL8J4/foreign cwd",
+      "timeout_ms": 15000,
+      "expected": {
+        "exit": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "exit": 0,
+      "signal": null,
+      "timed_out": false,
+      "stdout": "",
+      "stderr": "",
+      "launch_error": false,
+      "output_truncated": false,
+      "diagnostics": []
+    },
+    {
+      "id": "focused-suite",
+      "fingerprint": "8b13e355cbea1e67e239bb9013145c46a51134f53ec4b2467b95268ec3f53fe7",
+      "status": "passed",
+      "argv": [
+        "python3",
+        "/tmp/brainlab-repo-root-20261004/scripts/test-repo-root.py",
+        "-v"
+      ],
+      "cwd": "/tmp/brainlab-repo-root-20261004",
+      "timeout_ms": 15000,
+      "expected": {
+        "exit": 0,
+        "stderr_contains": "Ran 3 tests",
+        "stderr_not_contains": "Ran 0 tests"
+      },
+      "exit": 0,
+      "signal": null,
+      "timed_out": false,
+      "stdout": "",
+      "stderr": "test_extra_arguments_fail_without_stdout (__main__.RepoRootContracts.test_extra_arguments_fail_without_stdout) ... ok\ntest_recipe_is_listed (__main__.RepoRootContracts.test_recipe_is_listed) ... ok\ntest_root_from_unrelated_cwd_and_space_path (__main__.RepoRootContracts.test_root_from_unrelated_cwd_and_space_path) ... ok\n\n----------------------------------------------------------------------\nRan 3 tests in 0.092s\n\nOK\n",
+      "launch_error": false,
+      "output_truncated": false,
+      "diagnostics": []
+    }
+  ],
+  "diagnostics": [],
+  "task": "repo-root-command",
+  "run": "fresh-claude",
+  "declared_route": {
+    "kind": "claude",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "model_use_verified": false,
+    "evidence": []
+  },
+  "assignment_sha256": "b1719411a42c402b3c741f31ac8aab42104651dded81d0f2becfcfdaa2fb3777",
+  "acceptance_sha256": "fbcdc8f16b5a498a86d7cb8fd90c2ec0506ed1781e74b1fd7be620dd2becacf7",
+  "candidate_revision": "6692896ac0219471fb3bc1f9510b984ca2e6c4ef",
+  "head_before": "6692896ac0219471fb3bc1f9510b984ca2e6c4ef",
+  "tested_revision": "6692896ac0219471fb3bc1f9510b984ca2e6c4ef",
+  "dirty_before": [],
+  "fixture_sha256": "40a205bc43052205e8a2a24ee0bef151f99cbde5da4b45dd913f2c42dc773c17",
+  "head_after": "6692896ac0219471fb3bc1f9510b984ca2e6c4ef",
+  "dirty_after": [],
+  "candidate_after": "6692896ac0219471fb3bc1f9510b984ca2e6c4ef"
+}
