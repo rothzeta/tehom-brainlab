@@ -1,12 +1,12 @@
 # Current state
 
-As of 2026-10-03. The revised portable baseline is committed as `384e26233a41d9930d16ff93ecd732458d347682`, including the user-edited roles and testing ADR. The [agent artifact conventions record](TASK_LOGS.md#2026-10-03-agent-artifact-conventions) documents the role and documentation updates. The [portable agent baseline record](TASK_LOGS.md#2026-10-03-portable-agent-baseline) documents the original definitions and verification.
+As of 2026-10-04. The repository CLI tooling includes `just repo-root` backed by executable `bin/repo-root` and implementation `scripts/repo-root.sh` with black-box contract tests, delivered on `experiment/orch2-agy-delivery`. The [repo root delivery record](TASK_LOGS.md#2026-10-04-repo-root-cli-tooling-delivery) documents verification. The revised portable baseline is committed as `384e26233a41d9930d16ff93ecd732458d347682`, including the user-edited roles and testing ADR. The [agent artifact conventions record](TASK_LOGS.md#2026-10-03-agent-artifact-conventions) documents the role and documentation updates. The [portable agent baseline record](TASK_LOGS.md#2026-10-03-portable-agent-baseline) documents the original definitions and verification.
 
 ## Delivered repository
 
 Brainlab contains independent prototype folders, the POC 001 design brief, shared assets and provenance, repository CLI tooling, and twelve draft implementation plans. POC 001 has no package manifest, dependency lockfile, runnable application, or executable test suite. Dependencies and versions have not been selected.
 
-The root justfile exposes repository tooling inspection, repository root path resolution (`just repo-root` backed by `bin/repo-root` and `scripts/repo-root.sh`), and the optional token exporter. Prototype application recipes are planned under P01 and later slices; they are not available yet. The [asset import record](exploitation/asset-import-001.md) retains its original scope and verification provenance; that verification was not rerun during this vault change.
+The root justfile exposes repository tooling inspection, repository root path resolution (`just repo-root` backed by `bin/repo-root` and `scripts/repo-root.sh`), and the optional token exporter; see [delivery record](TASK_LOGS.md#2026-10-04-repo-root-cli-tooling-delivery). Prototype application recipes are planned under P01 and later slices; they are not available yet. The [asset import record](exploitation/asset-import-001.md) retains its original scope and verification provenance; that verification was not rerun during this vault change.
 
 ## Direction and planned work
 

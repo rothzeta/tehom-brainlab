@@ -345,3 +345,37 @@ Scope: implement `just repo-root`, backed by executable `bin/repo-root` and impl
 | `just doctor` | Exit 0; passes existing environment inspections. |
 | `python3 -m unittest discover -s scripts/tests -v` | Exit 0; 8 black-box contract tests in `scripts/tests/test_repo_root.py` passed in 0.105s, covering no-args root output, unrelated cwd absolute invocation, subdirectory invocation, extra arguments failure (exit != 0, empty stdout, stderr usage message), direct script invocation, and checkout paths containing spaces. |
 | `git diff --check` | Exit 0; no tracked whitespace errors. |
+
+## 2026-10-04 Repo root CLI tooling review
+
+Scope: independent review and verification of candidate revision `36e16e67016568bbaf0d5d4689b103ef40ad09f3` (repo-root CLI tooling, just recipe, documentation, and black-box acceptance tests). Baseline: `ccd0668c25af53d72a55c2148311b122d64ae036`.
+
+| Command | Result |
+| --- | --- |
+| `python3 -m unittest discover -s scripts/tests -v` | Exit 0; 8/8 contract acceptance tests passed in 0.104s. |
+| `sh -n bin/repo-root scripts/repo-root.sh` | Exit 0; shell syntax valid. |
+| `./bin/repo-root` | Exit 0; prints repository root path `/tmp/brainlab-orch2-agy`. |
+| `just repo-root` | Exit 0; prints repository root path `/tmp/brainlab-orch2-agy`. |
+| `just repo-root unexpected` | Exit 1; stderr contains `usage: repo-root`, stdout empty. |
+| `cd /tmp && /tmp/brainlab-orch2-agy/bin/repo-root` | Exit 0; prints `/tmp/brainlab-orch2-agy` when invoked by absolute path from unrelated cwd. |
+| `cd /tmp && /tmp/brainlab-orch2-agy/scripts/repo-root.sh` | Exit 0; prints `/tmp/brainlab-orch2-agy` directly from implementation script. |
+| `cd /tmp && /tmp/brainlab-orch2-agy/bin/repo-root extra` | Exit 1; prints `usage: repo-root` on stderr, stdout empty. |
+| Direct invocation in temporary checkout directory containing spaces | Exit 0; both `bin/repo-root` and `just repo-root` resolve and output path with spaces. |
+| `just --list` | Exit 0; lists `repo-root *args` alongside default, doctor, export-tokens. |
+| `just doctor` | Exit 0; passes environment inspection. |
+| `git diff --check ccd0668..36e16e6` | Exit 0; no whitespace errors. |
+
+Detailed review report recorded in `docs/mailbox/orch2-agy-repo-root/reviewer.md`. No blocking findings or regressions identified.
+
+## 2026-10-04 Repo root CLI tooling delivery
+
+Scope: integration and delivery of reviewed candidate `36e16e67016568bbaf0d5d4689b103ef40ad09f3` into destination branch `experiment/orch2-agy-delivery`. Destination baseline confirmed unchanged at `ccd0668c25af53d72a55c2148311b122d64ae036`. Reviewed candidate merged via fast-forward. Command and test files (`bin/repo-root`, `scripts/repo-root.sh`, `justfile`, `scripts/tests/test_repo_root.py`) confirmed identical to reviewed revision. Tracked reviewer report and updated durable implementer delivery handoff in `docs/mailbox/orch2-agy-repo-root/`.
+
+| Command | Result |
+| --- | --- |
+| `git merge --ff-only 36e16e67016568bbaf0d5d4689b103ef40ad09f3` | Exit 0; fast-forward merge onto `ccd0668`. |
+| `git diff 36e16e67016568bbaf0d5d4689b103ef40ad09f3 bin/ scripts/ justfile` | Exit 0; command and test content unchanged. |
+| `PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s scripts/tests -v` | Exit 0; 8/8 contract acceptance tests passed on delivery branch in 0.170s. |
+| `./bin/repo-root && just repo-root` | Exit 0; prints repository root path `/tmp/brainlab-orch2-agy`. |
+| `just doctor` | Exit 0; passes environment inspection. |
+| `git diff --check` | Exit 0; no tracked whitespace errors. |
