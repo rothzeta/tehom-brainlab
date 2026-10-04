@@ -672,3 +672,24 @@ Links: `~/.agents/skills/{ruach-herdr,ruach-handoff,ruach-harness-eval}` point t
 No live model turn, task execution, native role/skill discovery acceptance, browser rerun, settings edit, remote push or branch/worktree deletion. Pi/OpenCode/DSH are absent; OMP/Agy remain capability-unverified. Full Claude catalog visibility is unverified/nonfatal; Codex stdio may initialize runtime state without user-config writes. Only delivery.md plus appended CURRENT/TASK_LOGS are committed as recording evidence; their recording commit SHA is returned after it exists. Main checkout is left clean.
 
 Executed global handoff validation of delivery.md: exit 0, `ok: true`, five revision references resolved, empty diagnostics. A final `git check-ignore` also confirms the hypothetical evaluator node_modules path is ignored. Local executable lookup confirms Pi/OpenCode/DSH and OMP are absent from this PATH, while Agy is installed; OMP/Agy adapters remain capability-unverified. The exact recording scope is delivery.md plus the append-only CURRENT/TASK_LOGS entries.
+
+## 2026-10-04 Repo-root command
+
+Assignment `repo-root-command`, Implementer `repo-root-impl`, branch `task/repo-root-command` in `/tmp/brainlab repo-root impl`. Inspected baseline `e66b4f588a9db0c0f72e5ed3f276bf458c68e93f`; implementation/candidate/tested revision `7ec8e4b3841282e9bf71107cb1c6fb480629a98f`. Added documented `just repo-root *args`, executable `bin/repo-root`, POSIX shell implementation `scripts/repo-root.sh`, three standard-library black-box tests in `scripts/test-repo-root.py`, and README usage. Root resolution uses the physical script location rather than Git or caller cwd, following existing `#!/bin/sh` / `set -eu` conventions. No application dependencies or existing command/prototype changes.
+
+| Exact command | Actual result |
+| --- | --- |
+| `just repo-root` from the space-containing worktree | Exit 0; exactly `/tmp/brainlab repo-root impl` plus one newline; one stdout line, empty stderr |
+| `'/tmp/brainlab repo-root impl/bin/repo-root'` from `/` | Exit 0; identical one-line stdout and empty stderr |
+| `just repo-root extra`; `just repo-root 'two words' --help` | Each exits 1; stdout empty; stderr `Usage: repo-root` followed by just's recipe failure diagnostic |
+| `'/tmp/brainlab repo-root impl/bin/repo-root' extra`; `'/tmp/brainlab repo-root impl/bin/repo-root' 'two words' --help` from `/` | Each exits 1; stdout empty; stderr exactly `Usage: repo-root` plus newline |
+| `python3 scripts/test-repo-root.py -v` | Exit 0; three tests pass in 0.089s; bin/just from `/`, copied nested checkout with spaces and no Git metadata, one/multiple/empty arguments, recipe discovery |
+| `just --list` | Exit 0; `repo-root *args` with doc comment appears; existing recipes retained |
+| `just test-agent-routing` | Exit 0; 13 existing tests pass in 4.859s; stubs, no network or real harness launch |
+| `sh -n bin/repo-root scripts/repo-root.sh`; `git diff --check e66b4f5..HEAD` | Each exits 0, empty output |
+| Protected-content diff, recorded fully in handoff | Exit 0; prototypes, assets/shared/tools, canonical agents/skills and existing commands unchanged |
+| `git ls-files --stage bin/repo-root scripts/repo-root.sh`; branch/status/revision checks | Exit 0; modes 100755/100644, correct branch, clean tested revision before evidence edits |
+
+[Implementer handoff](mailbox/repo-root-command/implementer.md) records exact capture code, outputs, full recipe list and environment issues. Initial focused tests hit the sandbox's read-only `.agents/scratch/` mount; unchanged rerun with filesystem escalation passed. Git metadata also required authorized escalation. Bun was absent from PATH; absolute `/home/metatron/.bun/bin/bun install --frozen-lockfile` in `ruach-handoff` exited 0 and installed six locked, ignored skill-local packages. No shell lint recipe/configuration was found and shellcheck is unavailable; syntax check passed. No prototype tests/builds, independent review, merge, main-checkout edits, push, publication or deployment. Evidence-only successor adds this log and handoff; no implementation blockers remain.
+
+Executed `/home/metatron/.bun/bin/bun .agents/skills/ruach-handoff/scripts/validate.ts docs/mailbox/repo-root-command/implementer.md --repo '/tmp/brainlab repo-root impl'`: exit 0, `schema_version: 1`, `ok: true`, three revision references resolved, `diagnostics: []`. Structural validity does not establish independent review or acceptance.
