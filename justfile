@@ -4,6 +4,10 @@ set positional-arguments
 default:
     @just --list
 
+# Print the absolute path of this checkout's root.
+repo-root *args:
+    @./bin/repo-root "$@"
+
 # Inspect development tools and Docker daemon access.
 doctor:
     @./bin/doctor

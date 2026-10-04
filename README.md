@@ -35,6 +35,8 @@ Use Bun by default for JavaScript/TypeScript runtime and dependency management, 
 
 Run `just` to list repository commands and `just doctor` to inspect available tooling. The root justfile delegates to implementations in `scripts/` through executable entry points in `bin/`. `just export-tokens` runs the existing optional PNG exporter; see the [asset instructions](assets/README.md). Six `just poc-001-*` recipes install, develop, typecheck, test, build, and preview the P01 shell; see the [prototype run instructions](poc-001-linked-formation/README.md).
 
+`just repo-root` prints this checkout's absolute root path. Its executable `bin/repo-root` also works by absolute path from any working directory. It accepts no arguments and resolves the root from the script's location without Git or application dependencies. Run `python3 scripts/test-repo-root.py -v` for its black-box checks.
+
 `just agent-routing resolve ROLE` resolves the portable model catalogs to redacted JSON argv; `just agent-routing start ROLE NAME` starts that role through Herdr with optional explicit `--route` and `--pane`. `just test-agent-routing` verifies launch boundaries using stubs. See [routing commands and prerequisites](docs/exploitation/agent-routing.md).
 
 The root `.agents/`, `bin/`, and `scripts/` folders are mandatory. [ADR-0005](docs/adr/0005-repository-management-and-tooling.md) defines their roles and just's repository management and tooling aggregation contract.
