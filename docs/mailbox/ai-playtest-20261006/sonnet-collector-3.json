@@ -1,0 +1,1408 @@
+{
+  "recordVersion": 1,
+  "prototypeId": "poc-001-linked-formation",
+  "buildRevision": "0b8dff5b414f33a4d86cb2eba37210488dae36b1",
+  "rulesVersion": "poc-001-rules-v3/collector-v1/p14-v1",
+  "fixtureId": "healthy",
+  "configuration": {
+    "collectorRules": {
+      "bossHp": 36,
+      "warderHp": 10,
+      "censerHp": 10,
+      "wardRange": 2,
+      "warderDamage": 2,
+      "censerDamage": 3,
+      "sweepDamage": 5,
+      "splashRadius": 2,
+      "closeThreshold": 2,
+      "damageRules": {
+        "directionalReduction": 2,
+        "shelterReduction": 4,
+        "closeThreshold": 2
+      }
+    },
+    "abilityRules": {
+      "clawDamage": 4,
+      "stingDamage": 4,
+      "impaleDamage": 6,
+      "galeDamage": 3,
+      "damageRules": {
+        "directionalReduction": 2,
+        "shelterReduction": 4,
+        "closeThreshold": 2
+      }
+    }
+  },
+  "initialState": {
+    "revision": 0,
+    "round": 1,
+    "phase": "player",
+    "formation": {
+      "shape": "compact",
+      "orientation": 0
+    },
+    "brood": [
+      {
+        "id": "ugallu",
+        "brood": "ugallu",
+        "owner": "player",
+        "hp": 18,
+        "maxHp": 18,
+        "statuses": []
+      },
+      {
+        "id": "girtablilu",
+        "brood": "girtablilu",
+        "owner": "player",
+        "hp": 14,
+        "maxHp": 14,
+        "statuses": []
+      },
+      {
+        "id": "pazuzu",
+        "brood": "pazuzu",
+        "owner": "player",
+        "hp": 14,
+        "maxHp": 14,
+        "statuses": []
+      }
+    ],
+    "actedIds": [],
+    "rotationUsed": false,
+    "shapeChangeUsed": false,
+    "intentions": [
+      "collector:1:warder",
+      "collector:1:censer",
+      "collector:1:collector"
+    ],
+    "collectorVersion": "collector-v1",
+    "collectorRules": {
+      "bossHp": 36,
+      "warderHp": 10,
+      "censerHp": 10,
+      "wardRange": 2,
+      "warderDamage": 2,
+      "censerDamage": 3,
+      "sweepDamage": 5,
+      "splashRadius": 2,
+      "closeThreshold": 2,
+      "damageRules": {
+        "directionalReduction": 2,
+        "shelterReduction": 4,
+        "closeThreshold": 2
+      }
+    },
+    "enemies": [
+      {
+        "id": "warder",
+        "cell": {
+          "q": -2,
+          "r": 1
+        },
+        "facing": 4,
+        "hp": 10,
+        "maxHp": 10,
+        "mobile": false,
+        "rotatable": true,
+        "objective": false
+      },
+      {
+        "id": "censer",
+        "cell": {
+          "q": 1,
+          "r": -2
+        },
+        "facing": 0,
+        "hp": 10,
+        "maxHp": 10,
+        "mobile": false,
+        "rotatable": false,
+        "objective": false
+      },
+      {
+        "id": "collector",
+        "cell": {
+          "q": 1,
+          "r": 1
+        },
+        "facing": 3,
+        "hp": 36,
+        "maxHp": 36,
+        "mobile": true,
+        "rotatable": true,
+        "objective": true
+      }
+    ],
+    "protections": [
+      {
+        "sourceId": "warder",
+        "targetId": "collector",
+        "range": 2
+      }
+    ],
+    "shelters": [],
+    "resolvedAttackIds": [],
+    "declaredIntentions": [
+      {
+        "id": "collector:1:warder",
+        "sourceId": "warder",
+        "kind": "marked-hit",
+        "targetId": "ugallu"
+      },
+      {
+        "id": "collector:1:censer",
+        "sourceId": "censer",
+        "kind": "marked-splash",
+        "targetId": "girtablilu"
+      },
+      {
+        "id": "collector:1:collector",
+        "sourceId": "collector",
+        "kind": "fixed-area",
+        "cells": [
+          {
+            "q": -1,
+            "r": 1
+          },
+          {
+            "q": 0,
+            "r": 0
+          },
+          {
+            "q": 0,
+            "r": 1
+          },
+          {
+            "q": 1,
+            "r": -1
+          },
+          {
+            "q": 2,
+            "r": -1
+          },
+          {
+            "q": 1,
+            "r": 0
+          }
+        ],
+        "turnable": true
+      }
+    ]
+  },
+  "acceptedCommands": [
+    {
+      "command": {
+        "kind": "maneuver",
+        "expectedRevision": 0,
+        "maneuver": "expand"
+      },
+      "revision": 1,
+      "events": [
+        {
+          "type": "maneuver-applied",
+          "maneuver": "expand",
+          "formation": {
+            "shape": "spread",
+            "orientation": 0
+          },
+          "revision": 1
+        }
+      ]
+    },
+    {
+      "command": {
+        "kind": "useAbility",
+        "expectedRevision": 1,
+        "actorId": "girtablilu",
+        "abilityId": "impale",
+        "targetId": "collector"
+      },
+      "revision": 2,
+      "events": [
+        {
+          "type": "action-applied",
+          "actorId": "girtablilu",
+          "abilityId": "impale",
+          "targetId": "collector",
+          "revision": 2
+        },
+        {
+          "type": "attack-settled",
+          "eventId": "ability:[1,\"girtablilu\",\"impale\"]",
+          "sourceId": "girtablilu",
+          "revision": 2
+        },
+        {
+          "type": "damage-applied",
+          "eventId": "ability:[1,\"girtablilu\",\"impale\"]",
+          "targetId": "collector",
+          "rawDamage": 6,
+          "directionalReduction": 0,
+          "shelterReduction": 0,
+          "damage": 6,
+          "hpBefore": 36,
+          "hpAfter": 30
+        }
+      ]
+    },
+    {
+      "command": {
+        "kind": "useAbility",
+        "expectedRevision": 2,
+        "actorId": "ugallu",
+        "abilityId": "claw",
+        "targetId": "collector"
+      },
+      "revision": 3,
+      "events": [
+        {
+          "type": "action-applied",
+          "actorId": "ugallu",
+          "abilityId": "claw",
+          "targetId": "collector",
+          "revision": 3
+        },
+        {
+          "type": "attack-settled",
+          "eventId": "ability:[2,\"ugallu\",\"claw\"]",
+          "sourceId": "ugallu",
+          "revision": 3
+        },
+        {
+          "type": "damage-applied",
+          "eventId": "ability:[2,\"ugallu\",\"claw\"]",
+          "targetId": "collector",
+          "rawDamage": 4,
+          "directionalReduction": 0,
+          "shelterReduction": 0,
+          "damage": 4,
+          "hpBefore": 30,
+          "hpAfter": 26
+        }
+      ]
+    },
+    {
+      "command": {
+        "kind": "useAbility",
+        "expectedRevision": 3,
+        "actorId": "pazuzu",
+        "abilityId": "gale",
+        "targetId": "collector"
+      },
+      "revision": 4,
+      "events": [
+        {
+          "type": "action-applied",
+          "actorId": "pazuzu",
+          "abilityId": "gale",
+          "targetId": "collector",
+          "revision": 4
+        },
+        {
+          "type": "attack-settled",
+          "eventId": "ability:[3,\"pazuzu\",\"gale\"]",
+          "sourceId": "pazuzu",
+          "revision": 4
+        },
+        {
+          "type": "damage-applied",
+          "eventId": "ability:[3,\"pazuzu\",\"gale\"]",
+          "targetId": "collector",
+          "rawDamage": 3,
+          "directionalReduction": 0,
+          "shelterReduction": 0,
+          "damage": 3,
+          "hpBefore": 26,
+          "hpAfter": 23
+        }
+      ]
+    },
+    {
+      "command": {
+        "kind": "endPhase",
+        "expectedRevision": 4
+      },
+      "revision": 5,
+      "events": [
+        {
+          "type": "enemy-phase-started",
+          "round": 1
+        },
+        {
+          "type": "attack-settled",
+          "eventId": "collector:1:warder",
+          "sourceId": "warder",
+          "revision": 5
+        },
+        {
+          "type": "damage-applied",
+          "eventId": "collector:1:warder",
+          "targetId": "ugallu",
+          "rawDamage": 2,
+          "directionalReduction": 0,
+          "shelterReduction": 0,
+          "damage": 2,
+          "hpBefore": 18,
+          "hpAfter": 16
+        },
+        {
+          "type": "attack-settled",
+          "eventId": "collector:1:censer",
+          "sourceId": "censer",
+          "revision": 5
+        },
+        {
+          "type": "damage-applied",
+          "eventId": "collector:1:censer",
+          "targetId": "girtablilu",
+          "rawDamage": 3,
+          "directionalReduction": 0,
+          "shelterReduction": 0,
+          "damage": 3,
+          "hpBefore": 14,
+          "hpAfter": 11
+        },
+        {
+          "type": "attack-settled",
+          "eventId": "collector:1:collector",
+          "sourceId": "collector",
+          "revision": 5
+        },
+        {
+          "type": "enemy-phase-ended",
+          "round": 1
+        },
+        {
+          "type": "enemy-moved",
+          "sourceId": "collector",
+          "round": 1,
+          "from": {
+            "q": 1,
+            "r": 1
+          },
+          "to": {
+            "q": -1,
+            "r": 2
+          }
+        },
+        {
+          "type": "round-started",
+          "round": 2
+        },
+        {
+          "type": "intentions-announced",
+          "round": 2,
+          "intentions": [
+            {
+              "id": "collector:2:warder",
+              "sourceId": "warder",
+              "kind": "marked-hit",
+              "targetId": "ugallu"
+            },
+            {
+              "id": "collector:2:censer",
+              "sourceId": "censer",
+              "kind": "marked-splash",
+              "targetId": "pazuzu"
+            },
+            {
+              "id": "collector:2:collector",
+              "sourceId": "collector",
+              "kind": "fixed-area",
+              "cells": [
+                {
+                  "q": -2,
+                  "r": 1
+                },
+                {
+                  "q": -2,
+                  "r": 2
+                },
+                {
+                  "q": -1,
+                  "r": 0
+                },
+                {
+                  "q": 0,
+                  "r": 0
+                },
+                {
+                  "q": -1,
+                  "r": 1
+                }
+              ],
+              "turnable": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "command": {
+        "kind": "maneuver",
+        "expectedRevision": 5,
+        "maneuver": "clockwise"
+      },
+      "revision": 6,
+      "events": [
+        {
+          "type": "maneuver-applied",
+          "maneuver": "clockwise",
+          "formation": {
+            "shape": "spread",
+            "orientation": 1
+          },
+          "revision": 6
+        }
+      ]
+    },
+    {
+      "command": {
+        "kind": "useAbility",
+        "expectedRevision": 6,
+        "actorId": "girtablilu",
+        "abilityId": "impale",
+        "targetId": "collector"
+      },
+      "revision": 7,
+      "events": [
+        {
+          "type": "action-applied",
+          "actorId": "girtablilu",
+          "abilityId": "impale",
+          "targetId": "collector",
+          "revision": 7
+        },
+        {
+          "type": "attack-settled",
+          "eventId": "ability:[6,\"girtablilu\",\"impale\"]",
+          "sourceId": "girtablilu",
+          "revision": 7
+        },
+        {
+          "type": "damage-applied",
+          "eventId": "ability:[6,\"girtablilu\",\"impale\"]",
+          "targetId": "collector",
+          "rawDamage": 6,
+          "directionalReduction": 2,
+          "shelterReduction": 0,
+          "damage": 4,
+          "hpBefore": 23,
+          "hpAfter": 19
+        }
+      ]
+    },
+    {
+      "command": {
+        "kind": "useAbility",
+        "expectedRevision": 7,
+        "actorId": "ugallu",
+        "abilityId": "claw",
+        "targetId": "collector"
+      },
+      "revision": 8,
+      "events": [
+        {
+          "type": "action-applied",
+          "actorId": "ugallu",
+          "abilityId": "claw",
+          "targetId": "collector",
+          "revision": 8
+        },
+        {
+          "type": "attack-settled",
+          "eventId": "ability:[7,\"ugallu\",\"claw\"]",
+          "sourceId": "ugallu",
+          "revision": 8
+        },
+        {
+          "type": "damage-applied",
+          "eventId": "ability:[7,\"ugallu\",\"claw\"]",
+          "targetId": "collector",
+          "rawDamage": 4,
+          "directionalReduction": 0,
+          "shelterReduction": 0,
+          "damage": 4,
+          "hpBefore": 19,
+          "hpAfter": 15
+        }
+      ]
+    },
+    {
+      "command": {
+        "kind": "useAbility",
+        "expectedRevision": 8,
+        "actorId": "pazuzu",
+        "abilityId": "gale",
+        "targetId": "collector"
+      },
+      "revision": 9,
+      "events": [
+        {
+          "type": "action-applied",
+          "actorId": "pazuzu",
+          "abilityId": "gale",
+          "targetId": "collector",
+          "revision": 9
+        },
+        {
+          "type": "attack-settled",
+          "eventId": "ability:[8,\"pazuzu\",\"gale\"]",
+          "sourceId": "pazuzu",
+          "revision": 9
+        },
+        {
+          "type": "damage-applied",
+          "eventId": "ability:[8,\"pazuzu\",\"gale\"]",
+          "targetId": "collector",
+          "rawDamage": 3,
+          "directionalReduction": 0,
+          "shelterReduction": 0,
+          "damage": 3,
+          "hpBefore": 15,
+          "hpAfter": 12
+        }
+      ]
+    },
+    {
+      "command": {
+        "kind": "endPhase",
+        "expectedRevision": 9
+      },
+      "revision": 10,
+      "events": [
+        {
+          "type": "enemy-phase-started",
+          "round": 2
+        },
+        {
+          "type": "attack-settled",
+          "eventId": "collector:2:warder",
+          "sourceId": "warder",
+          "revision": 10
+        },
+        {
+          "type": "damage-applied",
+          "eventId": "collector:2:warder",
+          "targetId": "ugallu",
+          "rawDamage": 2,
+          "directionalReduction": 0,
+          "shelterReduction": 0,
+          "damage": 2,
+          "hpBefore": 16,
+          "hpAfter": 14
+        },
+        {
+          "type": "attack-settled",
+          "eventId": "collector:2:censer",
+          "sourceId": "censer",
+          "revision": 10
+        },
+        {
+          "type": "damage-applied",
+          "eventId": "collector:2:censer",
+          "targetId": "pazuzu",
+          "rawDamage": 3,
+          "directionalReduction": 0,
+          "shelterReduction": 0,
+          "damage": 3,
+          "hpBefore": 14,
+          "hpAfter": 11
+        },
+        {
+          "type": "attack-settled",
+          "eventId": "collector:2:collector",
+          "sourceId": "collector",
+          "revision": 10
+        },
+        {
+          "type": "enemy-phase-ended",
+          "round": 2
+        },
+        {
+          "type": "enemy-moved",
+          "sourceId": "collector",
+          "round": 2,
+          "from": {
+            "q": -1,
+            "r": 2
+          },
+          "to": {
+            "q": 1,
+            "r": 1
+          }
+        },
+        {
+          "type": "round-started",
+          "round": 3
+        },
+        {
+          "type": "intentions-announced",
+          "round": 3,
+          "intentions": [
+            {
+              "id": "collector:3:warder",
+              "sourceId": "warder",
+              "kind": "marked-hit",
+              "targetId": "ugallu"
+            },
+            {
+              "id": "collector:3:censer",
+              "sourceId": "censer",
+              "kind": "marked-splash",
+              "targetId": "ugallu"
+            },
+            {
+              "id": "collector:3:collector",
+              "sourceId": "collector",
+              "kind": "fixed-area",
+              "cells": [
+                {
+                  "q": -1,
+                  "r": 2
+                },
+                {
+                  "q": 0,
+                  "r": 2
+                }
+              ],
+              "turnable": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "command": {
+        "kind": "useAbility",
+        "expectedRevision": 10,
+        "actorId": "girtablilu",
+        "abilityId": "impale",
+        "targetId": "collector"
+      },
+      "revision": 11,
+      "events": [
+        {
+          "type": "action-applied",
+          "actorId": "girtablilu",
+          "abilityId": "impale",
+          "targetId": "collector",
+          "revision": 11
+        },
+        {
+          "type": "attack-settled",
+          "eventId": "ability:[10,\"girtablilu\",\"impale\"]",
+          "sourceId": "girtablilu",
+          "revision": 11
+        },
+        {
+          "type": "damage-applied",
+          "eventId": "ability:[10,\"girtablilu\",\"impale\"]",
+          "targetId": "collector",
+          "rawDamage": 6,
+          "directionalReduction": 0,
+          "shelterReduction": 0,
+          "damage": 6,
+          "hpBefore": 12,
+          "hpAfter": 6
+        }
+      ]
+    },
+    {
+      "command": {
+        "kind": "useAbility",
+        "expectedRevision": 11,
+        "actorId": "ugallu",
+        "abilityId": "claw",
+        "targetId": "collector"
+      },
+      "revision": 12,
+      "events": [
+        {
+          "type": "action-applied",
+          "actorId": "ugallu",
+          "abilityId": "claw",
+          "targetId": "collector",
+          "revision": 12
+        },
+        {
+          "type": "attack-settled",
+          "eventId": "ability:[11,\"ugallu\",\"claw\"]",
+          "sourceId": "ugallu",
+          "revision": 12
+        },
+        {
+          "type": "damage-applied",
+          "eventId": "ability:[11,\"ugallu\",\"claw\"]",
+          "targetId": "collector",
+          "rawDamage": 4,
+          "directionalReduction": 0,
+          "shelterReduction": 0,
+          "damage": 4,
+          "hpBefore": 6,
+          "hpAfter": 2
+        }
+      ]
+    },
+    {
+      "command": {
+        "kind": "useAbility",
+        "expectedRevision": 12,
+        "actorId": "pazuzu",
+        "abilityId": "gale",
+        "targetId": "collector"
+      },
+      "revision": 13,
+      "events": [
+        {
+          "type": "action-applied",
+          "actorId": "pazuzu",
+          "abilityId": "gale",
+          "targetId": "collector",
+          "revision": 13
+        },
+        {
+          "type": "attack-settled",
+          "eventId": "ability:[12,\"pazuzu\",\"gale\"]",
+          "sourceId": "pazuzu",
+          "revision": 13
+        },
+        {
+          "type": "damage-applied",
+          "eventId": "ability:[12,\"pazuzu\",\"gale\"]",
+          "targetId": "collector",
+          "rawDamage": 3,
+          "directionalReduction": 0,
+          "shelterReduction": 0,
+          "damage": 3,
+          "hpBefore": 2,
+          "hpAfter": 0
+        },
+        {
+          "type": "fallen",
+          "entityId": "collector",
+          "owner": "enemy"
+        },
+        {
+          "type": "protection-removed",
+          "sourceId": "warder",
+          "targetId": "collector",
+          "range": 2
+        },
+        {
+          "type": "intention-cancelled",
+          "intentionId": "collector:3:collector",
+          "reason": "source-fallen"
+        },
+        {
+          "type": "combat-ended",
+          "outcome": "victory"
+        }
+      ]
+    }
+  ],
+  "finalState": {
+    "revision": 13,
+    "round": 3,
+    "phase": "victory",
+    "formation": {
+      "shape": "spread",
+      "orientation": 1
+    },
+    "brood": [
+      {
+        "id": "ugallu",
+        "brood": "ugallu",
+        "owner": "player",
+        "hp": 14,
+        "maxHp": 18,
+        "statuses": []
+      },
+      {
+        "id": "girtablilu",
+        "brood": "girtablilu",
+        "owner": "player",
+        "hp": 11,
+        "maxHp": 14,
+        "statuses": []
+      },
+      {
+        "id": "pazuzu",
+        "brood": "pazuzu",
+        "owner": "player",
+        "hp": 11,
+        "maxHp": 14,
+        "statuses": []
+      }
+    ],
+    "actedIds": [
+      "girtablilu",
+      "ugallu",
+      "pazuzu"
+    ],
+    "rotationUsed": false,
+    "shapeChangeUsed": false,
+    "intentions": [
+      "collector:3:warder",
+      "collector:3:censer",
+      "collector:3:collector"
+    ],
+    "collectorVersion": "collector-v1",
+    "collectorRules": {
+      "bossHp": 36,
+      "warderHp": 10,
+      "censerHp": 10,
+      "wardRange": 2,
+      "warderDamage": 2,
+      "censerDamage": 3,
+      "sweepDamage": 5,
+      "splashRadius": 2,
+      "closeThreshold": 2,
+      "damageRules": {
+        "directionalReduction": 2,
+        "shelterReduction": 4,
+        "closeThreshold": 2
+      }
+    },
+    "enemies": [
+      {
+        "id": "warder",
+        "cell": {
+          "q": -2,
+          "r": 1
+        },
+        "facing": 4,
+        "hp": 10,
+        "maxHp": 10,
+        "mobile": false,
+        "rotatable": true,
+        "objective": false
+      },
+      {
+        "id": "censer",
+        "cell": {
+          "q": 1,
+          "r": -2
+        },
+        "facing": 0,
+        "hp": 10,
+        "maxHp": 10,
+        "mobile": false,
+        "rotatable": false,
+        "objective": false
+      },
+      {
+        "id": "collector",
+        "cell": {
+          "q": 1,
+          "r": 1
+        },
+        "facing": 1,
+        "hp": 0,
+        "maxHp": 36,
+        "mobile": true,
+        "rotatable": true,
+        "objective": true
+      }
+    ],
+    "protections": [],
+    "shelters": [],
+    "resolvedAttackIds": [
+      "ability:[1,\"girtablilu\",\"impale\"]",
+      "ability:[2,\"ugallu\",\"claw\"]",
+      "ability:[3,\"pazuzu\",\"gale\"]",
+      "collector:1:warder",
+      "collector:1:censer",
+      "collector:1:collector",
+      "ability:[6,\"girtablilu\",\"impale\"]",
+      "ability:[7,\"ugallu\",\"claw\"]",
+      "ability:[8,\"pazuzu\",\"gale\"]",
+      "collector:2:warder",
+      "collector:2:censer",
+      "collector:2:collector",
+      "ability:[10,\"girtablilu\",\"impale\"]",
+      "ability:[11,\"ugallu\",\"claw\"]",
+      "ability:[12,\"pazuzu\",\"gale\"]"
+    ],
+    "declaredIntentions": [
+      {
+        "id": "collector:3:warder",
+        "sourceId": "warder",
+        "kind": "marked-hit",
+        "targetId": "ugallu"
+      },
+      {
+        "id": "collector:3:censer",
+        "sourceId": "censer",
+        "kind": "marked-splash",
+        "targetId": "ugallu"
+      }
+    ]
+  },
+  "events": [
+    {
+      "type": "maneuver-applied",
+      "maneuver": "expand",
+      "formation": {
+        "shape": "spread",
+        "orientation": 0
+      },
+      "revision": 1
+    },
+    {
+      "type": "action-applied",
+      "actorId": "girtablilu",
+      "abilityId": "impale",
+      "targetId": "collector",
+      "revision": 2
+    },
+    {
+      "type": "attack-settled",
+      "eventId": "ability:[1,\"girtablilu\",\"impale\"]",
+      "sourceId": "girtablilu",
+      "revision": 2
+    },
+    {
+      "type": "damage-applied",
+      "eventId": "ability:[1,\"girtablilu\",\"impale\"]",
+      "targetId": "collector",
+      "rawDamage": 6,
+      "directionalReduction": 0,
+      "shelterReduction": 0,
+      "damage": 6,
+      "hpBefore": 36,
+      "hpAfter": 30
+    },
+    {
+      "type": "action-applied",
+      "actorId": "ugallu",
+      "abilityId": "claw",
+      "targetId": "collector",
+      "revision": 3
+    },
+    {
+      "type": "attack-settled",
+      "eventId": "ability:[2,\"ugallu\",\"claw\"]",
+      "sourceId": "ugallu",
+      "revision": 3
+    },
+    {
+      "type": "damage-applied",
+      "eventId": "ability:[2,\"ugallu\",\"claw\"]",
+      "targetId": "collector",
+      "rawDamage": 4,
+      "directionalReduction": 0,
+      "shelterReduction": 0,
+      "damage": 4,
+      "hpBefore": 30,
+      "hpAfter": 26
+    },
+    {
+      "type": "action-applied",
+      "actorId": "pazuzu",
+      "abilityId": "gale",
+      "targetId": "collector",
+      "revision": 4
+    },
+    {
+      "type": "attack-settled",
+      "eventId": "ability:[3,\"pazuzu\",\"gale\"]",
+      "sourceId": "pazuzu",
+      "revision": 4
+    },
+    {
+      "type": "damage-applied",
+      "eventId": "ability:[3,\"pazuzu\",\"gale\"]",
+      "targetId": "collector",
+      "rawDamage": 3,
+      "directionalReduction": 0,
+      "shelterReduction": 0,
+      "damage": 3,
+      "hpBefore": 26,
+      "hpAfter": 23
+    },
+    {
+      "type": "enemy-phase-started",
+      "round": 1
+    },
+    {
+      "type": "attack-settled",
+      "eventId": "collector:1:warder",
+      "sourceId": "warder",
+      "revision": 5
+    },
+    {
+      "type": "damage-applied",
+      "eventId": "collector:1:warder",
+      "targetId": "ugallu",
+      "rawDamage": 2,
+      "directionalReduction": 0,
+      "shelterReduction": 0,
+      "damage": 2,
+      "hpBefore": 18,
+      "hpAfter": 16
+    },
+    {
+      "type": "attack-settled",
+      "eventId": "collector:1:censer",
+      "sourceId": "censer",
+      "revision": 5
+    },
+    {
+      "type": "damage-applied",
+      "eventId": "collector:1:censer",
+      "targetId": "girtablilu",
+      "rawDamage": 3,
+      "directionalReduction": 0,
+      "shelterReduction": 0,
+      "damage": 3,
+      "hpBefore": 14,
+      "hpAfter": 11
+    },
+    {
+      "type": "attack-settled",
+      "eventId": "collector:1:collector",
+      "sourceId": "collector",
+      "revision": 5
+    },
+    {
+      "type": "enemy-phase-ended",
+      "round": 1
+    },
+    {
+      "type": "enemy-moved",
+      "sourceId": "collector",
+      "round": 1,
+      "from": {
+        "q": 1,
+        "r": 1
+      },
+      "to": {
+        "q": -1,
+        "r": 2
+      }
+    },
+    {
+      "type": "round-started",
+      "round": 2
+    },
+    {
+      "type": "intentions-announced",
+      "round": 2,
+      "intentions": [
+        {
+          "id": "collector:2:warder",
+          "sourceId": "warder",
+          "kind": "marked-hit",
+          "targetId": "ugallu"
+        },
+        {
+          "id": "collector:2:censer",
+          "sourceId": "censer",
+          "kind": "marked-splash",
+          "targetId": "pazuzu"
+        },
+        {
+          "id": "collector:2:collector",
+          "sourceId": "collector",
+          "kind": "fixed-area",
+          "cells": [
+            {
+              "q": -2,
+              "r": 1
+            },
+            {
+              "q": -2,
+              "r": 2
+            },
+            {
+              "q": -1,
+              "r": 0
+            },
+            {
+              "q": 0,
+              "r": 0
+            },
+            {
+              "q": -1,
+              "r": 1
+            }
+          ],
+          "turnable": true
+        }
+      ]
+    },
+    {
+      "type": "maneuver-applied",
+      "maneuver": "clockwise",
+      "formation": {
+        "shape": "spread",
+        "orientation": 1
+      },
+      "revision": 6
+    },
+    {
+      "type": "action-applied",
+      "actorId": "girtablilu",
+      "abilityId": "impale",
+      "targetId": "collector",
+      "revision": 7
+    },
+    {
+      "type": "attack-settled",
+      "eventId": "ability:[6,\"girtablilu\",\"impale\"]",
+      "sourceId": "girtablilu",
+      "revision": 7
+    },
+    {
+      "type": "damage-applied",
+      "eventId": "ability:[6,\"girtablilu\",\"impale\"]",
+      "targetId": "collector",
+      "rawDamage": 6,
+      "directionalReduction": 2,
+      "shelterReduction": 0,
+      "damage": 4,
+      "hpBefore": 23,
+      "hpAfter": 19
+    },
+    {
+      "type": "action-applied",
+      "actorId": "ugallu",
+      "abilityId": "claw",
+      "targetId": "collector",
+      "revision": 8
+    },
+    {
+      "type": "attack-settled",
+      "eventId": "ability:[7,\"ugallu\",\"claw\"]",
+      "sourceId": "ugallu",
+      "revision": 8
+    },
+    {
+      "type": "damage-applied",
+      "eventId": "ability:[7,\"ugallu\",\"claw\"]",
+      "targetId": "collector",
+      "rawDamage": 4,
+      "directionalReduction": 0,
+      "shelterReduction": 0,
+      "damage": 4,
+      "hpBefore": 19,
+      "hpAfter": 15
+    },
+    {
+      "type": "action-applied",
+      "actorId": "pazuzu",
+      "abilityId": "gale",
+      "targetId": "collector",
+      "revision": 9
+    },
+    {
+      "type": "attack-settled",
+      "eventId": "ability:[8,\"pazuzu\",\"gale\"]",
+      "sourceId": "pazuzu",
+      "revision": 9
+    },
+    {
+      "type": "damage-applied",
+      "eventId": "ability:[8,\"pazuzu\",\"gale\"]",
+      "targetId": "collector",
+      "rawDamage": 3,
+      "directionalReduction": 0,
+      "shelterReduction": 0,
+      "damage": 3,
+      "hpBefore": 15,
+      "hpAfter": 12
+    },
+    {
+      "type": "enemy-phase-started",
+      "round": 2
+    },
+    {
+      "type": "attack-settled",
+      "eventId": "collector:2:warder",
+      "sourceId": "warder",
+      "revision": 10
+    },
+    {
+      "type": "damage-applied",
+      "eventId": "collector:2:warder",
+      "targetId": "ugallu",
+      "rawDamage": 2,
+      "directionalReduction": 0,
+      "shelterReduction": 0,
+      "damage": 2,
+      "hpBefore": 16,
+      "hpAfter": 14
+    },
+    {
+      "type": "attack-settled",
+      "eventId": "collector:2:censer",
+      "sourceId": "censer",
+      "revision": 10
+    },
+    {
+      "type": "damage-applied",
+      "eventId": "collector:2:censer",
+      "targetId": "pazuzu",
+      "rawDamage": 3,
+      "directionalReduction": 0,
+      "shelterReduction": 0,
+      "damage": 3,
+      "hpBefore": 14,
+      "hpAfter": 11
+    },
+    {
+      "type": "attack-settled",
+      "eventId": "collector:2:collector",
+      "sourceId": "collector",
+      "revision": 10
+    },
+    {
+      "type": "enemy-phase-ended",
+      "round": 2
+    },
+    {
+      "type": "enemy-moved",
+      "sourceId": "collector",
+      "round": 2,
+      "from": {
+        "q": -1,
+        "r": 2
+      },
+      "to": {
+        "q": 1,
+        "r": 1
+      }
+    },
+    {
+      "type": "round-started",
+      "round": 3
+    },
+    {
+      "type": "intentions-announced",
+      "round": 3,
+      "intentions": [
+        {
+          "id": "collector:3:warder",
+          "sourceId": "warder",
+          "kind": "marked-hit",
+          "targetId": "ugallu"
+        },
+        {
+          "id": "collector:3:censer",
+          "sourceId": "censer",
+          "kind": "marked-splash",
+          "targetId": "ugallu"
+        },
+        {
+          "id": "collector:3:collector",
+          "sourceId": "collector",
+          "kind": "fixed-area",
+          "cells": [
+            {
+              "q": -1,
+              "r": 2
+            },
+            {
+              "q": 0,
+              "r": 2
+            }
+          ],
+          "turnable": true
+        }
+      ]
+    },
+    {
+      "type": "action-applied",
+      "actorId": "girtablilu",
+      "abilityId": "impale",
+      "targetId": "collector",
+      "revision": 11
+    },
+    {
+      "type": "attack-settled",
+      "eventId": "ability:[10,\"girtablilu\",\"impale\"]",
+      "sourceId": "girtablilu",
+      "revision": 11
+    },
+    {
+      "type": "damage-applied",
+      "eventId": "ability:[10,\"girtablilu\",\"impale\"]",
+      "targetId": "collector",
+      "rawDamage": 6,
+      "directionalReduction": 0,
+      "shelterReduction": 0,
+      "damage": 6,
+      "hpBefore": 12,
+      "hpAfter": 6
+    },
+    {
+      "type": "action-applied",
+      "actorId": "ugallu",
+      "abilityId": "claw",
+      "targetId": "collector",
+      "revision": 12
+    },
+    {
+      "type": "attack-settled",
+      "eventId": "ability:[11,\"ugallu\",\"claw\"]",
+      "sourceId": "ugallu",
+      "revision": 12
+    },
+    {
+      "type": "damage-applied",
+      "eventId": "ability:[11,\"ugallu\",\"claw\"]",
+      "targetId": "collector",
+      "rawDamage": 4,
+      "directionalReduction": 0,
+      "shelterReduction": 0,
+      "damage": 4,
+      "hpBefore": 6,
+      "hpAfter": 2
+    },
+    {
+      "type": "action-applied",
+      "actorId": "pazuzu",
+      "abilityId": "gale",
+      "targetId": "collector",
+      "revision": 13
+    },
+    {
+      "type": "attack-settled",
+      "eventId": "ability:[12,\"pazuzu\",\"gale\"]",
+      "sourceId": "pazuzu",
+      "revision": 13
+    },
+    {
+      "type": "damage-applied",
+      "eventId": "ability:[12,\"pazuzu\",\"gale\"]",
+      "targetId": "collector",
+      "rawDamage": 3,
+      "directionalReduction": 0,
+      "shelterReduction": 0,
+      "damage": 3,
+      "hpBefore": 2,
+      "hpAfter": 0
+    },
+    {
+      "type": "fallen",
+      "entityId": "collector",
+      "owner": "enemy"
+    },
+    {
+      "type": "protection-removed",
+      "sourceId": "warder",
+      "targetId": "collector",
+      "range": 2
+    },
+    {
+      "type": "intention-cancelled",
+      "intentionId": "collector:3:collector",
+      "reason": "source-fallen"
+    },
+    {
+      "type": "combat-ended",
+      "outcome": "victory"
+    }
+  ]
+}
