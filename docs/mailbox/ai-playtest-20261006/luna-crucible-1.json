@@ -1,0 +1,2525 @@
+{
+  "recordVersion": 1,
+  "prototypeId": "poc-001-linked-formation",
+  "buildRevision": "c82ec3c71a499760fc2bf7c40c9b162a6856d03b",
+  "rulesVersion": "poc-001-rules-v3/crucible-v1/p14-v1",
+  "fixtureId": "phase-one",
+  "configuration": {
+    "crucibleRules": {
+      "bossHp": 60,
+      "phaseTwoAt": 30,
+      "splashRadius": 2,
+      "closeThreshold": 2,
+      "damageRules": {
+        "directionalReduction": 2,
+        "shelterReduction": 4,
+        "closeThreshold": 2
+      },
+      "patterns": {
+        "1": {
+          "A": {
+            "area": "inner",
+            "primaryDamage": 5,
+            "secondaryKind": "marked-hit",
+            "secondaryDamage": 3
+          },
+          "B": {
+            "area": "sector",
+            "primaryDamage": 5,
+            "secondaryKind": "marked-hit",
+            "secondaryDamage": 3
+          }
+        },
+        "2": {
+          "A": {
+            "area": "outer",
+            "primaryDamage": 5,
+            "secondaryKind": "marked-splash",
+            "secondaryDamage": 2
+          },
+          "B": {
+            "area": "fork",
+            "primaryDamage": 4,
+            "secondaryKind": "marked-hit",
+            "secondaryDamage": 3
+          }
+        }
+      }
+    },
+    "abilityRules": {
+      "clawDamage": 4,
+      "stingDamage": 4,
+      "impaleDamage": 6,
+      "galeDamage": 3,
+      "damageRules": {
+        "directionalReduction": 2,
+        "shelterReduction": 4,
+        "closeThreshold": 2
+      }
+    }
+  },
+  "initialState": {
+    "revision": 0,
+    "round": 1,
+    "phase": "player",
+    "formation": {
+      "shape": "compact",
+      "orientation": 0
+    },
+    "brood": [
+      {
+        "id": "ugallu",
+        "brood": "ugallu",
+        "owner": "player",
+        "hp": 18,
+        "maxHp": 18,
+        "statuses": []
+      },
+      {
+        "id": "girtablilu",
+        "brood": "girtablilu",
+        "owner": "player",
+        "hp": 14,
+        "maxHp": 14,
+        "statuses": []
+      },
+      {
+        "id": "pazuzu",
+        "brood": "pazuzu",
+        "owner": "player",
+        "hp": 14,
+        "maxHp": 14,
+        "statuses": []
+      }
+    ],
+    "actedIds": [],
+    "rotationUsed": false,
+    "shapeChangeUsed": false,
+    "intentions": [
+      "crucible:1:primary",
+      "crucible:1:secondary"
+    ],
+    "crucibleVersion": "crucible-v1",
+    "crucibleRules": {
+      "bossHp": 60,
+      "phaseTwoAt": 30,
+      "splashRadius": 2,
+      "closeThreshold": 2,
+      "damageRules": {
+        "directionalReduction": 2,
+        "shelterReduction": 4,
+        "closeThreshold": 2
+      },
+      "patterns": {
+        "1": {
+          "A": {
+            "area": "inner",
+            "primaryDamage": 5,
+            "secondaryKind": "marked-hit",
+            "secondaryDamage": 3
+          },
+          "B": {
+            "area": "sector",
+            "primaryDamage": 5,
+            "secondaryKind": "marked-hit",
+            "secondaryDamage": 3
+          }
+        },
+        "2": {
+          "A": {
+            "area": "outer",
+            "primaryDamage": 5,
+            "secondaryKind": "marked-splash",
+            "secondaryDamage": 2
+          },
+          "B": {
+            "area": "fork",
+            "primaryDamage": 4,
+            "secondaryKind": "marked-hit",
+            "secondaryDamage": 3
+          }
+        }
+      }
+    },
+    "bossPhase": 1,
+    "beat": "A",
+    "enemies": [
+      {
+        "id": "crucible",
+        "cell": {
+          "q": 0,
+          "r": 0
+        },
+        "facing": 0,
+        "rotatable": true,
+        "hp": 60,
+        "maxHp": 60
+      }
+    ],
+    "protections": [
+      {
+        "sourceId": "crucible",
+        "targetId": "crucible"
+      }
+    ],
+    "shelters": [],
+    "resolvedAttackIds": [],
+    "declaredIntentions": [
+      {
+        "id": "crucible:1:primary",
+        "sourceId": "crucible",
+        "kind": "fixed-area",
+        "cells": [
+          {
+            "q": 1,
+            "r": 0
+          },
+          {
+            "q": 0,
+            "r": 1
+          },
+          {
+            "q": -1,
+            "r": 1
+          },
+          {
+            "q": -1,
+            "r": 0
+          },
+          {
+            "q": 0,
+            "r": -1
+          },
+          {
+            "q": 1,
+            "r": -1
+          }
+        ],
+        "turnable": false
+      },
+      {
+        "id": "crucible:1:secondary",
+        "sourceId": "crucible",
+        "kind": "marked-hit",
+        "targetId": "ugallu"
+      }
+    ]
+  },
+  "acceptedCommands": [
+    {
+      "command": {
+        "kind": "maneuver",
+        "expectedRevision": 0,
+        "maneuver": "expand"
+      },
+      "revision": 1,
+      "events": [
+        {
+          "type": "maneuver-applied",
+          "maneuver": "expand",
+          "formation": {
+            "shape": "spread",
+            "orientation": 0
+          },
+          "revision": 1
+        }
+      ]
+    },
+    {
+      "command": {
+        "kind": "useAbility",
+        "expectedRevision": 1,
+        "actorId": "ugallu",
+        "abilityId": "claw",
+        "targetId": "crucible"
+      },
+      "revision": 2,
+      "events": [
+        {
+          "type": "action-applied",
+          "actorId": "ugallu",
+          "abilityId": "claw",
+          "targetId": "crucible",
+          "revision": 2
+        },
+        {
+          "type": "attack-settled",
+          "eventId": "ability:[1,\"ugallu\",\"claw\"]",
+          "sourceId": "ugallu",
+          "revision": 2
+        },
+        {
+          "type": "damage-applied",
+          "eventId": "ability:[1,\"ugallu\",\"claw\"]",
+          "targetId": "crucible",
+          "rawDamage": 4,
+          "directionalReduction": 2,
+          "shelterReduction": 0,
+          "damage": 2,
+          "hpBefore": 60,
+          "hpAfter": 58
+        }
+      ]
+    },
+    {
+      "command": {
+        "kind": "useAbility",
+        "expectedRevision": 2,
+        "actorId": "girtablilu",
+        "abilityId": "impale",
+        "targetId": "crucible"
+      },
+      "revision": 3,
+      "events": [
+        {
+          "type": "action-applied",
+          "actorId": "girtablilu",
+          "abilityId": "impale",
+          "targetId": "crucible",
+          "revision": 3
+        },
+        {
+          "type": "attack-settled",
+          "eventId": "ability:[2,\"girtablilu\",\"impale\"]",
+          "sourceId": "girtablilu",
+          "revision": 3
+        },
+        {
+          "type": "damage-applied",
+          "eventId": "ability:[2,\"girtablilu\",\"impale\"]",
+          "targetId": "crucible",
+          "rawDamage": 6,
+          "directionalReduction": 0,
+          "shelterReduction": 0,
+          "damage": 6,
+          "hpBefore": 58,
+          "hpAfter": 52
+        }
+      ]
+    },
+    {
+      "command": {
+        "kind": "useAbility",
+        "expectedRevision": 3,
+        "actorId": "pazuzu",
+        "abilityId": "gale",
+        "targetId": "crucible"
+      },
+      "revision": 4,
+      "events": [
+        {
+          "type": "action-applied",
+          "actorId": "pazuzu",
+          "abilityId": "gale",
+          "targetId": "crucible",
+          "revision": 4
+        },
+        {
+          "type": "attack-settled",
+          "eventId": "ability:[3,\"pazuzu\",\"gale\"]",
+          "sourceId": "pazuzu",
+          "revision": 4
+        },
+        {
+          "type": "damage-applied",
+          "eventId": "ability:[3,\"pazuzu\",\"gale\"]",
+          "targetId": "crucible",
+          "rawDamage": 3,
+          "directionalReduction": 0,
+          "shelterReduction": 0,
+          "damage": 3,
+          "hpBefore": 52,
+          "hpAfter": 49
+        }
+      ]
+    },
+    {
+      "command": {
+        "kind": "endPhase",
+        "expectedRevision": 4
+      },
+      "revision": 5,
+      "events": [
+        {
+          "type": "enemy-phase-started",
+          "round": 1
+        },
+        {
+          "type": "attack-settled",
+          "eventId": "crucible:1:primary",
+          "sourceId": "crucible",
+          "revision": 5
+        },
+        {
+          "type": "attack-settled",
+          "eventId": "crucible:1:secondary",
+          "sourceId": "crucible",
+          "revision": 5
+        },
+        {
+          "type": "damage-applied",
+          "eventId": "crucible:1:secondary",
+          "targetId": "ugallu",
+          "rawDamage": 3,
+          "directionalReduction": 0,
+          "shelterReduction": 0,
+          "damage": 3,
+          "hpBefore": 18,
+          "hpAfter": 15
+        },
+        {
+          "type": "enemy-phase-ended",
+          "round": 1
+        },
+        {
+          "type": "round-started",
+          "round": 2
+        },
+        {
+          "type": "intentions-announced",
+          "round": 2,
+          "intentions": [
+            {
+              "id": "crucible:2:primary",
+              "sourceId": "crucible",
+              "kind": "fixed-area",
+              "cells": [
+                {
+                  "q": 0,
+                  "r": 2
+                },
+                {
+                  "q": -1,
+                  "r": 2
+                },
+                {
+                  "q": 0,
+                  "r": 1
+                }
+              ],
+              "turnable": true
+            },
+            {
+              "id": "crucible:2:secondary",
+              "sourceId": "crucible",
+              "kind": "marked-hit",
+              "targetId": "ugallu"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "command": {
+        "kind": "useAbility",
+        "expectedRevision": 5,
+        "actorId": "ugallu",
+        "abilityId": "claw",
+        "targetId": "crucible"
+      },
+      "revision": 6,
+      "events": [
+        {
+          "type": "action-applied",
+          "actorId": "ugallu",
+          "abilityId": "claw",
+          "targetId": "crucible",
+          "revision": 6
+        },
+        {
+          "type": "attack-settled",
+          "eventId": "ability:[5,\"ugallu\",\"claw\"]",
+          "sourceId": "ugallu",
+          "revision": 6
+        },
+        {
+          "type": "damage-applied",
+          "eventId": "ability:[5,\"ugallu\",\"claw\"]",
+          "targetId": "crucible",
+          "rawDamage": 4,
+          "directionalReduction": 0,
+          "shelterReduction": 0,
+          "damage": 4,
+          "hpBefore": 49,
+          "hpAfter": 45
+        }
+      ]
+    },
+    {
+      "command": {
+        "kind": "useAbility",
+        "expectedRevision": 6,
+        "actorId": "girtablilu",
+        "abilityId": "impale",
+        "targetId": "crucible"
+      },
+      "revision": 7,
+      "events": [
+        {
+          "type": "action-applied",
+          "actorId": "girtablilu",
+          "abilityId": "impale",
+          "targetId": "crucible",
+          "revision": 7
+        },
+        {
+          "type": "attack-settled",
+          "eventId": "ability:[6,\"girtablilu\",\"impale\"]",
+          "sourceId": "girtablilu",
+          "revision": 7
+        },
+        {
+          "type": "damage-applied",
+          "eventId": "ability:[6,\"girtablilu\",\"impale\"]",
+          "targetId": "crucible",
+          "rawDamage": 6,
+          "directionalReduction": 2,
+          "shelterReduction": 0,
+          "damage": 4,
+          "hpBefore": 45,
+          "hpAfter": 41
+        }
+      ]
+    },
+    {
+      "command": {
+        "kind": "useAbility",
+        "expectedRevision": 7,
+        "actorId": "pazuzu",
+        "abilityId": "gale",
+        "targetId": "crucible"
+      },
+      "revision": 8,
+      "events": [
+        {
+          "type": "action-applied",
+          "actorId": "pazuzu",
+          "abilityId": "gale",
+          "targetId": "crucible",
+          "revision": 8
+        },
+        {
+          "type": "attack-settled",
+          "eventId": "ability:[7,\"pazuzu\",\"gale\"]",
+          "sourceId": "pazuzu",
+          "revision": 8
+        },
+        {
+          "type": "damage-applied",
+          "eventId": "ability:[7,\"pazuzu\",\"gale\"]",
+          "targetId": "crucible",
+          "rawDamage": 3,
+          "directionalReduction": 0,
+          "shelterReduction": 0,
+          "damage": 3,
+          "hpBefore": 41,
+          "hpAfter": 38
+        }
+      ]
+    },
+    {
+      "command": {
+        "kind": "endPhase",
+        "expectedRevision": 8
+      },
+      "revision": 9,
+      "events": [
+        {
+          "type": "enemy-phase-started",
+          "round": 2
+        },
+        {
+          "type": "attack-settled",
+          "eventId": "crucible:2:primary",
+          "sourceId": "crucible",
+          "revision": 9
+        },
+        {
+          "type": "attack-settled",
+          "eventId": "crucible:2:secondary",
+          "sourceId": "crucible",
+          "revision": 9
+        },
+        {
+          "type": "damage-applied",
+          "eventId": "crucible:2:secondary",
+          "targetId": "ugallu",
+          "rawDamage": 3,
+          "directionalReduction": 0,
+          "shelterReduction": 0,
+          "damage": 3,
+          "hpBefore": 15,
+          "hpAfter": 12
+        },
+        {
+          "type": "enemy-phase-ended",
+          "round": 2
+        },
+        {
+          "type": "round-started",
+          "round": 3
+        },
+        {
+          "type": "intentions-announced",
+          "round": 3,
+          "intentions": [
+            {
+              "id": "crucible:3:primary",
+              "sourceId": "crucible",
+              "kind": "fixed-area",
+              "cells": [
+                {
+                  "q": 1,
+                  "r": 0
+                },
+                {
+                  "q": 0,
+                  "r": 1
+                },
+                {
+                  "q": -1,
+                  "r": 1
+                },
+                {
+                  "q": -1,
+                  "r": 0
+                },
+                {
+                  "q": 0,
+                  "r": -1
+                },
+                {
+                  "q": 1,
+                  "r": -1
+                }
+              ],
+              "turnable": false
+            },
+            {
+              "id": "crucible:3:secondary",
+              "sourceId": "crucible",
+              "kind": "marked-hit",
+              "targetId": "ugallu"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "command": {
+        "kind": "useAbility",
+        "expectedRevision": 9,
+        "actorId": "ugallu",
+        "abilityId": "claw",
+        "targetId": "crucible"
+      },
+      "revision": 10,
+      "events": [
+        {
+          "type": "action-applied",
+          "actorId": "ugallu",
+          "abilityId": "claw",
+          "targetId": "crucible",
+          "revision": 10
+        },
+        {
+          "type": "attack-settled",
+          "eventId": "ability:[9,\"ugallu\",\"claw\"]",
+          "sourceId": "ugallu",
+          "revision": 10
+        },
+        {
+          "type": "damage-applied",
+          "eventId": "ability:[9,\"ugallu\",\"claw\"]",
+          "targetId": "crucible",
+          "rawDamage": 4,
+          "directionalReduction": 0,
+          "shelterReduction": 0,
+          "damage": 4,
+          "hpBefore": 38,
+          "hpAfter": 34
+        }
+      ]
+    },
+    {
+      "command": {
+        "kind": "useAbility",
+        "expectedRevision": 10,
+        "actorId": "girtablilu",
+        "abilityId": "impale",
+        "targetId": "crucible"
+      },
+      "revision": 11,
+      "events": [
+        {
+          "type": "action-applied",
+          "actorId": "girtablilu",
+          "abilityId": "impale",
+          "targetId": "crucible",
+          "revision": 11
+        },
+        {
+          "type": "attack-settled",
+          "eventId": "ability:[10,\"girtablilu\",\"impale\"]",
+          "sourceId": "girtablilu",
+          "revision": 11
+        },
+        {
+          "type": "damage-applied",
+          "eventId": "ability:[10,\"girtablilu\",\"impale\"]",
+          "targetId": "crucible",
+          "rawDamage": 6,
+          "directionalReduction": 2,
+          "shelterReduction": 0,
+          "damage": 4,
+          "hpBefore": 34,
+          "hpAfter": 30
+        }
+      ]
+    },
+    {
+      "command": {
+        "kind": "useAbility",
+        "expectedRevision": 11,
+        "actorId": "pazuzu",
+        "abilityId": "gale",
+        "targetId": "crucible"
+      },
+      "revision": 12,
+      "events": [
+        {
+          "type": "action-applied",
+          "actorId": "pazuzu",
+          "abilityId": "gale",
+          "targetId": "crucible",
+          "revision": 12
+        },
+        {
+          "type": "attack-settled",
+          "eventId": "ability:[11,\"pazuzu\",\"gale\"]",
+          "sourceId": "pazuzu",
+          "revision": 12
+        },
+        {
+          "type": "damage-applied",
+          "eventId": "ability:[11,\"pazuzu\",\"gale\"]",
+          "targetId": "crucible",
+          "rawDamage": 3,
+          "directionalReduction": 0,
+          "shelterReduction": 0,
+          "damage": 3,
+          "hpBefore": 30,
+          "hpAfter": 27
+        }
+      ]
+    },
+    {
+      "command": {
+        "kind": "endPhase",
+        "expectedRevision": 12
+      },
+      "revision": 13,
+      "events": [
+        {
+          "type": "enemy-phase-started",
+          "round": 3
+        },
+        {
+          "type": "attack-settled",
+          "eventId": "crucible:3:primary",
+          "sourceId": "crucible",
+          "revision": 13
+        },
+        {
+          "type": "attack-settled",
+          "eventId": "crucible:3:secondary",
+          "sourceId": "crucible",
+          "revision": 13
+        },
+        {
+          "type": "damage-applied",
+          "eventId": "crucible:3:secondary",
+          "targetId": "ugallu",
+          "rawDamage": 3,
+          "directionalReduction": 0,
+          "shelterReduction": 0,
+          "damage": 3,
+          "hpBefore": 12,
+          "hpAfter": 9
+        },
+        {
+          "type": "enemy-phase-ended",
+          "round": 3
+        },
+        {
+          "type": "round-started",
+          "round": 4
+        },
+        {
+          "type": "boss-phase-changed",
+          "sourceId": "crucible",
+          "before": 1,
+          "after": 2,
+          "round": 4
+        },
+        {
+          "type": "intentions-announced",
+          "round": 4,
+          "intentions": [
+            {
+              "id": "crucible:4:primary",
+              "sourceId": "crucible",
+              "kind": "fixed-area",
+              "cells": [
+                {
+                  "q": 2,
+                  "r": 0
+                },
+                {
+                  "q": 1,
+                  "r": 1
+                },
+                {
+                  "q": 0,
+                  "r": 2
+                },
+                {
+                  "q": -1,
+                  "r": 2
+                },
+                {
+                  "q": -2,
+                  "r": 2
+                },
+                {
+                  "q": -2,
+                  "r": 1
+                },
+                {
+                  "q": -2,
+                  "r": 0
+                },
+                {
+                  "q": -1,
+                  "r": -1
+                },
+                {
+                  "q": 0,
+                  "r": -2
+                },
+                {
+                  "q": 1,
+                  "r": -2
+                },
+                {
+                  "q": 2,
+                  "r": -2
+                },
+                {
+                  "q": 2,
+                  "r": -1
+                }
+              ],
+              "turnable": false
+            },
+            {
+              "id": "crucible:4:secondary",
+              "sourceId": "crucible",
+              "kind": "marked-splash",
+              "targetId": "ugallu"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "command": {
+        "kind": "maneuver",
+        "expectedRevision": 13,
+        "maneuver": "contract"
+      },
+      "revision": 14,
+      "events": [
+        {
+          "type": "maneuver-applied",
+          "maneuver": "contract",
+          "formation": {
+            "shape": "compact",
+            "orientation": 0
+          },
+          "revision": 14
+        }
+      ]
+    },
+    {
+      "command": {
+        "kind": "useAbility",
+        "expectedRevision": 14,
+        "actorId": "ugallu",
+        "abilityId": "claw",
+        "targetId": "crucible"
+      },
+      "revision": 15,
+      "events": [
+        {
+          "type": "action-applied",
+          "actorId": "ugallu",
+          "abilityId": "claw",
+          "targetId": "crucible",
+          "revision": 15
+        },
+        {
+          "type": "attack-settled",
+          "eventId": "ability:[14,\"ugallu\",\"claw\"]",
+          "sourceId": "ugallu",
+          "revision": 15
+        },
+        {
+          "type": "damage-applied",
+          "eventId": "ability:[14,\"ugallu\",\"claw\"]",
+          "targetId": "crucible",
+          "rawDamage": 4,
+          "directionalReduction": 0,
+          "shelterReduction": 0,
+          "damage": 4,
+          "hpBefore": 27,
+          "hpAfter": 23
+        }
+      ]
+    },
+    {
+      "command": {
+        "kind": "useAbility",
+        "expectedRevision": 15,
+        "actorId": "girtablilu",
+        "abilityId": "sting",
+        "targetId": "crucible"
+      },
+      "revision": 16,
+      "events": [
+        {
+          "type": "action-applied",
+          "actorId": "girtablilu",
+          "abilityId": "sting",
+          "targetId": "crucible",
+          "revision": 16
+        },
+        {
+          "type": "attack-settled",
+          "eventId": "ability:[15,\"girtablilu\",\"sting\"]",
+          "sourceId": "girtablilu",
+          "revision": 16
+        },
+        {
+          "type": "damage-applied",
+          "eventId": "ability:[15,\"girtablilu\",\"sting\"]",
+          "targetId": "crucible",
+          "rawDamage": 4,
+          "directionalReduction": 2,
+          "shelterReduction": 0,
+          "damage": 2,
+          "hpBefore": 23,
+          "hpAfter": 21
+        }
+      ]
+    },
+    {
+      "command": {
+        "kind": "useAbility",
+        "expectedRevision": 16,
+        "actorId": "pazuzu",
+        "abilityId": "gale",
+        "targetId": "crucible"
+      },
+      "revision": 17,
+      "events": [
+        {
+          "type": "action-applied",
+          "actorId": "pazuzu",
+          "abilityId": "gale",
+          "targetId": "crucible",
+          "revision": 17
+        },
+        {
+          "type": "attack-settled",
+          "eventId": "ability:[16,\"pazuzu\",\"gale\"]",
+          "sourceId": "pazuzu",
+          "revision": 17
+        },
+        {
+          "type": "damage-applied",
+          "eventId": "ability:[16,\"pazuzu\",\"gale\"]",
+          "targetId": "crucible",
+          "rawDamage": 3,
+          "directionalReduction": 0,
+          "shelterReduction": 0,
+          "damage": 3,
+          "hpBefore": 21,
+          "hpAfter": 18
+        }
+      ]
+    },
+    {
+      "command": {
+        "kind": "endPhase",
+        "expectedRevision": 17
+      },
+      "revision": 18,
+      "events": [
+        {
+          "type": "enemy-phase-started",
+          "round": 4
+        },
+        {
+          "type": "attack-settled",
+          "eventId": "crucible:4:primary",
+          "sourceId": "crucible",
+          "revision": 18
+        },
+        {
+          "type": "attack-settled",
+          "eventId": "crucible:4:secondary",
+          "sourceId": "crucible",
+          "revision": 18
+        },
+        {
+          "type": "damage-applied",
+          "eventId": "crucible:4:secondary",
+          "targetId": "girtablilu",
+          "rawDamage": 2,
+          "directionalReduction": 0,
+          "shelterReduction": 0,
+          "damage": 2,
+          "hpBefore": 14,
+          "hpAfter": 12
+        },
+        {
+          "type": "damage-applied",
+          "eventId": "crucible:4:secondary",
+          "targetId": "pazuzu",
+          "rawDamage": 2,
+          "directionalReduction": 0,
+          "shelterReduction": 0,
+          "damage": 2,
+          "hpBefore": 14,
+          "hpAfter": 12
+        },
+        {
+          "type": "damage-applied",
+          "eventId": "crucible:4:secondary",
+          "targetId": "ugallu",
+          "rawDamage": 2,
+          "directionalReduction": 0,
+          "shelterReduction": 0,
+          "damage": 2,
+          "hpBefore": 9,
+          "hpAfter": 7
+        },
+        {
+          "type": "enemy-phase-ended",
+          "round": 4
+        },
+        {
+          "type": "round-started",
+          "round": 5
+        },
+        {
+          "type": "intentions-announced",
+          "round": 5,
+          "intentions": [
+            {
+              "id": "crucible:5:primary",
+              "sourceId": "crucible",
+              "kind": "fixed-area",
+              "cells": [
+                {
+                  "q": -2,
+                  "r": 2
+                },
+                {
+                  "q": -2,
+                  "r": 1
+                },
+                {
+                  "q": -1,
+                  "r": 1
+                },
+                {
+                  "q": 0,
+                  "r": -2
+                },
+                {
+                  "q": 1,
+                  "r": -2
+                },
+                {
+                  "q": 0,
+                  "r": -1
+                }
+              ],
+              "turnable": true
+            },
+            {
+              "id": "crucible:5:secondary",
+              "sourceId": "crucible",
+              "kind": "marked-hit",
+              "targetId": "ugallu"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "command": {
+        "kind": "maneuver",
+        "expectedRevision": 18,
+        "maneuver": "clockwise"
+      },
+      "revision": 19,
+      "events": [
+        {
+          "type": "maneuver-applied",
+          "maneuver": "clockwise",
+          "formation": {
+            "shape": "compact",
+            "orientation": 1
+          },
+          "revision": 19
+        }
+      ]
+    },
+    {
+      "command": {
+        "kind": "useAbility",
+        "expectedRevision": 19,
+        "actorId": "ugallu",
+        "abilityId": "claw",
+        "targetId": "crucible"
+      },
+      "revision": 20,
+      "events": [
+        {
+          "type": "action-applied",
+          "actorId": "ugallu",
+          "abilityId": "claw",
+          "targetId": "crucible",
+          "revision": 20
+        },
+        {
+          "type": "attack-settled",
+          "eventId": "ability:[19,\"ugallu\",\"claw\"]",
+          "sourceId": "ugallu",
+          "revision": 20
+        },
+        {
+          "type": "damage-applied",
+          "eventId": "ability:[19,\"ugallu\",\"claw\"]",
+          "targetId": "crucible",
+          "rawDamage": 4,
+          "directionalReduction": 0,
+          "shelterReduction": 0,
+          "damage": 4,
+          "hpBefore": 18,
+          "hpAfter": 14
+        }
+      ]
+    },
+    {
+      "command": {
+        "kind": "useAbility",
+        "expectedRevision": 20,
+        "actorId": "girtablilu",
+        "abilityId": "sting",
+        "targetId": "crucible"
+      },
+      "revision": 21,
+      "events": [
+        {
+          "type": "action-applied",
+          "actorId": "girtablilu",
+          "abilityId": "sting",
+          "targetId": "crucible",
+          "revision": 21
+        },
+        {
+          "type": "attack-settled",
+          "eventId": "ability:[20,\"girtablilu\",\"sting\"]",
+          "sourceId": "girtablilu",
+          "revision": 21
+        },
+        {
+          "type": "damage-applied",
+          "eventId": "ability:[20,\"girtablilu\",\"sting\"]",
+          "targetId": "crucible",
+          "rawDamage": 4,
+          "directionalReduction": 2,
+          "shelterReduction": 0,
+          "damage": 2,
+          "hpBefore": 14,
+          "hpAfter": 12
+        }
+      ]
+    },
+    {
+      "command": {
+        "kind": "useAbility",
+        "expectedRevision": 21,
+        "actorId": "pazuzu",
+        "abilityId": "gale",
+        "targetId": "crucible"
+      },
+      "revision": 22,
+      "events": [
+        {
+          "type": "action-applied",
+          "actorId": "pazuzu",
+          "abilityId": "gale",
+          "targetId": "crucible",
+          "revision": 22
+        },
+        {
+          "type": "attack-settled",
+          "eventId": "ability:[21,\"pazuzu\",\"gale\"]",
+          "sourceId": "pazuzu",
+          "revision": 22
+        },
+        {
+          "type": "damage-applied",
+          "eventId": "ability:[21,\"pazuzu\",\"gale\"]",
+          "targetId": "crucible",
+          "rawDamage": 3,
+          "directionalReduction": 0,
+          "shelterReduction": 0,
+          "damage": 3,
+          "hpBefore": 12,
+          "hpAfter": 9
+        }
+      ]
+    },
+    {
+      "command": {
+        "kind": "endPhase",
+        "expectedRevision": 22
+      },
+      "revision": 23,
+      "events": [
+        {
+          "type": "enemy-phase-started",
+          "round": 5
+        },
+        {
+          "type": "attack-settled",
+          "eventId": "crucible:5:primary",
+          "sourceId": "crucible",
+          "revision": 23
+        },
+        {
+          "type": "attack-settled",
+          "eventId": "crucible:5:secondary",
+          "sourceId": "crucible",
+          "revision": 23
+        },
+        {
+          "type": "damage-applied",
+          "eventId": "crucible:5:secondary",
+          "targetId": "ugallu",
+          "rawDamage": 3,
+          "directionalReduction": 0,
+          "shelterReduction": 0,
+          "damage": 3,
+          "hpBefore": 7,
+          "hpAfter": 4
+        },
+        {
+          "type": "enemy-phase-ended",
+          "round": 5
+        },
+        {
+          "type": "round-started",
+          "round": 6
+        },
+        {
+          "type": "intentions-announced",
+          "round": 6,
+          "intentions": [
+            {
+              "id": "crucible:6:primary",
+              "sourceId": "crucible",
+              "kind": "fixed-area",
+              "cells": [
+                {
+                  "q": 2,
+                  "r": 0
+                },
+                {
+                  "q": 1,
+                  "r": 1
+                },
+                {
+                  "q": 0,
+                  "r": 2
+                },
+                {
+                  "q": -1,
+                  "r": 2
+                },
+                {
+                  "q": -2,
+                  "r": 2
+                },
+                {
+                  "q": -2,
+                  "r": 1
+                },
+                {
+                  "q": -2,
+                  "r": 0
+                },
+                {
+                  "q": -1,
+                  "r": -1
+                },
+                {
+                  "q": 0,
+                  "r": -2
+                },
+                {
+                  "q": 1,
+                  "r": -2
+                },
+                {
+                  "q": 2,
+                  "r": -2
+                },
+                {
+                  "q": 2,
+                  "r": -1
+                }
+              ],
+              "turnable": false
+            },
+            {
+              "id": "crucible:6:secondary",
+              "sourceId": "crucible",
+              "kind": "marked-splash",
+              "targetId": "ugallu"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "command": {
+        "kind": "useAbility",
+        "expectedRevision": 23,
+        "actorId": "ugallu",
+        "abilityId": "claw",
+        "targetId": "crucible"
+      },
+      "revision": 24,
+      "events": [
+        {
+          "type": "action-applied",
+          "actorId": "ugallu",
+          "abilityId": "claw",
+          "targetId": "crucible",
+          "revision": 24
+        },
+        {
+          "type": "attack-settled",
+          "eventId": "ability:[23,\"ugallu\",\"claw\"]",
+          "sourceId": "ugallu",
+          "revision": 24
+        },
+        {
+          "type": "damage-applied",
+          "eventId": "ability:[23,\"ugallu\",\"claw\"]",
+          "targetId": "crucible",
+          "rawDamage": 4,
+          "directionalReduction": 0,
+          "shelterReduction": 0,
+          "damage": 4,
+          "hpBefore": 9,
+          "hpAfter": 5
+        }
+      ]
+    },
+    {
+      "command": {
+        "kind": "useAbility",
+        "expectedRevision": 24,
+        "actorId": "girtablilu",
+        "abilityId": "sting",
+        "targetId": "crucible"
+      },
+      "revision": 25,
+      "events": [
+        {
+          "type": "action-applied",
+          "actorId": "girtablilu",
+          "abilityId": "sting",
+          "targetId": "crucible",
+          "revision": 25
+        },
+        {
+          "type": "attack-settled",
+          "eventId": "ability:[24,\"girtablilu\",\"sting\"]",
+          "sourceId": "girtablilu",
+          "revision": 25
+        },
+        {
+          "type": "damage-applied",
+          "eventId": "ability:[24,\"girtablilu\",\"sting\"]",
+          "targetId": "crucible",
+          "rawDamage": 4,
+          "directionalReduction": 2,
+          "shelterReduction": 0,
+          "damage": 2,
+          "hpBefore": 5,
+          "hpAfter": 3
+        }
+      ]
+    },
+    {
+      "command": {
+        "kind": "useAbility",
+        "expectedRevision": 25,
+        "actorId": "pazuzu",
+        "abilityId": "gale",
+        "targetId": "crucible"
+      },
+      "revision": 26,
+      "events": [
+        {
+          "type": "action-applied",
+          "actorId": "pazuzu",
+          "abilityId": "gale",
+          "targetId": "crucible",
+          "revision": 26
+        },
+        {
+          "type": "attack-settled",
+          "eventId": "ability:[25,\"pazuzu\",\"gale\"]",
+          "sourceId": "pazuzu",
+          "revision": 26
+        },
+        {
+          "type": "damage-applied",
+          "eventId": "ability:[25,\"pazuzu\",\"gale\"]",
+          "targetId": "crucible",
+          "rawDamage": 3,
+          "directionalReduction": 0,
+          "shelterReduction": 0,
+          "damage": 3,
+          "hpBefore": 3,
+          "hpAfter": 0
+        },
+        {
+          "type": "fallen",
+          "entityId": "crucible",
+          "owner": "enemy"
+        },
+        {
+          "type": "protection-removed",
+          "sourceId": "crucible",
+          "targetId": "crucible"
+        },
+        {
+          "type": "intention-cancelled",
+          "intentionId": "crucible:6:primary",
+          "reason": "source-fallen"
+        },
+        {
+          "type": "intention-cancelled",
+          "intentionId": "crucible:6:secondary",
+          "reason": "source-fallen"
+        },
+        {
+          "type": "combat-ended",
+          "outcome": "victory"
+        }
+      ]
+    }
+  ],
+  "finalState": {
+    "revision": 26,
+    "round": 6,
+    "phase": "victory",
+    "formation": {
+      "shape": "compact",
+      "orientation": 1
+    },
+    "brood": [
+      {
+        "id": "ugallu",
+        "brood": "ugallu",
+        "owner": "player",
+        "hp": 4,
+        "maxHp": 18,
+        "statuses": []
+      },
+      {
+        "id": "girtablilu",
+        "brood": "girtablilu",
+        "owner": "player",
+        "hp": 12,
+        "maxHp": 14,
+        "statuses": []
+      },
+      {
+        "id": "pazuzu",
+        "brood": "pazuzu",
+        "owner": "player",
+        "hp": 12,
+        "maxHp": 14,
+        "statuses": []
+      }
+    ],
+    "actedIds": [
+      "ugallu",
+      "girtablilu",
+      "pazuzu"
+    ],
+    "rotationUsed": false,
+    "shapeChangeUsed": false,
+    "intentions": [
+      "crucible:6:primary",
+      "crucible:6:secondary"
+    ],
+    "crucibleVersion": "crucible-v1",
+    "crucibleRules": {
+      "bossHp": 60,
+      "phaseTwoAt": 30,
+      "splashRadius": 2,
+      "closeThreshold": 2,
+      "damageRules": {
+        "directionalReduction": 2,
+        "shelterReduction": 4,
+        "closeThreshold": 2
+      },
+      "patterns": {
+        "1": {
+          "A": {
+            "area": "inner",
+            "primaryDamage": 5,
+            "secondaryKind": "marked-hit",
+            "secondaryDamage": 3
+          },
+          "B": {
+            "area": "sector",
+            "primaryDamage": 5,
+            "secondaryKind": "marked-hit",
+            "secondaryDamage": 3
+          }
+        },
+        "2": {
+          "A": {
+            "area": "outer",
+            "primaryDamage": 5,
+            "secondaryKind": "marked-splash",
+            "secondaryDamage": 2
+          },
+          "B": {
+            "area": "fork",
+            "primaryDamage": 4,
+            "secondaryKind": "marked-hit",
+            "secondaryDamage": 3
+          }
+        }
+      }
+    },
+    "bossPhase": 2,
+    "beat": "A",
+    "enemies": [
+      {
+        "id": "crucible",
+        "cell": {
+          "q": 0,
+          "r": 0
+        },
+        "facing": 2,
+        "rotatable": true,
+        "hp": 0,
+        "maxHp": 60
+      }
+    ],
+    "protections": [],
+    "shelters": [],
+    "resolvedAttackIds": [
+      "ability:[1,\"ugallu\",\"claw\"]",
+      "ability:[2,\"girtablilu\",\"impale\"]",
+      "ability:[3,\"pazuzu\",\"gale\"]",
+      "crucible:1:primary",
+      "crucible:1:secondary",
+      "ability:[5,\"ugallu\",\"claw\"]",
+      "ability:[6,\"girtablilu\",\"impale\"]",
+      "ability:[7,\"pazuzu\",\"gale\"]",
+      "crucible:2:primary",
+      "crucible:2:secondary",
+      "ability:[9,\"ugallu\",\"claw\"]",
+      "ability:[10,\"girtablilu\",\"impale\"]",
+      "ability:[11,\"pazuzu\",\"gale\"]",
+      "crucible:3:primary",
+      "crucible:3:secondary",
+      "ability:[14,\"ugallu\",\"claw\"]",
+      "ability:[15,\"girtablilu\",\"sting\"]",
+      "ability:[16,\"pazuzu\",\"gale\"]",
+      "crucible:4:primary",
+      "crucible:4:secondary",
+      "ability:[19,\"ugallu\",\"claw\"]",
+      "ability:[20,\"girtablilu\",\"sting\"]",
+      "ability:[21,\"pazuzu\",\"gale\"]",
+      "crucible:5:primary",
+      "crucible:5:secondary",
+      "ability:[23,\"ugallu\",\"claw\"]",
+      "ability:[24,\"girtablilu\",\"sting\"]",
+      "ability:[25,\"pazuzu\",\"gale\"]"
+    ],
+    "declaredIntentions": []
+  },
+  "events": [
+    {
+      "type": "maneuver-applied",
+      "maneuver": "expand",
+      "formation": {
+        "shape": "spread",
+        "orientation": 0
+      },
+      "revision": 1
+    },
+    {
+      "type": "action-applied",
+      "actorId": "ugallu",
+      "abilityId": "claw",
+      "targetId": "crucible",
+      "revision": 2
+    },
+    {
+      "type": "attack-settled",
+      "eventId": "ability:[1,\"ugallu\",\"claw\"]",
+      "sourceId": "ugallu",
+      "revision": 2
+    },
+    {
+      "type": "damage-applied",
+      "eventId": "ability:[1,\"ugallu\",\"claw\"]",
+      "targetId": "crucible",
+      "rawDamage": 4,
+      "directionalReduction": 2,
+      "shelterReduction": 0,
+      "damage": 2,
+      "hpBefore": 60,
+      "hpAfter": 58
+    },
+    {
+      "type": "action-applied",
+      "actorId": "girtablilu",
+      "abilityId": "impale",
+      "targetId": "crucible",
+      "revision": 3
+    },
+    {
+      "type": "attack-settled",
+      "eventId": "ability:[2,\"girtablilu\",\"impale\"]",
+      "sourceId": "girtablilu",
+      "revision": 3
+    },
+    {
+      "type": "damage-applied",
+      "eventId": "ability:[2,\"girtablilu\",\"impale\"]",
+      "targetId": "crucible",
+      "rawDamage": 6,
+      "directionalReduction": 0,
+      "shelterReduction": 0,
+      "damage": 6,
+      "hpBefore": 58,
+      "hpAfter": 52
+    },
+    {
+      "type": "action-applied",
+      "actorId": "pazuzu",
+      "abilityId": "gale",
+      "targetId": "crucible",
+      "revision": 4
+    },
+    {
+      "type": "attack-settled",
+      "eventId": "ability:[3,\"pazuzu\",\"gale\"]",
+      "sourceId": "pazuzu",
+      "revision": 4
+    },
+    {
+      "type": "damage-applied",
+      "eventId": "ability:[3,\"pazuzu\",\"gale\"]",
+      "targetId": "crucible",
+      "rawDamage": 3,
+      "directionalReduction": 0,
+      "shelterReduction": 0,
+      "damage": 3,
+      "hpBefore": 52,
+      "hpAfter": 49
+    },
+    {
+      "type": "enemy-phase-started",
+      "round": 1
+    },
+    {
+      "type": "attack-settled",
+      "eventId": "crucible:1:primary",
+      "sourceId": "crucible",
+      "revision": 5
+    },
+    {
+      "type": "attack-settled",
+      "eventId": "crucible:1:secondary",
+      "sourceId": "crucible",
+      "revision": 5
+    },
+    {
+      "type": "damage-applied",
+      "eventId": "crucible:1:secondary",
+      "targetId": "ugallu",
+      "rawDamage": 3,
+      "directionalReduction": 0,
+      "shelterReduction": 0,
+      "damage": 3,
+      "hpBefore": 18,
+      "hpAfter": 15
+    },
+    {
+      "type": "enemy-phase-ended",
+      "round": 1
+    },
+    {
+      "type": "round-started",
+      "round": 2
+    },
+    {
+      "type": "intentions-announced",
+      "round": 2,
+      "intentions": [
+        {
+          "id": "crucible:2:primary",
+          "sourceId": "crucible",
+          "kind": "fixed-area",
+          "cells": [
+            {
+              "q": 0,
+              "r": 2
+            },
+            {
+              "q": -1,
+              "r": 2
+            },
+            {
+              "q": 0,
+              "r": 1
+            }
+          ],
+          "turnable": true
+        },
+        {
+          "id": "crucible:2:secondary",
+          "sourceId": "crucible",
+          "kind": "marked-hit",
+          "targetId": "ugallu"
+        }
+      ]
+    },
+    {
+      "type": "action-applied",
+      "actorId": "ugallu",
+      "abilityId": "claw",
+      "targetId": "crucible",
+      "revision": 6
+    },
+    {
+      "type": "attack-settled",
+      "eventId": "ability:[5,\"ugallu\",\"claw\"]",
+      "sourceId": "ugallu",
+      "revision": 6
+    },
+    {
+      "type": "damage-applied",
+      "eventId": "ability:[5,\"ugallu\",\"claw\"]",
+      "targetId": "crucible",
+      "rawDamage": 4,
+      "directionalReduction": 0,
+      "shelterReduction": 0,
+      "damage": 4,
+      "hpBefore": 49,
+      "hpAfter": 45
+    },
+    {
+      "type": "action-applied",
+      "actorId": "girtablilu",
+      "abilityId": "impale",
+      "targetId": "crucible",
+      "revision": 7
+    },
+    {
+      "type": "attack-settled",
+      "eventId": "ability:[6,\"girtablilu\",\"impale\"]",
+      "sourceId": "girtablilu",
+      "revision": 7
+    },
+    {
+      "type": "damage-applied",
+      "eventId": "ability:[6,\"girtablilu\",\"impale\"]",
+      "targetId": "crucible",
+      "rawDamage": 6,
+      "directionalReduction": 2,
+      "shelterReduction": 0,
+      "damage": 4,
+      "hpBefore": 45,
+      "hpAfter": 41
+    },
+    {
+      "type": "action-applied",
+      "actorId": "pazuzu",
+      "abilityId": "gale",
+      "targetId": "crucible",
+      "revision": 8
+    },
+    {
+      "type": "attack-settled",
+      "eventId": "ability:[7,\"pazuzu\",\"gale\"]",
+      "sourceId": "pazuzu",
+      "revision": 8
+    },
+    {
+      "type": "damage-applied",
+      "eventId": "ability:[7,\"pazuzu\",\"gale\"]",
+      "targetId": "crucible",
+      "rawDamage": 3,
+      "directionalReduction": 0,
+      "shelterReduction": 0,
+      "damage": 3,
+      "hpBefore": 41,
+      "hpAfter": 38
+    },
+    {
+      "type": "enemy-phase-started",
+      "round": 2
+    },
+    {
+      "type": "attack-settled",
+      "eventId": "crucible:2:primary",
+      "sourceId": "crucible",
+      "revision": 9
+    },
+    {
+      "type": "attack-settled",
+      "eventId": "crucible:2:secondary",
+      "sourceId": "crucible",
+      "revision": 9
+    },
+    {
+      "type": "damage-applied",
+      "eventId": "crucible:2:secondary",
+      "targetId": "ugallu",
+      "rawDamage": 3,
+      "directionalReduction": 0,
+      "shelterReduction": 0,
+      "damage": 3,
+      "hpBefore": 15,
+      "hpAfter": 12
+    },
+    {
+      "type": "enemy-phase-ended",
+      "round": 2
+    },
+    {
+      "type": "round-started",
+      "round": 3
+    },
+    {
+      "type": "intentions-announced",
+      "round": 3,
+      "intentions": [
+        {
+          "id": "crucible:3:primary",
+          "sourceId": "crucible",
+          "kind": "fixed-area",
+          "cells": [
+            {
+              "q": 1,
+              "r": 0
+            },
+            {
+              "q": 0,
+              "r": 1
+            },
+            {
+              "q": -1,
+              "r": 1
+            },
+            {
+              "q": -1,
+              "r": 0
+            },
+            {
+              "q": 0,
+              "r": -1
+            },
+            {
+              "q": 1,
+              "r": -1
+            }
+          ],
+          "turnable": false
+        },
+        {
+          "id": "crucible:3:secondary",
+          "sourceId": "crucible",
+          "kind": "marked-hit",
+          "targetId": "ugallu"
+        }
+      ]
+    },
+    {
+      "type": "action-applied",
+      "actorId": "ugallu",
+      "abilityId": "claw",
+      "targetId": "crucible",
+      "revision": 10
+    },
+    {
+      "type": "attack-settled",
+      "eventId": "ability:[9,\"ugallu\",\"claw\"]",
+      "sourceId": "ugallu",
+      "revision": 10
+    },
+    {
+      "type": "damage-applied",
+      "eventId": "ability:[9,\"ugallu\",\"claw\"]",
+      "targetId": "crucible",
+      "rawDamage": 4,
+      "directionalReduction": 0,
+      "shelterReduction": 0,
+      "damage": 4,
+      "hpBefore": 38,
+      "hpAfter": 34
+    },
+    {
+      "type": "action-applied",
+      "actorId": "girtablilu",
+      "abilityId": "impale",
+      "targetId": "crucible",
+      "revision": 11
+    },
+    {
+      "type": "attack-settled",
+      "eventId": "ability:[10,\"girtablilu\",\"impale\"]",
+      "sourceId": "girtablilu",
+      "revision": 11
+    },
+    {
+      "type": "damage-applied",
+      "eventId": "ability:[10,\"girtablilu\",\"impale\"]",
+      "targetId": "crucible",
+      "rawDamage": 6,
+      "directionalReduction": 2,
+      "shelterReduction": 0,
+      "damage": 4,
+      "hpBefore": 34,
+      "hpAfter": 30
+    },
+    {
+      "type": "action-applied",
+      "actorId": "pazuzu",
+      "abilityId": "gale",
+      "targetId": "crucible",
+      "revision": 12
+    },
+    {
+      "type": "attack-settled",
+      "eventId": "ability:[11,\"pazuzu\",\"gale\"]",
+      "sourceId": "pazuzu",
+      "revision": 12
+    },
+    {
+      "type": "damage-applied",
+      "eventId": "ability:[11,\"pazuzu\",\"gale\"]",
+      "targetId": "crucible",
+      "rawDamage": 3,
+      "directionalReduction": 0,
+      "shelterReduction": 0,
+      "damage": 3,
+      "hpBefore": 30,
+      "hpAfter": 27
+    },
+    {
+      "type": "enemy-phase-started",
+      "round": 3
+    },
+    {
+      "type": "attack-settled",
+      "eventId": "crucible:3:primary",
+      "sourceId": "crucible",
+      "revision": 13
+    },
+    {
+      "type": "attack-settled",
+      "eventId": "crucible:3:secondary",
+      "sourceId": "crucible",
+      "revision": 13
+    },
+    {
+      "type": "damage-applied",
+      "eventId": "crucible:3:secondary",
+      "targetId": "ugallu",
+      "rawDamage": 3,
+      "directionalReduction": 0,
+      "shelterReduction": 0,
+      "damage": 3,
+      "hpBefore": 12,
+      "hpAfter": 9
+    },
+    {
+      "type": "enemy-phase-ended",
+      "round": 3
+    },
+    {
+      "type": "round-started",
+      "round": 4
+    },
+    {
+      "type": "boss-phase-changed",
+      "sourceId": "crucible",
+      "before": 1,
+      "after": 2,
+      "round": 4
+    },
+    {
+      "type": "intentions-announced",
+      "round": 4,
+      "intentions": [
+        {
+          "id": "crucible:4:primary",
+          "sourceId": "crucible",
+          "kind": "fixed-area",
+          "cells": [
+            {
+              "q": 2,
+              "r": 0
+            },
+            {
+              "q": 1,
+              "r": 1
+            },
+            {
+              "q": 0,
+              "r": 2
+            },
+            {
+              "q": -1,
+              "r": 2
+            },
+            {
+              "q": -2,
+              "r": 2
+            },
+            {
+              "q": -2,
+              "r": 1
+            },
+            {
+              "q": -2,
+              "r": 0
+            },
+            {
+              "q": -1,
+              "r": -1
+            },
+            {
+              "q": 0,
+              "r": -2
+            },
+            {
+              "q": 1,
+              "r": -2
+            },
+            {
+              "q": 2,
+              "r": -2
+            },
+            {
+              "q": 2,
+              "r": -1
+            }
+          ],
+          "turnable": false
+        },
+        {
+          "id": "crucible:4:secondary",
+          "sourceId": "crucible",
+          "kind": "marked-splash",
+          "targetId": "ugallu"
+        }
+      ]
+    },
+    {
+      "type": "maneuver-applied",
+      "maneuver": "contract",
+      "formation": {
+        "shape": "compact",
+        "orientation": 0
+      },
+      "revision": 14
+    },
+    {
+      "type": "action-applied",
+      "actorId": "ugallu",
+      "abilityId": "claw",
+      "targetId": "crucible",
+      "revision": 15
+    },
+    {
+      "type": "attack-settled",
+      "eventId": "ability:[14,\"ugallu\",\"claw\"]",
+      "sourceId": "ugallu",
+      "revision": 15
+    },
+    {
+      "type": "damage-applied",
+      "eventId": "ability:[14,\"ugallu\",\"claw\"]",
+      "targetId": "crucible",
+      "rawDamage": 4,
+      "directionalReduction": 0,
+      "shelterReduction": 0,
+      "damage": 4,
+      "hpBefore": 27,
+      "hpAfter": 23
+    },
+    {
+      "type": "action-applied",
+      "actorId": "girtablilu",
+      "abilityId": "sting",
+      "targetId": "crucible",
+      "revision": 16
+    },
+    {
+      "type": "attack-settled",
+      "eventId": "ability:[15,\"girtablilu\",\"sting\"]",
+      "sourceId": "girtablilu",
+      "revision": 16
+    },
+    {
+      "type": "damage-applied",
+      "eventId": "ability:[15,\"girtablilu\",\"sting\"]",
+      "targetId": "crucible",
+      "rawDamage": 4,
+      "directionalReduction": 2,
+      "shelterReduction": 0,
+      "damage": 2,
+      "hpBefore": 23,
+      "hpAfter": 21
+    },
+    {
+      "type": "action-applied",
+      "actorId": "pazuzu",
+      "abilityId": "gale",
+      "targetId": "crucible",
+      "revision": 17
+    },
+    {
+      "type": "attack-settled",
+      "eventId": "ability:[16,\"pazuzu\",\"gale\"]",
+      "sourceId": "pazuzu",
+      "revision": 17
+    },
+    {
+      "type": "damage-applied",
+      "eventId": "ability:[16,\"pazuzu\",\"gale\"]",
+      "targetId": "crucible",
+      "rawDamage": 3,
+      "directionalReduction": 0,
+      "shelterReduction": 0,
+      "damage": 3,
+      "hpBefore": 21,
+      "hpAfter": 18
+    },
+    {
+      "type": "enemy-phase-started",
+      "round": 4
+    },
+    {
+      "type": "attack-settled",
+      "eventId": "crucible:4:primary",
+      "sourceId": "crucible",
+      "revision": 18
+    },
+    {
+      "type": "attack-settled",
+      "eventId": "crucible:4:secondary",
+      "sourceId": "crucible",
+      "revision": 18
+    },
+    {
+      "type": "damage-applied",
+      "eventId": "crucible:4:secondary",
+      "targetId": "girtablilu",
+      "rawDamage": 2,
+      "directionalReduction": 0,
+      "shelterReduction": 0,
+      "damage": 2,
+      "hpBefore": 14,
+      "hpAfter": 12
+    },
+    {
+      "type": "damage-applied",
+      "eventId": "crucible:4:secondary",
+      "targetId": "pazuzu",
+      "rawDamage": 2,
+      "directionalReduction": 0,
+      "shelterReduction": 0,
+      "damage": 2,
+      "hpBefore": 14,
+      "hpAfter": 12
+    },
+    {
+      "type": "damage-applied",
+      "eventId": "crucible:4:secondary",
+      "targetId": "ugallu",
+      "rawDamage": 2,
+      "directionalReduction": 0,
+      "shelterReduction": 0,
+      "damage": 2,
+      "hpBefore": 9,
+      "hpAfter": 7
+    },
+    {
+      "type": "enemy-phase-ended",
+      "round": 4
+    },
+    {
+      "type": "round-started",
+      "round": 5
+    },
+    {
+      "type": "intentions-announced",
+      "round": 5,
+      "intentions": [
+        {
+          "id": "crucible:5:primary",
+          "sourceId": "crucible",
+          "kind": "fixed-area",
+          "cells": [
+            {
+              "q": -2,
+              "r": 2
+            },
+            {
+              "q": -2,
+              "r": 1
+            },
+            {
+              "q": -1,
+              "r": 1
+            },
+            {
+              "q": 0,
+              "r": -2
+            },
+            {
+              "q": 1,
+              "r": -2
+            },
+            {
+              "q": 0,
+              "r": -1
+            }
+          ],
+          "turnable": true
+        },
+        {
+          "id": "crucible:5:secondary",
+          "sourceId": "crucible",
+          "kind": "marked-hit",
+          "targetId": "ugallu"
+        }
+      ]
+    },
+    {
+      "type": "maneuver-applied",
+      "maneuver": "clockwise",
+      "formation": {
+        "shape": "compact",
+        "orientation": 1
+      },
+      "revision": 19
+    },
+    {
+      "type": "action-applied",
+      "actorId": "ugallu",
+      "abilityId": "claw",
+      "targetId": "crucible",
+      "revision": 20
+    },
+    {
+      "type": "attack-settled",
+      "eventId": "ability:[19,\"ugallu\",\"claw\"]",
+      "sourceId": "ugallu",
+      "revision": 20
+    },
+    {
+      "type": "damage-applied",
+      "eventId": "ability:[19,\"ugallu\",\"claw\"]",
+      "targetId": "crucible",
+      "rawDamage": 4,
+      "directionalReduction": 0,
+      "shelterReduction": 0,
+      "damage": 4,
+      "hpBefore": 18,
+      "hpAfter": 14
+    },
+    {
+      "type": "action-applied",
+      "actorId": "girtablilu",
+      "abilityId": "sting",
+      "targetId": "crucible",
+      "revision": 21
+    },
+    {
+      "type": "attack-settled",
+      "eventId": "ability:[20,\"girtablilu\",\"sting\"]",
+      "sourceId": "girtablilu",
+      "revision": 21
+    },
+    {
+      "type": "damage-applied",
+      "eventId": "ability:[20,\"girtablilu\",\"sting\"]",
+      "targetId": "crucible",
+      "rawDamage": 4,
+      "directionalReduction": 2,
+      "shelterReduction": 0,
+      "damage": 2,
+      "hpBefore": 14,
+      "hpAfter": 12
+    },
+    {
+      "type": "action-applied",
+      "actorId": "pazuzu",
+      "abilityId": "gale",
+      "targetId": "crucible",
+      "revision": 22
+    },
+    {
+      "type": "attack-settled",
+      "eventId": "ability:[21,\"pazuzu\",\"gale\"]",
+      "sourceId": "pazuzu",
+      "revision": 22
+    },
+    {
+      "type": "damage-applied",
+      "eventId": "ability:[21,\"pazuzu\",\"gale\"]",
+      "targetId": "crucible",
+      "rawDamage": 3,
+      "directionalReduction": 0,
+      "shelterReduction": 0,
+      "damage": 3,
+      "hpBefore": 12,
+      "hpAfter": 9
+    },
+    {
+      "type": "enemy-phase-started",
+      "round": 5
+    },
+    {
+      "type": "attack-settled",
+      "eventId": "crucible:5:primary",
+      "sourceId": "crucible",
+      "revision": 23
+    },
+    {
+      "type": "attack-settled",
+      "eventId": "crucible:5:secondary",
+      "sourceId": "crucible",
+      "revision": 23
+    },
+    {
+      "type": "damage-applied",
+      "eventId": "crucible:5:secondary",
+      "targetId": "ugallu",
+      "rawDamage": 3,
+      "directionalReduction": 0,
+      "shelterReduction": 0,
+      "damage": 3,
+      "hpBefore": 7,
+      "hpAfter": 4
+    },
+    {
+      "type": "enemy-phase-ended",
+      "round": 5
+    },
+    {
+      "type": "round-started",
+      "round": 6
+    },
+    {
+      "type": "intentions-announced",
+      "round": 6,
+      "intentions": [
+        {
+          "id": "crucible:6:primary",
+          "sourceId": "crucible",
+          "kind": "fixed-area",
+          "cells": [
+            {
+              "q": 2,
+              "r": 0
+            },
+            {
+              "q": 1,
+              "r": 1
+            },
+            {
+              "q": 0,
+              "r": 2
+            },
+            {
+              "q": -1,
+              "r": 2
+            },
+            {
+              "q": -2,
+              "r": 2
+            },
+            {
+              "q": -2,
+              "r": 1
+            },
+            {
+              "q": -2,
+              "r": 0
+            },
+            {
+              "q": -1,
+              "r": -1
+            },
+            {
+              "q": 0,
+              "r": -2
+            },
+            {
+              "q": 1,
+              "r": -2
+            },
+            {
+              "q": 2,
+              "r": -2
+            },
+            {
+              "q": 2,
+              "r": -1
+            }
+          ],
+          "turnable": false
+        },
+        {
+          "id": "crucible:6:secondary",
+          "sourceId": "crucible",
+          "kind": "marked-splash",
+          "targetId": "ugallu"
+        }
+      ]
+    },
+    {
+      "type": "action-applied",
+      "actorId": "ugallu",
+      "abilityId": "claw",
+      "targetId": "crucible",
+      "revision": 24
+    },
+    {
+      "type": "attack-settled",
+      "eventId": "ability:[23,\"ugallu\",\"claw\"]",
+      "sourceId": "ugallu",
+      "revision": 24
+    },
+    {
+      "type": "damage-applied",
+      "eventId": "ability:[23,\"ugallu\",\"claw\"]",
+      "targetId": "crucible",
+      "rawDamage": 4,
+      "directionalReduction": 0,
+      "shelterReduction": 0,
+      "damage": 4,
+      "hpBefore": 9,
+      "hpAfter": 5
+    },
+    {
+      "type": "action-applied",
+      "actorId": "girtablilu",
+      "abilityId": "sting",
+      "targetId": "crucible",
+      "revision": 25
+    },
+    {
+      "type": "attack-settled",
+      "eventId": "ability:[24,\"girtablilu\",\"sting\"]",
+      "sourceId": "girtablilu",
+      "revision": 25
+    },
+    {
+      "type": "damage-applied",
+      "eventId": "ability:[24,\"girtablilu\",\"sting\"]",
+      "targetId": "crucible",
+      "rawDamage": 4,
+      "directionalReduction": 2,
+      "shelterReduction": 0,
+      "damage": 2,
+      "hpBefore": 5,
+      "hpAfter": 3
+    },
+    {
+      "type": "action-applied",
+      "actorId": "pazuzu",
+      "abilityId": "gale",
+      "targetId": "crucible",
+      "revision": 26
+    },
+    {
+      "type": "attack-settled",
+      "eventId": "ability:[25,\"pazuzu\",\"gale\"]",
+      "sourceId": "pazuzu",
+      "revision": 26
+    },
+    {
+      "type": "damage-applied",
+      "eventId": "ability:[25,\"pazuzu\",\"gale\"]",
+      "targetId": "crucible",
+      "rawDamage": 3,
+      "directionalReduction": 0,
+      "shelterReduction": 0,
+      "damage": 3,
+      "hpBefore": 3,
+      "hpAfter": 0
+    },
+    {
+      "type": "fallen",
+      "entityId": "crucible",
+      "owner": "enemy"
+    },
+    {
+      "type": "protection-removed",
+      "sourceId": "crucible",
+      "targetId": "crucible"
+    },
+    {
+      "type": "intention-cancelled",
+      "intentionId": "crucible:6:primary",
+      "reason": "source-fallen"
+    },
+    {
+      "type": "intention-cancelled",
+      "intentionId": "crucible:6:secondary",
+      "reason": "source-fallen"
+    },
+    {
+      "type": "combat-ended",
+      "outcome": "victory"
+    }
+  ]
+}
