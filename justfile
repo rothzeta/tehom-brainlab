@@ -99,3 +99,23 @@ poc-002-sweep *args:
 # POC 002: probe combat policies.
 poc-002-probe *args:
     @./poc-002-component-combat/bin/run probe "$@"
+
+# Standalone .NET combat core: build the library, CLI and contract suite.
+game-core-build *args:
+    @./bin/game-core build "$@"
+
+# Verify frozen battle parity, hostile records and public API contracts.
+game-core-test *args:
+    @./bin/game-core test "$@"
+
+# Replay an exported POC 002 record through the C# rules.
+game-core-replay *args:
+    @./bin/game-core replay "$@"
+
+# Play headless combat: ENCOUNTER PARTY [START].
+game-core-play *args:
+    @./bin/game-core play "$@"
+
+# Play the three-fight gauntlet: PARTY.
+game-core-gauntlet *args:
+    @./bin/game-core play-gauntlet "$@"

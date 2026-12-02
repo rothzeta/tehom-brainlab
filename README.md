@@ -18,7 +18,8 @@ tehom-brainlab/
 ├── bin/                         # Executable CLI entry points
 ├── tools/                       # Supporting utility resources
 ├── poc-001-linked-formation/     # First independent combat experiment
-└── poc-002-component-combat/     # Component-targeting combat prototype
+├── poc-002-component-combat/     # Component-targeting combat prototype
+└── game-core/                   # Standalone C#/.NET combat library and CLI
 ```
 
 Each prototype lives directly under the repository root, named `poc-NNN-short-name/`. Its dependencies, source code, configuration, tests, and eventual run instructions belong inside that folder. There is no root application or mandatory package workspace.
@@ -30,7 +31,7 @@ Each prototype lives directly under the repository root, named `poc-NNN-short-na
 | [001 — Linked formation](poc-001-linked-formation/README.md) | Do rotation and expansion create interesting combat decisions without useless character turns? | Playable in the browser: formation lab, patrol, Crucible and Collector (P01–P11 and P13–P17 delivered; P12 superseded). AI-directed and automated attempts recorded; no human playtest report yet |
 | [002 — Component combat](poc-002-component-combat/README.md) | Does choosing which enemy function to remove, against waiting for venom or spending Revelation, produce worthwhile decisions? | Playable battles and gauntlet with JSON export, replay and sweep/probe; keyboard end-to-end harness (Q09); human playtesting pending |
 
-The implementation target for POC 001 is TypeScript + Phaser + Vite + Vitest; P01 pins and verifies a prototype-local toolchain (see its README). POC 002 uses the same stack. The production direction is a later C#/.NET rules port with Godot presentation, gated by recorded-battle parity ([ADR-0007](docs/adr/0007-poc-002-component-combat.md)); no prototype stack commits the production game.
+The implementation target for POC 001 is TypeScript + Phaser + Vite + Vitest; P01 pins and verifies a prototype-local toolchain (see its README). POC 002 uses the same stack. The independent [standalone .NET game core](game-core/README.md) ports POC 002's combat rules, previews and records to C#, with a replay CLI and terminal play. Its contract suite verifies all 24 frozen battle records and 18 hostile records. Godot presentation remains future work under [ADR-0007](docs/adr/0007-poc-002-component-combat.md).
 
 Use Bun by default for JavaScript/TypeScript runtime and dependency management, with a local `bun.lock` per prototype. Prefer Docker for dependency isolation and reproducible tooling where useful. Keep prototype-specific container configuration, scripts, and executables inside that prototype.
 

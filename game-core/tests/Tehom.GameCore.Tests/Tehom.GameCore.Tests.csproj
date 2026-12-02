@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType></PropertyGroup>
+  <ItemGroup><ProjectReference Include="../../src/Tehom.GameCore/Tehom.GameCore.csproj" /></ItemGroup>
+  <ItemGroup><ProjectReference Include="../../src/Tehom.GameCore.Cli/Tehom.GameCore.Cli.csproj" ReferenceOutputAssembly="false" /></ItemGroup>
+</Project>

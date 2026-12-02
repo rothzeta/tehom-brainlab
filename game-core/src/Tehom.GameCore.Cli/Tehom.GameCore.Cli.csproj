@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType></PropertyGroup>
+  <ItemGroup><ProjectReference Include="../Tehom.GameCore/Tehom.GameCore.csproj" /></ItemGroup>
+  <ItemGroup>
+    <Content Include="../../content/combat-content.v1.json" Link="content/combat-content.v1.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>
